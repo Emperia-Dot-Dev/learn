@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "./prose.css" layer(components);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Colour comes from the Emperia identity: paper, ink and one crimson that marks
+ * nodes, links and the current position. Everything else is neutral.
+ */
+:root {
+  color-scheme: light;
+  --paper: #f5f6f0;
+  --paper-raised: #fbfcf8;
+  --paper-sunken: #ebede3;
+  --ink: #121010;
+  --ink-soft: #2d2b2e;
+  --ink-faint: #4f4d55;
+  --line: #d9dbcf;
+  --line-strong: #b4b6a8;
+  --accent: #8a1420;
+  --accent-node: #761218;
+  --accent-soft: #f3e4e2;
+  --on-accent: #fbfcf8;
+  --good: #2c6140;
+  --good-soft: #e2eee0;
+  --warn: #7c5200;
+  --warn-soft: #f6ecd2;
+
+  --code-foreground: #2b2a2e;
+  --code-background: transparent;
+  --code-token-comment: #55564c;
+  --code-token-keyword: #234f7d;
+  --code-token-string: #3c6034;
+  --code-token-string-expression: #3c6034;
+  --code-token-constant: #8a4b08;
+  --code-token-function: #8a1420;
+  --code-token-parameter: #2b2a2e;
+  --code-token-punctuation: #55535a;
+  --code-token-link: #234f7d;
+  --code-token-inserted: #2c6140;
+  --code-token-deleted: #8a1420;
+  --code-token-changed: #7c5200;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #131214;
+  --paper-raised: #1b1a1d;
+  --paper-sunken: #0d0c0e;
+  --ink: #f1f2ea;
+  --ink-soft: #e0dfd9;
+  --ink-faint: #b7b6b1;
+  --line: #2d2b30;
+  --line-strong: #56535a;
+  --accent: #f0858c;
+  --accent-node: #d9505c;
+  --accent-soft: #35191d;
+  --on-accent: #131214;
+  --good: #8fcb9c;
+  --good-soft: #17291c;
+  --warn: #e3b760;
+  --warn-soft: #2e2512;
+
+  --code-foreground: #deddd6;
+  --code-token-comment: #a5a49e;
+  --code-token-keyword: #94c1ee;
+  --code-token-string: #a9cf96;
+  --code-token-string-expression: #a9cf96;
+  --code-token-constant: #e6b273;
+  --code-token-function: #f0858c;
+  --code-token-parameter: #deddd6;
+  --code-token-punctuation: #a5a4a0;
+  --code-token-link: #94c1ee;
+  --code-token-inserted: #8fcb9c;
+  --code-token-deleted: #f0858c;
+  --code-token-changed: #e3b760;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--paper-raised);
+  --color-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-node: var(--accent-node);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, "Times New Roman", serif;
+
+  /* Nothing on the site is set smaller than this, apart from code labels. */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+
+  --breakpoint-xs: 26rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Clears the sticky header when jumping to a heading. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    /* Slightly above regular: Geist is light at reading sizes, most of all on dark. */
+    font-weight: 440;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  button,
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Bodoni, as in the wordmark. Its larger optical sizes have hairlines that
+   * fall below one pixel on ordinary screens, so a "t" loses its crossbar. The
+   * smallest optical size draws them about four times thicker.
+   */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 6;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  /* The node that ends every arm of the logo. Not called "node": Mermaid uses that class. */
+  .diamond {
+    display: inline-block;
+    flex: none;
+    width: 0.5em;
+    height: 0.5em;
+    background: var(--accent-node);
+    transform: rotate(45deg);
+  }
+
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 1px solid var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+  .button-solid {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .button-solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .button-line:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .button:disabled {
+    cursor: not-allowed;
+    border-color: var(--line-strong);
+    background: transparent;
+    color: var(--ink-faint);
+  }
+
+  .field {
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-raised);
+    padding: 0.5rem 0.8rem;
+    font-size: 1rem;
+    transition: border-color 150ms;
+  }
+  .field:hover {
+    border-color: var(--ink-faint);
+  }
+
+  /*
+   * File-tree branches, drawn like the arms of the logo: a rule that leaves the
+   * trunk at the height of the first line. The last branch ends the trunk.
+   */
+  .tree,
+  .tree ul {
+    --indent: 1.5rem;
+    --half-line: 1rem;
+  }
+  .tree ul {
+    margin-left: 0.4rem;
+  }
+  .tree li {
+    position: relative;
+  }
+  .tree ul > li {
+    padding-left: var(--indent);
+  }
+  .tree ul > li::before,
+  .tree ul > li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    background: var(--line-strong);
+  }
+  .tree ul > li::before {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+  }
+  .tree ul > li:last-child::before {
+    bottom: auto;
+    height: var(--half-line);
+  }
+  .tree ul > li::after {
+    top: var(--half-line);
+    width: calc(var(--indent) - 0.55rem);
+    height: 1px;
+  }
+}
+
+@layer utilities {
+  .shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+}
+
+/* First paint of the homepage: the last branch grows out of the tree. */
+@keyframes grow-branch {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -10% 0 0);
+  }
+}
+.grow-branch {
+  animation: grow-branch 900ms var(--ease-out) 350ms both;
+}
+
+dialog::backdrop {
+  background: rgb(18 16 16 / 0.45);
+}
+dialog[open] {
+  animation: rise 180ms var(--ease-out);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@media print {
+  header,
+  footer,
+  aside,
+  [data-print="hide"] {
+    display: none !important;
+  }
+}

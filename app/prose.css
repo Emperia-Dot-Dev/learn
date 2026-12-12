@@ -1,0 +1,315 @@
+/* Reading styles for rendered Markdown. Sizes are tuned for long technical texts. */
+.prose {
+  --flow: 1.2em;
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+}
+
+.prose > * + *,
+.prose :is(blockquote, details, li, .alert-body) > * + * {
+  margin-top: var(--flow);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose :is(h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.prose h2 {
+  margin-top: 2.6em;
+  font-size: 1.5rem;
+}
+.prose h3 {
+  margin-top: 2em;
+  font-size: 1.2rem;
+}
+.prose :is(h4, h5, h6) {
+  margin-top: 1.7em;
+  font-size: 1.0625rem;
+}
+.prose :is(h2, h3, h4, h5, h6) + * {
+  margin-top: 0.75em;
+}
+.prose :is(h2 + h3, h3 + h4) {
+  margin-top: 1em;
+}
+
+.prose .heading-anchor {
+  margin-inline-start: 0.35em;
+  color: var(--ink-faint);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.prose :is(h2, h3, h4):hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose a:not([class]) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prose a:not([class]):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Lists */
+.prose :is(ul, ol) {
+  padding-inline-start: 1.6rem;
+}
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-top: 0.45em;
+}
+.prose ul > li {
+  position: relative;
+  list-style: none;
+}
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.2rem;
+  top: 0.66em;
+  width: 0.375rem;
+  height: 0.375rem;
+  background: var(--accent-node);
+  transform: rotate(45deg);
+}
+.prose ul ul > li::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--accent-node);
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose ol > li::marker {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.prose .contains-task-list {
+  padding-inline-start: 0;
+}
+.prose .task-list-item::before {
+  display: none;
+}
+.prose .task-list-item input {
+  width: 1rem;
+  height: 1rem;
+  margin-inline-end: 0.6rem;
+  vertical-align: -0.14em;
+  accent-color: var(--accent);
+}
+.prose li > .contains-task-list {
+  padding-inline-start: 1.6rem;
+}
+
+/* Quotes and callouts */
+.prose blockquote {
+  border-inline-start: 3px solid var(--line-strong);
+  padding-inline-start: 1.25rem;
+  color: var(--ink-soft);
+}
+.prose .alert {
+  --tone: var(--ink-faint);
+  --tint: var(--paper-sunken);
+  margin-block: 1.6em;
+  padding: 1rem 1.25rem;
+  background: var(--tint);
+  font-size: 0.97em;
+}
+.prose .alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  color: var(--tone);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.prose .alert-body > :first-child {
+  margin-top: 0;
+}
+.prose .alert[data-variant="tip"] {
+  --tone: var(--good);
+  --tint: var(--good-soft);
+}
+.prose .alert[data-variant="warning"] {
+  --tone: var(--warn);
+  --tint: var(--warn-soft);
+}
+.prose .alert:is([data-variant="important"], [data-variant="caution"]) {
+  --tone: var(--accent);
+  --tint: var(--accent-soft);
+}
+
+/* Code */
+.prose :not(pre) > code {
+  padding: 0.12em 0.36em;
+  background: var(--paper-sunken);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+[data-theme="dark"] .prose :not(pre) > code {
+  background: var(--line);
+}
+.code-block {
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+.prose .code-block {
+  margin-block: 1.6em;
+}
+.code {
+  direction: ltr;
+  overflow-x: auto;
+  padding-block: 0.95rem;
+  color: var(--code-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+.code code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+.code .line {
+  display: inline-block;
+  width: 100%;
+  padding-inline: 1.1rem;
+}
+.code .line-emphasis {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 var(--accent-node);
+}
+
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
+}
+.prose .table-scroll {
+  margin-block: 1.6em;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9688rem;
+  line-height: 1.55;
+}
+.prose :is(th, td) {
+  padding-block: 0.65rem;
+  padding-inline-end: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.prose :is(th, td)[align="right"] {
+  text-align: right;
+}
+.prose :is(th, td)[align="center"] {
+  text-align: center;
+}
+.prose th {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Diagrams are measured outside the text, so its spacing must not apply inside them. */
+.prose .diagram {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.prose .diagram p {
+  margin: 0;
+}
+
+/* Media */
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+.prose hr {
+  margin-block: 3em;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.prose kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.prose details {
+  border-block: 1px solid var(--line);
+  padding-block: 0.7rem;
+}
+.prose details + details {
+  margin-top: -1px;
+}
+.prose summary {
+  color: var(--ink);
+  font-weight: 500;
+}
+.prose details[open] > summary {
+  margin-bottom: 0.9rem;
+}
+
+/* Math */
+.prose .katex {
+  font-size: 1.12em;
+  color: var(--ink);
+}
+.prose .katex-display {
+  margin-block: 1.5em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+/* Footnotes */
+.prose .footnotes {
+  margin-top: 3.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.prose .footnotes > h2 {
+  font-size: 1rem;
+}
+.prose .sr-only {
+  margin: 0;
+}
+
+/* Compact variant for quiz answers and explanations */
+.prose-compact {
+  --flow: 0.7em;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.prose-compact .code-block {
+  margin-block: 0.75em;
+}
