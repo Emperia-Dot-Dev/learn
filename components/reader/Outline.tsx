@@ -1,0 +1,65 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { Entry, OutlineItem, Resource } from "@/lib/content/types";
+
+/** Navigation inside a resource: lessons, quizzes and files. */
+export function Outline({ resource, current }: { resource: Resource; current: Entry }) {
+  const link = (route: string, title: string, hint?: string) => {
+    const isCurrent = route === current.route;
+    return (
+      <li key={route} className="relative border-l border-line-strong pl-5">
+        {isCurrent && <span className="diamond absolute top-3 -left-[0.3rem] text-[1.1rem]" aria-hidden="true" />}
+        <Link
+          href={route}
+          aria-current={isCurrent ? "page" : undefined}
+          className={`block py-1.5 leading-snug transition-colors hover:text-accent ${isCurrent ? "font-semibold text-ink" : "text-soft"}`}
+        >
+          {title}
+          {hint && <span className="ml-2 text-sm font-normal text-faint">{hint}</span>}
+        </Link>
+      </li>
+    );
+  };
+
+  const renderItems = (items: OutlineItem[]): ReactNode =>
+    items.map((item) =>
+      item.kind === "section" ? (
+        <li key={item.title} className="pt-4 first:pt-0">
+          <p className="pb-1 font-semibold text-ink">{item.title}</p>
+          <ul>{renderItems(item.items)}</ul>
+        </li>
+      ) : (
+        link(item.route, item.title, item.kind === "quiz" ? "Quiz" : undefined)
+      ),
+    );
+
+  const group = (title: string, children: ReactNode) => (
+    <section className="mt-6">
+      <h3 className="pb-1 font-semibold">{title}</h3>
+      <ul>{children}</ul>
+    </section>
+  );
+
+  return (
+    <nav aria-label={resource.title} className="text-[0.9375rem]">
+      <ul>{link(resource.route, "Overview")}</ul>
+      {resource.outline.length > 0 && (
+        <section className="mt-6">
+          <h3 className="sr-only">Lessons</h3>
+          <ul>{renderItems(resource.outline)}</ul>
+        </section>
+      )}
+      {resource.quizzes.length > 0 &&
+        group("Quizzes", resource.quizzes.map((quiz) => link(quiz.route, quiz.title)))}
+      {resource.documents.length > 0 &&
+        group("Documents", resource.documents.map((item) => link(item.route, item.title, "PDF")))}
+      {resource.furtherReading &&
+        group("More", link(resource.furtherReading.route, resource.furtherReading.title))}
+    </nav>
+  );
+}
+
+/** Whether a resource has anything to navigate between. */
+export const hasOutline = (resource: Resource) =>
+  resource.outline.length + resource.quizzes.length + resource.documents.length > 0 ||
+  resource.furtherReading !== undefined;
