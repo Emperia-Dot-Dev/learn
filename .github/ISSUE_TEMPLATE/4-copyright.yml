@@ -1,0 +1,20 @@
+name: Copyright concern
+description: Material in the library that should not be here.
+title: "Copyright: "
+labels: ["copyright"]
+body:
+  - type: markdown
+    attributes:
+      value: You can also write to contact@emperia.dev if you prefer not to do this in public.
+  - type: input
+    id: page
+    attributes:
+      label: Address of the page or file
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Whose work is it, and where was it first published?
+    validations:
+      required: true

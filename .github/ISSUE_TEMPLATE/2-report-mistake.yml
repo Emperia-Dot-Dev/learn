@@ -1,0 +1,19 @@
+name: Report a mistake
+description: Something in the library is wrong, outdated or unclear.
+title: "Mistake: "
+labels: ["correction"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Address of the page
+      placeholder: https://learn.emperia.dev/learn/it/devops/docker
+    validations:
+      required: true
+  - type: textarea
+    id: mistake
+    attributes:
+      label: What is wrong, and what would be right?
+      description: A source helps us to check it quickly. For a small fix, "Suggest an edit" at the end of the page is even faster.
+    validations:
+      required: true

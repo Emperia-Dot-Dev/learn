@@ -1,0 +1,43 @@
+name: Suggest a topic
+description: Something that should be in the library. You do not have to write it yourself.
+title: "Topic: "
+labels: ["content"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: What should be covered?
+      placeholder: An introduction to Kubernetes for people who know Docker
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Where does it belong?
+      placeholder: IT / DevOps
+  - type: dropdown
+    id: type
+    attributes:
+      label: Which kind of resource?
+      options:
+        - Course
+        - Tutorial
+        - Documentation
+        - Roadmap
+        - Cheat sheet
+        - Book or PDF
+        - Problem set
+        - Quiz
+        - Project
+        - Not sure
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it include?
+      description: Questions it should answer, links to good sources, or what you found missing elsewhere.
+  - type: checkboxes
+    id: author
+    attributes:
+      label: Would you like to write it?
+      options:
+        - label: Yes, or I would like to help
