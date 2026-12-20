@@ -339,7 +339,15 @@ error      content/IT/DevOps/Kubernetes/course.md:24
            Fix: Use a path relative to this file, such as ./diagram.png or ../02-containers.md.
 ```
 
-*Errors* have to be fixed. *Suggestions* are advice. Then look at the result:
+*Errors* have to be fixed. *Suggestions* are advice.
+
+To check only the files you added or changed, and see the address each one will get:
+
+```bash
+npm run validate:added
+```
+
+Then look at the result:
 
 ```bash
 npm run dev
@@ -373,7 +381,7 @@ One resource per pull request is easiest to review. It does not have to be finis
 
 ## 14. What happens after you submit
 
-1. **An automatic check** looks at your files within minutes. If it fails, open **Details** next to it. The report names the file, the line and the fix, and the same notes appear next to your text under *Files changed*. The first check of a new contributor may have to wait until a maintainer starts it.
+1. **An automatic check** looks at your files within minutes. If it fails, open **Details** next to it. The report names the file, the line and the fix, and the same notes appear next to your text under *Files changed*. Under **Added Markdown** you find every Markdown file you added or changed, with its address on the site or what is wrong with it. The first check of a new contributor may have to wait until a maintainer starts it.
 2. **A maintainer reads it** for correctness, clarity and copyright. Expect questions and suggestions, also if it is very good.
 3. **You change what is needed** by editing the files on the same branch. The pull request updates itself.
 4. **It is merged.** The site rebuilds, and your resource is online a few minutes later, with your name on it.
@@ -464,6 +472,7 @@ Some readers use a screen reader, a keyboard or a small phone. A few habits help
 | What you see | Why | What to do |
 | --- | --- | --- |
 | "This folder has material in it but no entry file" | `course.md` or a similar file is missing or misspelled | Add it, directly in the folder of the resource |
+| "This file is outside the content folder" | It was added at the top of the repository, or in a folder with another name | Move it into `content/` |
 | "This file sits directly in a category" | Each resource needs its own folder | Move `SSH.md` to `SSH/tutorial.md` |
 | "The frontmatter is not valid YAML" | Often a colon in a title | Use quotes: `title: "Docker: the basics"` |
 | "The frontmatter block is never closed" | The second `---` is missing | Add it on its own line after the last field |

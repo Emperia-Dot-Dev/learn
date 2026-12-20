@@ -142,6 +142,7 @@ Open <http://localhost:3000>. After changing a file in `content/`, reload the pa
 | --- | --- |
 | `npm run dev` | Preview with your changes |
 | `npm run validate` | Check `content/` and explain what to fix |
+| `npm run validate:added` | Check only the Markdown files you added or changed |
 | `npm run build` | Build the site as it will be published |
 | `npm start` | Serve that build |
 | `npm test` | Test the content engine |

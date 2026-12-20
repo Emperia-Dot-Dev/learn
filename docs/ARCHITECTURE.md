@@ -26,6 +26,7 @@ flowchart LR
 | `lib/content/links.ts` | Where a link in a Markdown file points |
 | `lib/content/quiz.ts`, `quiz-data.ts` | Reads quizzes, separates questions from answers |
 | `lib/content/validate.ts` | Turns problems into explanations |
+| `lib/content/check-files.ts` | Judges the files of a pull request one by one, also those the site would leave out |
 | `lib/content/history.ts` | Dates and contributors from git |
 | `lib/content/translation.ts` | Reads translations, notices outdated ones, compares their structure |
 | `lib/i18n/` | Languages, interface texts, plural forms and dates |
