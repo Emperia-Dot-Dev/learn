@@ -3,28 +3,31 @@ import Link from "next/link";
 import { GitHubIcon } from "@/components/brand/GitHubIcon";
 import { Logo } from "@/components/brand/Logo";
 import { SearchTrigger } from "@/components/search/SearchTrigger";
+import { getDictionary } from "@/lib/i18n";
+import { localise, type Language } from "@/lib/i18n/languages";
 import { github } from "@/lib/site";
+import { LanguageMenu } from "./LanguageMenu";
 import { NavLink } from "./NavLink";
 import { ThemeToggle } from "./ThemeToggle";
 
-const links = [
-  { href: "/explore", label: "Explore" },
-  { href: "/contribute", label: "Contribute" },
-  { href: "/about", label: "About" },
-];
-
 const iconButton = "flex size-11 items-center justify-center text-soft transition-colors hover:text-accent";
 
-export function Header() {
+export function Header({ language }: { language: Language }) {
+  const t = getDictionary(language).common;
+  const links = [
+    { href: "/explore", label: t.explore },
+    { href: "/contribute", label: t.contribute },
+    { href: "/about", label: t.about },
+  ];
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="shell flex h-16 items-center gap-2">
-        <Link href="/" className="mr-auto md:mr-8" aria-label="Learn X, home">
+      <div className="shell flex h-16 items-center gap-1 sm:gap-2">
+        <Link href={localise("/", language)} className="me-auto md:me-6 xl:me-8" aria-label={t.home}>
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="mr-auto hidden md:block">
-          <ul className="flex gap-7">
+        <nav aria-label={t.mainNavigation} className="me-auto hidden md:block">
+          <ul className="flex gap-5 whitespace-nowrap xl:gap-7">
             {links.map((link) => (
               <li key={link.href}>
                 <NavLink href={link.href}>{link.label}</NavLink>
@@ -34,12 +37,13 @@ export function Header() {
         </nav>
 
         <SearchTrigger variant="header" />
-        <a href={github.url} className={`${iconButton} hidden md:flex`} aria-label="Learn X on GitHub">
+        <LanguageMenu />
+        <a href={github.url} className={`${iconButton} hidden lg:flex`} aria-label={t.github}>
           <GitHubIcon />
         </a>
-        <ThemeToggle className={`${iconButton} -mr-3`} />
+        <ThemeToggle className={`${iconButton} max-sm:hidden md:-me-3`} />
 
-        <button type="button" popoverTarget="site-menu" className={`${iconButton} -mr-3 md:hidden`} aria-label="Menu">
+        <button type="button" popoverTarget="site-menu" className={`${iconButton} -me-3 md:hidden`} aria-label={t.menu}>
           <Menu className="size-5" aria-hidden="true" />
         </button>
         <div
@@ -47,7 +51,7 @@ export function Header() {
           popover="auto"
           className="inset-x-0 top-16 bottom-auto m-0 w-full max-w-none border-b border-line bg-paper text-ink shadow-lg backdrop:bg-ink/20"
         >
-          <nav aria-label="Main">
+          <nav aria-label={t.mainNavigation}>
             <ul className="shell divide-y divide-line py-2">
               {links.map((link) => (
                 <li key={link.href}>
@@ -56,10 +60,11 @@ export function Header() {
                   </NavLink>
                 </li>
               ))}
-              <li>
+              <li className="flex items-center justify-between">
                 <a href={github.url} className="flex items-center gap-2.5 py-4 text-lg text-soft">
                   <GitHubIcon /> GitHub
                 </a>
+                <ThemeToggle className={`${iconButton} -me-3 sm:hidden`} />
               </li>
             </ul>
           </nav>

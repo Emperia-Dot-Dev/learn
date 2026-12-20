@@ -4,8 +4,6 @@ import { resourceTypeIds, resourceTypes, type ResourceTypeId } from "./resource-
 
 export interface Template {
   type: ResourceTypeId;
-  label: string;
-  description: string;
   entryFile: string;
   /** Starting text of the entry file. */
   source: string;
@@ -17,7 +15,7 @@ export interface Template {
 export function readTemplates(root: string): Template[] {
   return resourceTypeIds.flatMap((type) => {
     const folder = path.join(root, "templates", type);
-    const { label, description, entryFiles } = resourceTypes[type];
+    const { entryFiles } = resourceTypes[type];
     const file = path.join(folder, entryFiles[0]);
     if (!existsSync(file)) return [];
     const companions = readdirSync(folder, { recursive: true, withFileTypes: true })
@@ -25,6 +23,6 @@ export function readTemplates(root: string): Template[] {
       .map((item) => path.relative(folder, path.join(item.parentPath, item.name)).split(path.sep).join("/"))
       .filter((name) => name !== entryFiles[0])
       .sort();
-    return [{ type, label, description, entryFile: entryFiles[0], source: readFileSync(file, "utf8"), companions }];
+    return [{ type, entryFile: entryFiles[0], source: readFileSync(file, "utf8"), companions }];
   });
 }

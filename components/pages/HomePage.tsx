@@ -7,20 +7,24 @@ import { ResourceRow } from "@/components/library/ResourceRow";
 import { SearchTrigger } from "@/components/search/SearchTrigger";
 import { getLibrary } from "@/lib/content";
 import { resourcesUnder, subcategories } from "@/lib/content/navigate";
-import { resourceTypes } from "@/lib/content/resource-types";
 import { byNewest, summarise } from "@/lib/content/summary";
-import { formatDate } from "@/lib/format";
+import { getDictionary } from "@/lib/i18n";
+import { count, formatDate } from "@/lib/i18n/format";
+import { typeLabels } from "@/lib/i18n/labels";
+import { localise, type Language } from "@/lib/i18n/languages";
 import { github, site } from "@/lib/site";
 
-const mapping = [
-  { file: "course.md", result: "The course page, at", address: "/learn/it/devops/kubernetes" },
-  { file: "modules/01-introduction.md", result: "The first lesson, in the sidebar and in search" },
-  { file: "quizzes/quiz.md", result: "An interactive quiz with feedback and a score" },
-  { file: "handbook.pdf", result: "A page with a viewer and a download button" },
-];
-
-export default function HomePage() {
-  const library = getLibrary();
+export function HomePage({ language }: { language: Language }) {
+  const library = getLibrary(language);
+  const dictionary = getDictionary(language);
+  const t = dictionary.home;
+  const to = (path: string) => localise(path, language);
+  const mapping = [
+    { file: "course.md", result: t.mapping.course, address: to("/learn/it/devops/kubernetes") },
+    { file: "modules/01-introduction.md", result: t.mapping.lesson },
+    { file: "quizzes/quiz.md", result: t.mapping.quiz },
+    { file: "handbook.pdf", result: t.mapping.pdf },
+  ];
   const resources = resourcesUnder(library.root);
   const featured = resources
     .filter((resource) => resource.meta.featured)
@@ -34,25 +38,24 @@ export default function HomePage() {
   return (
     <>
       <section className="shell grid gap-x-16 gap-y-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-center lg:pb-28">
-        <div>
+        <div className="min-w-0">
           <h1 className="display text-[min(10.2vw,5rem)] leading-[1.08]! lg:text-[min(5.5vw,5rem)]">
-            Learn anything.
+            {t.title[0]}
             <br />
-            Share everything.
+            {t.title[1]}
           </h1>
           <p className="mt-8 max-w-xl text-xl leading-relaxed text-pretty text-soft">
-            An open library of courses, tutorials, quizzes and PDFs. Every page is a file on GitHub, so anyone can write
-            one, and anyone can make it better.
+            {t.intro}
           </p>
           <div className="mt-9">
             <SearchTrigger variant="hero" />
           </div>
           <p className="mt-5 flex flex-wrap gap-x-7">
-            <Link href="/explore" className="link inline-flex min-h-11 items-center">
-              Browse the library
+            <Link href={to("/explore")} className="link inline-flex min-h-11 items-center">
+              {t.browse}
             </Link>
-            <Link href="/contribute" className="link inline-flex min-h-11 items-center">
-              Add a resource
+            <Link href={to("/contribute")} className="link inline-flex min-h-11 items-center">
+              {t.add}
             </Link>
           </p>
         </div>
@@ -62,27 +65,27 @@ export default function HomePage() {
       <section className="border-t border-line bg-sunken py-20 sm:py-24" aria-labelledby="categories">
         <div className="shell">
           <h2 id="categories" className="mb-10 text-xl font-semibold">
-            Browse by category
+            {t.byCategory}
           </h2>
-          <CategoryIndex categories={subcategories(library.root)} />
+          <CategoryIndex language={language} categories={subcategories(library.root)} />
         </div>
       </section>
 
       <section className="shell grid gap-x-16 gap-y-16 py-20 sm:py-28 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
         {featured.length > 0 && (
           <div>
-            <h2 className="display text-4xl">A good place to start</h2>
+            <h2 className="display text-4xl">{t.featured}</h2>
             <ul className="mt-8">
               {featured.map((resource) => (
                 <li key={resource.route}>
-                  <ResourceRow resource={resource} />
+                  <ResourceRow resource={resource} language={language} t={dictionary} />
                 </li>
               ))}
             </ul>
           </div>
         )}
         <div>
-          <h2 className="display text-4xl">Recently added</h2>
+          <h2 className="display text-4xl">{t.recent}</h2>
           <ul className="mt-8">
             {recent.map((resource) => (
               <li key={resource.route} className="group relative border-t border-line py-4">
@@ -90,14 +93,19 @@ export default function HomePage() {
                   {resource.title}
                 </Link>
                 <p className="mt-0.5 text-[0.9375rem] text-faint">
-                  {resourceTypes[resource.type].label}
-                  {resource.added && `, ${formatDate(resource.added)}`}
+                  <bdi>{typeLabels(dictionary, resource.type).label}</bdi>
+                  {resource.added && (
+                    <>
+                      {" · "}
+                      <bdi>{formatDate(language, resource.added)}</bdi>
+                    </>
+                  )}
                 </p>
               </li>
             ))}
           </ul>
-          <Link href="/explore" className="link mt-4 inline-flex min-h-11 items-center gap-2">
-            All {resources.length} resources <ArrowRight className="size-4" aria-hidden="true" />
+          <Link href={to("/explore")} className="link mt-4 inline-flex min-h-11 items-center gap-2">
+            {count(language, resources.length, t.all)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -106,35 +114,43 @@ export default function HomePage() {
         <div className="shell grid gap-x-16 gap-y-14 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 id="contribute" className="display text-[clamp(2.25rem,5vw,3.75rem)]">
-              Add a folder.
+              {t.publishTitle[0]}
               <br />
-              Publish a course.
+              {t.publishTitle[1]}
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed opacity-90">
-              There is no form to fill in and no account to create here. Write in Markdown, open a pull request, and once it
-              is merged your files become pages. You never touch the code of this site.
+              {t.publish}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
-                href="/contribute"
+                href={to("/contribute")}
                 className="button border-paper! bg-paper text-ink hover:border-accent-soft! hover:bg-accent-soft dark:border-ink! dark:bg-ink dark:text-paper dark:hover:border-accent! dark:hover:bg-accent"
               >
-                How to contribute
+                {t.how}
               </Link>
               <a href={github.url} className="button border-current! hover:bg-paper hover:text-ink dark:hover:bg-ink dark:hover:text-paper">
-                <GitHubIcon className="size-4" /> View on GitHub
+                <GitHubIcon className="size-4" /> {t.viewOnGitHub}
               </a>
             </div>
           </div>
           <div>
-            <p className="font-mono text-[0.9375rem] opacity-70">content/IT/DevOps/Kubernetes/</p>
+            <p dir="ltr" translate="no" className="font-mono text-[0.9375rem] opacity-80 rtl:text-right">content/IT/DevOps/Kubernetes/</p>
             <dl className="mt-3 border-t border-current/30">
               {mapping.map(({ file, result, address }) => (
                 <div key={file} className="grid gap-x-8 gap-y-1 border-b border-current/30 py-4 sm:grid-cols-[16.5rem_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[16.5rem_minmax(0,1fr)]">
-                  <dt className="font-mono text-[0.9375rem] whitespace-nowrap">{file}</dt>
+                  <dt translate="no" className="font-mono text-[0.9375rem] whitespace-nowrap">
+                    <bdi dir="ltr">{file}</bdi>
+                  </dt>
                   <dd className="min-w-0 opacity-90">
                     {result}
-                    {address && <span className="font-mono text-[0.9375rem] break-words"> {address}</span>}
+                    {address && (
+                      <>
+                        {" "}
+                        <bdi dir="ltr" translate="no" className="font-mono text-[0.9375rem] break-words">
+                          {address}
+                        </bdi>
+                      </>
+                    )}
                   </dd>
                 </div>
               ))}
@@ -149,8 +165,9 @@ export default function HomePage() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: site.fullName,
-            url: site.url,
-            description: site.description,
+            url: site.url + to("/"),
+            inLanguage: language,
+            description: dictionary.meta.description,
             publisher: { "@type": "Organization", name: site.organization.name, url: site.organization.url },
           }).replace(/</g, "\\u003c"),
         }}

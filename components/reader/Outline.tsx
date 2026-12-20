@@ -1,21 +1,25 @@
 import Link from "next/link";
+import { Isolated } from "@/components/i18n/Isolated";
 import type { ReactNode } from "react";
 import type { Entry, OutlineItem, Resource } from "@/lib/content/types";
+import { getDictionary } from "@/lib/i18n";
+import type { Language } from "@/lib/i18n/languages";
 
 /** Navigation inside a resource: lessons, quizzes and files. */
-export function Outline({ resource, current }: { resource: Resource; current: Entry }) {
+export function Outline({ language, resource, current }: { language: Language; resource: Resource; current: Entry }) {
+  const t = getDictionary(language).reader;
   const link = (route: string, title: string, hint?: string) => {
     const isCurrent = route === current.route;
     return (
-      <li key={route} className="relative border-l border-line-strong pl-5">
-        {isCurrent && <span className="diamond absolute top-3 -left-[0.3rem] text-[1.1rem]" aria-hidden="true" />}
+      <li key={route} className="relative border-s border-line-strong ps-5">
+        {isCurrent && <span className="diamond absolute top-3 -start-[0.3rem] text-[1.1rem]" aria-hidden="true" />}
         <Link
           href={route}
           aria-current={isCurrent ? "page" : undefined}
           className={`block py-1.5 leading-snug transition-colors hover:text-accent ${isCurrent ? "font-semibold text-ink" : "text-soft"}`}
         >
-          {title}
-          {hint && <span className="ml-2 text-sm font-normal text-faint">{hint}</span>}
+          <Isolated>{title}</Isolated>
+          {hint && <bdi className="mx-2 text-sm font-normal text-faint">{hint}</bdi>}
         </Link>
       </li>
     );
@@ -29,7 +33,7 @@ export function Outline({ resource, current }: { resource: Resource; current: En
           <ul>{renderItems(item.items)}</ul>
         </li>
       ) : (
-        link(item.route, item.title, item.kind === "quiz" ? "Quiz" : undefined)
+        link(item.route, item.title, item.kind === "quiz" ? t.quizHint : undefined)
       ),
     );
 
@@ -42,19 +46,19 @@ export function Outline({ resource, current }: { resource: Resource; current: En
 
   return (
     <nav aria-label={resource.title} className="text-[0.9375rem]">
-      <ul>{link(resource.route, "Overview")}</ul>
+      <ul>{link(resource.route, t.overview)}</ul>
       {resource.outline.length > 0 && (
         <section className="mt-6">
-          <h3 className="sr-only">Lessons</h3>
+          <h3 className="sr-only">{t.lessons}</h3>
           <ul>{renderItems(resource.outline)}</ul>
         </section>
       )}
       {resource.quizzes.length > 0 &&
-        group("Quizzes", resource.quizzes.map((quiz) => link(quiz.route, quiz.title)))}
+        group(t.quizzes, resource.quizzes.map((quiz) => link(quiz.route, quiz.title)))}
       {resource.documents.length > 0 &&
-        group("Documents", resource.documents.map((item) => link(item.route, item.title, "PDF")))}
+        group(t.documents, resource.documents.map((item) => link(item.route, item.title, "PDF")))}
       {resource.furtherReading &&
-        group("More", link(resource.furtherReading.route, resource.furtherReading.title))}
+        group(t.more, link(resource.furtherReading.route, resource.furtherReading.title))}
     </nav>
   );
 }

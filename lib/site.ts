@@ -27,6 +27,7 @@ export const github = {
   url: repoUrl,
   forkUrl: `${repoUrl}/fork`,
   issuesUrl: `${repoUrl}/issues/new/choose`,
+  reportUrl: `${repoUrl}/issues/new?template=2-report-mistake.yml`,
   pullsUrl: `${repoUrl}/pulls`,
   contributorsUrl: `${repoUrl}/graphs/contributors`,
   /** View a repository file or folder. */

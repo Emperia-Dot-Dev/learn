@@ -54,7 +54,7 @@ test("a Kubernetes course added as plain files is published in full", async (t) 
     library.assets.get("IT/DevOps/Kubernetes/kubernetes-handbook.pdf")?.url,
     "/files/it/devops/kubernetes/kubernetes-handbook.pdf",
   );
-  assert.ok(buildSearchIndex(library).some((item) => item.title === "Kubernetes basics" && item.kind === "Course"));
+  assert.ok(buildSearchIndex(library).some((item) => item.title === "Kubernetes basics" && item.kind === "course"));
 });
 
 test("every template is valid content as it is", async (t) => {

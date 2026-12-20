@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { localise, splitPath } from "@/lib/i18n/languages";
 
 /** The library lives under both /explore and /learn. */
 const isCurrent = (href: string, pathname: string) =>
@@ -14,16 +15,18 @@ export function NavLink({
   className = "",
   closeMenu,
 }: {
+  /** English address; the link keeps the language of the page it is on. */
   href: string;
   children: ReactNode;
   className?: string;
   /** Id of the popover to close, for links inside the mobile menu. */
   closeMenu?: string;
 }) {
-  const current = isCurrent(href, usePathname());
+  const { language, path } = splitPath(usePathname());
+  const current = isCurrent(href, path);
   return (
     <Link
-      href={href}
+      href={localise(href, language)}
       aria-current={current ? "page" : undefined}
       onClick={closeMenu ? () => document.getElementById(closeMenu)?.hidePopover() : undefined}
       className={`text-[0.9375rem] underline-offset-8 transition-colors hover:text-accent ${

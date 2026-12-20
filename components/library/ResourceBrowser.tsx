@@ -4,10 +4,15 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useId, useMemo, type ReactNode } from "react";
-import { resourceTypeIds, resourceTypes } from "@/lib/content/resource-types";
+import { useI18n } from "@/components/i18n/I18n";
+import { isolatedText } from "@/components/i18n/Isolated";
+import { TextWithLink } from "@/components/i18n/TextWithLink";
+import { resourceTypeIds } from "@/lib/content/resource-types";
 import { levels } from "@/lib/content/levels";
 import { byNewest, type ResourceSummary } from "@/lib/content/summary";
-import { plural } from "@/lib/format";
+import { count, fill } from "@/lib/i18n/format";
+import { typeLabels } from "@/lib/i18n/labels";
+import { languages } from "@/lib/i18n/languages";
 import { tokenize } from "@/lib/tokenize";
 import { ResourceRow } from "./ResourceRow";
 
@@ -56,6 +61,8 @@ export function ResourceList({
   onClear?: () => void;
 }) {
   const id = useId();
+  const { language, t, to } = useI18n();
+  const { locale } = languages[language];
 
   const options = useMemo(() => {
     const tags = new Map<string, number>();
@@ -63,10 +70,10 @@ export function ResourceList({
     return {
       types: resourceTypeIds.filter((type) => resources.some((resource) => resource.type === type)),
       levels: levels.filter((level) => resources.some((resource) => resource.level === level)),
-      tags: [...tags].sort(([a], [b]) => a.localeCompare(b)),
+      tags: [...tags].sort(([a], [b]) => a.localeCompare(b, locale)),
       hasDates: resources.some((resource) => resource.updated),
     };
-  }, [resources]);
+  }, [resources, locale]);
 
   const sort = filters.sort ?? "title";
   const shown = useMemo(() => {
@@ -82,8 +89,8 @@ export function ResourceList({
         );
         return words.every((word) => haystack.some((candidate) => candidate.startsWith(word)));
       })
-      .sort(sort === "updated" ? byNewest("updated") : (a, b) => a.title.localeCompare(b.title));
-  }, [resources, filters.q, filters.type, filters.level, filters.tag, sort]);
+      .sort(sort === "updated" ? byNewest("updated") : (a, b) => a.title.localeCompare(b.title, locale));
+  }, [resources, filters.q, filters.type, filters.level, filters.tag, sort, locale]);
 
   const isFiltered = Boolean(filters.q || filters.type || filters.level || filters.tag);
 
@@ -108,14 +115,14 @@ export function ResourceList({
       <search className="grid grid-cols-2 gap-x-4 gap-y-4 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <label htmlFor={`${id}-q`} className="mb-1.5 block text-sm text-faint">
-            Filter by word
+            {t.browser.word}
           </label>
           <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" aria-hidden="true" />
+            <Search className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-faint" aria-hidden="true" />
             <input
               id={`${id}-q`}
               type="search"
-              className="field pl-9!"
+              className="field ps-9!"
               value={filters.q ?? ""}
               onChange={(event) => onChange?.("q", event.target.value)}
               readOnly={!onChange}
@@ -124,44 +131,46 @@ export function ResourceList({
         </div>
         {select(
           "type",
-          "Type",
+          t.browser.type,
           <>
-            <option value="">All types</option>
+            <option value="">{t.browser.allTypes}</option>
             {options.types.map((type) => (
               <option key={type} value={type}>
-                {resourceTypes[type].plural}
+                {typeLabels(t, type).plural}
               </option>
             ))}
           </>,
         )}
         {select(
           "level",
-          "Level",
+          t.browser.level,
           <>
-            <option value="">All levels</option>
+            <option value="">{t.browser.allLevels}</option>
             {options.levels.map((level) => (
-              <option key={level}>{level}</option>
+              <option key={level} value={level}>
+                {t.levels[level]}
+              </option>
             ))}
           </>,
         )}
         {select(
           "tag",
-          "Tag",
+          t.browser.tag,
           <>
-            <option value="">All tags</option>
+            <option value="">{t.browser.allTags}</option>
             {options.tags.map(([tag, count]) => (
               <option key={tag} value={tag}>
-                {tag} ({count})
+                {isolatedText(tag)} ({count})
               </option>
             ))}
           </>,
         )}
         {select(
           "sort",
-          "Sort by",
+          t.browser.sort,
           <>
-            <option value="">Title, A to Z</option>
-            {options.hasDates && <option value="updated">Recently updated</option>}
+            <option value="">{t.browser.byTitle}</option>
+            {options.hasDates && <option value="updated">{t.browser.byUpdate}</option>}
           </>,
         )}
       </search>
@@ -169,12 +178,15 @@ export function ResourceList({
       <div className="mt-8 flex min-h-11 items-center justify-between gap-4">
         <p role="status" className="text-[0.9375rem] text-faint">
           {isFiltered
-            ? `${shown.length} of ${plural(resources.length, "resource")}`
-            : plural(resources.length, "resource")}
+            ? fill(t.browser.filtered, {
+                shown: shown.length,
+                total: count(language, resources.length, t.common.resources),
+              })
+            : count(language, resources.length, t.common.resources)}
         </p>
         {isFiltered && (
           <button type="button" onClick={onClear} className="link min-h-11 text-[0.9375rem]">
-            Clear filters
+            {t.browser.clear}
           </button>
         )}
       </div>
@@ -183,17 +195,20 @@ export function ResourceList({
         <ul>
           {shown.map((resource) => (
             <li key={resource.route}>
-              <ResourceRow resource={resource} showTrail={showTrail} />
+              <ResourceRow resource={resource} language={language} t={t} showTrail={showTrail} />
             </li>
           ))}
         </ul>
       ) : (
         <p className="border-t border-line py-10 text-soft">
-          No resource matches these filters. Remove one, or{" "}
-          <Link href="/contribute" className="link">
-            add what is missing
-          </Link>
-          .
+          <TextWithLink
+            text={t.browser.nothing}
+            link={(words) => (
+              <Link href={to("/contribute")} className="link">
+                {words}
+              </Link>
+            )}
+          />
         </p>
       )}
     </div>

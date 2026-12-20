@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useI18n } from "@/components/i18n/I18n";
 
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -41,6 +42,7 @@ async function draw(id: string, source: string): Promise<string> {
  * is about to be seen. The text version is always available below it.
  */
 export function Diagram({ source }: { source: string }) {
+  const { t } = useI18n();
   const figure = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const id = `diagram-${useId().replace(/[^\w-]/g, "")}`;
@@ -90,12 +92,14 @@ export function Diagram({ source }: { source: string }) {
       <div
         ref={canvas}
         role="img"
-        aria-label="Diagram. Its text version follows."
+        aria-label={t.markdown.diagram}
+        dir="ltr"
+        translate="no"
         className={`diagram overflow-x-auto p-5 [&_svg]:mx-auto [&_svg]:h-auto ${state === "waiting" ? "min-h-40" : ""} ${state === "failed" ? "hidden" : ""}`}
       />
       <details open={state === "failed"} className="border-0! px-5 py-2! text-sm">
-        <summary className="text-faint! font-normal!">Diagram as text</summary>
-        <pre className="overflow-x-auto pb-2 font-mono text-[0.875rem] leading-relaxed">{source}</pre>
+        <summary className="text-faint! font-normal!">{t.markdown.diagramText}</summary>
+        <pre dir="ltr" translate="no" className="overflow-x-auto pb-2 font-mono text-[0.875rem] leading-relaxed">{source}</pre>
       </details>
     </figure>
   );

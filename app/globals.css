@@ -94,9 +94,9 @@
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
-  --font-display: var(--font-bodoni), "Bodoni 72", Didot, "Times New Roman", serif;
+  --font-display: var(--font-bodoni), var(--font-arabic-display), "Bodoni 72", Didot, "Times New Roman", serif;
 
   /* Nothing on the site is set smaller than this, apart from code labels. */
   --text-sm: 0.9375rem;
@@ -133,6 +133,17 @@
     outline-offset: 3px;
   }
 
+  /* Code and file names keep their order inside right-to-left text. */
+  code,
+  kbd,
+  bdi {
+    unicode-bidi: isolate;
+  }
+  code,
+  kbd {
+    direction: ltr;
+  }
+
   button,
   summary,
   select,
@@ -167,6 +178,22 @@
     line-height: 1.04;
     letter-spacing: -0.018em;
     text-wrap: balance;
+    /* Only words that would not fit on a phone are divided, such as "Informationstechnik". */
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 16 6 5;
+  }
+
+  /*
+   * Arabic letters are joined: letter-spacing would tear them apart, and they
+   * need more height than Latin capitals.
+   */
+  :lang(ar) .display {
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  :lang(ar) :is(.display, .prose h2, .prose h3, .prose h4, [class*="tracking-"]) {
+    letter-spacing: 0;
   }
 
   /* The node that ends every arm of the logo. Not called "node": Mermaid uses that class. */
@@ -202,7 +229,7 @@
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.2;
-    white-space: nowrap;
+    text-align: center;
     transition:
       background-color 150ms,
       border-color 150ms,
@@ -251,19 +278,19 @@
     --half-line: 1rem;
   }
   .tree ul {
-    margin-left: 0.4rem;
+    margin-inline-start: 0.4rem;
   }
   .tree li {
     position: relative;
   }
   .tree ul > li {
-    padding-left: var(--indent);
+    padding-inline-start: var(--indent);
   }
   .tree ul > li::before,
   .tree ul > li::after {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     background: var(--line-strong);
   }
   .tree ul > li::before {

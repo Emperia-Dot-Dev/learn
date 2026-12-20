@@ -3,15 +3,17 @@ import { visit } from "unist-util-visit";
 import { parseMarkdown } from "../markdown/parse";
 import type { Library } from "./discover";
 import { ancestorsOf } from "./navigate";
-import { resourceTypes } from "./resource-types";
+import type { ResourceTypeId } from "./resource-types";
 import type { Entry } from "./types";
+
+/** What a result is: a type of resource, or a part of one. */
+export type SearchKind = ResourceTypeId | "category" | "lesson" | "document";
 
 /** One searchable page. Keys are short because the whole index is downloaded. */
 export interface SearchDocument {
   id: string;
   title: string;
-  /** What the result is: "Course", "Lesson", "Category"... */
-  kind: string;
+  kind: SearchKind;
   /** Where it lives: "IT / DevOps / Docker". */
   trail: string;
   description?: string;
@@ -23,20 +25,7 @@ export interface SearchDocument {
 
 const TEXT_LIMIT = 600;
 
-function kindOf(entry: Entry): string {
-  switch (entry.kind) {
-    case "category":
-      return "Category";
-    case "resource":
-      return resourceTypes[entry.type].label;
-    case "lesson":
-      return "Lesson";
-    case "quiz":
-      return "Quiz";
-    case "document":
-      return "PDF";
-  }
-}
+const kindOf = (entry: Entry): SearchKind => (entry.kind === "resource" ? entry.type : entry.kind);
 
 function digest(body: string): Pick<SearchDocument, "headings" | "text"> {
   const tree = parseMarkdown(body);

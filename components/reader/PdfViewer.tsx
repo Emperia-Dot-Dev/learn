@@ -2,6 +2,7 @@
 
 import { FileText } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { useI18n } from "@/components/i18n/I18n";
 
 const query = "(min-width: 48rem)";
 
@@ -16,15 +17,14 @@ const canEmbed = () => navigator.pdfViewerEnabled !== false && window.matchMedia
 
 /** The browser's own PDF viewer where it works well, a clear way out where it does not. */
 export function PdfViewer({ url, title }: { url: string; title: string }) {
+  const { t } = useI18n();
   const embed = useSyncExternalStore(subscribe, canEmbed, () => undefined);
 
   if (embed === false) {
     return (
       <div className="flex items-start gap-4 border border-line bg-raised p-6">
         <FileText className="size-6 shrink-0 text-accent" aria-hidden="true" />
-        <p className="text-soft">
-          This browser does not show PDFs inside a page. Open the document in its own tab, or download it to read it later.
-        </p>
+        <p className="text-soft">{t.reader.noEmbed}</p>
       </div>
     );
   }

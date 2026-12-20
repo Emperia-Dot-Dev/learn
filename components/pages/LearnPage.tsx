@@ -4,40 +4,44 @@ import { CategoryView, describeCategory, DocumentView, PageView, ResourceView } 
 import { getLibrary } from "@/lib/content";
 import { ancestorsOf, ownerOf } from "@/lib/content/navigate";
 import type { Entry } from "@/lib/content/types";
+import { getDictionary } from "@/lib/i18n";
+import { prefixOf, splitPath, type Language } from "@/lib/i18n/languages";
+import { alternates } from "@/lib/i18n/metadata";
 import { site } from "@/lib/site";
 import "katex/dist/katex.min.css";
 
-/** Every page is generated at build time; anything else is a 404. */
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return [...getLibrary().entries.values()].map((entry) => ({ slug: entry.segments }));
-}
+export const learnParams = (language: Language) =>
+  [...getLibrary(language).entries.values()].map((entry) => ({ slug: entry.segments }));
 
 /** Segments may arrive percent-encoded when they contain non-Latin letters. */
-function findEntry(slug: string[]): Entry {
-  const route = `/learn/${slug.map((segment) => encodeURIComponent(decodeURIComponent(segment))).join("/")}`;
-  return getLibrary().entries.get(route) ?? notFound();
+function findEntry(language: Language, slug: string[]): Entry {
+  const path = slug.map((segment) => encodeURIComponent(decodeURIComponent(segment))).join("/");
+  return getLibrary(language).entries.get(`${prefixOf(language)}/learn/${path}`) ?? notFound();
 }
 
-export async function generateMetadata({ params }: PageProps<"/learn/[...slug]">): Promise<Metadata> {
-  const entry = findEntry((await params).slug);
-  const library = getLibrary();
+export function learnMetadata(language: Language, slug: string[]): Metadata {
+  const entry = findEntry(language, slug);
+  const library = getLibrary(language);
   const owner = entry.kind === "category" ? undefined : ownerOf(library, entry);
   const title = owner && owner !== entry ? `${entry.title}: ${owner.title}` : entry.title;
   const description =
-    entry.description ?? (entry.kind === "category" ? describeCategory(entry) : owner?.description) ?? site.description;
+    entry.description ??
+    (entry.kind === "category" ? describeCategory(language, entry) : owner?.description) ??
+    getDictionary(language).meta.description;
+  const links = alternates(language, splitPath(entry.route).path);
+  // An untranslated page is a copy of the English one; search engines should list only that.
+  const isCopy = "translation" in entry && entry.translation?.state === "missing";
   return {
     title,
     description,
-    alternates: { canonical: entry.route },
+    alternates: isCopy ? { canonical: splitPath(entry.route).path } : links,
     openGraph: { type: entry.kind === "category" ? "website" : "article", title, description, url: entry.route },
   };
 }
 
-export default async function LearnPage({ params }: PageProps<"/learn/[...slug]">) {
-  const entry = findEntry((await params).slug);
-  const library = getLibrary();
+export function LearnPage({ language, slug }: { language: Language; slug: string[] }) {
+  const entry = findEntry(language, slug);
+  const library = getLibrary(language);
 
   switch (entry.kind) {
     case "category":
@@ -55,6 +59,7 @@ export default async function LearnPage({ params }: PageProps<"/learn/[...slug]"
                 name: entry.title,
                 description: entry.description,
                 url: site.url + entry.route,
+                inLanguage: entry.translation?.state === "missing" ? "en" : language,
                 educationalLevel: entry.meta.level,
                 keywords: entry.meta.tags,
                 license: entry.meta.license,

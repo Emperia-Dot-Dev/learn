@@ -1,6 +1,8 @@
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
+import { Isolated } from "@/components/i18n/Isolated";
 import type { Entry, Resource } from "@/lib/content/types";
+import type { Language } from "@/lib/i18n/languages";
 import type { Heading } from "@/lib/markdown/to-hast";
 import { hasOutline, Outline } from "./Outline";
 import { TableOfContents } from "./TableOfContents";
@@ -11,11 +13,13 @@ import { TableOfContents } from "./TableOfContents";
  * the text.
  */
 export function ReaderLayout({
+  language,
   resource,
   current,
   headings = [],
   children,
 }: {
+  language: Language;
   resource: Resource;
   current: Entry;
   headings?: Heading[];
@@ -34,17 +38,17 @@ export function ReaderLayout({
         <>
           <details className="group -mx-5 border-b border-line px-5 lg:hidden">
             <summary className="flex min-h-13 list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
-              <span className="truncate">{resource.title}</span>
+              <span className="truncate"><Isolated>{resource.title}</Isolated></span>
               <ChevronDown className="size-5 shrink-0 text-faint transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
             <div className="pt-1 pb-6">
-              <Outline resource={resource} current={current} />
+              <Outline language={language} resource={resource} current={current} />
             </div>
           </details>
           <div className="max-lg:hidden" data-print="hide">
-            <div className="sticky top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto py-10 pr-2 pl-1">
-              <p className="mb-4 font-semibold">{resource.title}</p>
-              <Outline resource={resource} current={current} />
+            <div className="sticky top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto py-10 pe-2 ps-1">
+              <p className="mb-4 font-semibold"><Isolated>{resource.title}</Isolated></p>
+              <Outline language={language} resource={resource} current={current} />
             </div>
           </div>
         </>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Isolated } from "@/components/i18n/Isolated";
 import { resourcesUnder, subcategories } from "@/lib/content/navigate";
 import type { ContentNode } from "@/lib/content/types";
 
@@ -23,7 +24,7 @@ function Branch({ category, current }: { category: ContentNode; current?: string
         aria-current={isCurrent ? "page" : undefined}
         className={`flex items-baseline gap-2.5 py-1 leading-6 transition-colors hover:text-accent ${isCurrent ? "font-semibold text-accent" : "text-soft"}`}
       >
-        {category.title}
+        <Isolated>{category.title}</Isolated>
         <span className="text-sm font-normal text-faint tabular-nums">{resourcesUnder(category).length}</span>
       </Link>
       {children.length > 0 && (

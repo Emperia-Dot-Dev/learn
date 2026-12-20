@@ -5,7 +5,7 @@ import { tokenize } from "@/lib/tokenize";
 export type Hit = SearchResult & Pick<SearchDocument, "title" | "kind" | "trail" | "description">;
 
 /** A whole resource is usually a better answer than one of its pages. */
-const KIND_WEIGHT: Record<string, number> = { Lesson: 0.7, Quiz: 0.6, PDF: 0.6, Category: 1.1 };
+const KIND_WEIGHT: Partial<Record<SearchDocument["kind"], number>> = { lesson: 0.7, quiz: 0.6, document: 0.6, category: 1.1 };
 
 export function createSearch(documents: SearchDocument[]) {
   const index = new MiniSearch<SearchDocument>({
@@ -18,7 +18,7 @@ export function createSearch(documents: SearchDocument[]) {
       prefix: (term) => term.length > 1,
       fuzzy: (term) => (term.length > 4 ? 0.2 : false),
       combineWith: "AND",
-      boostDocument: (_id, _term, stored) => KIND_WEIGHT[String(stored?.kind)] ?? 1,
+      boostDocument: (_id, _term, stored) => KIND_WEIGHT[stored?.kind as SearchDocument["kind"]] ?? 1,
     },
   });
   index.addAll(documents);

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { translatedLanguages } from "./lib/i18n/languages";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
@@ -33,6 +34,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The site has one root layout for English and one for translations, so no
+  // layout could hold a shared 404 page (app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"] },
 
   async headers() {
@@ -51,12 +55,19 @@ const nextConfig: NextConfig = {
         source: "/files/:path*.pdf",
         headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self'" }],
       },
-      { source: "/quiz-key/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/:language*/quiz-key/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
 
   async redirects() {
-    return [{ source: "/learn", destination: "/explore", permanent: true }];
+    const language = `:language(${translatedLanguages.join("|")})`;
+    return [
+      { source: "/learn", destination: "/explore", permanent: true },
+      { source: `/${language}/learn`, destination: "/:language/explore", permanent: true },
+      // English has no prefix, but people will try one.
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
   },
 };
 

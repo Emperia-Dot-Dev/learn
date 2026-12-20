@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import type { Library } from "@/lib/content/discover";
 import { resourcesUnder } from "@/lib/content/navigate";
 import type { ContentNode } from "@/lib/content/types";
+import { getDictionary } from "@/lib/i18n";
+import { localise } from "@/lib/i18n/languages";
 
 const folderName = (node: ContentNode) => (node.kind === "resource" ? node.dir : node.path).split("/").at(-1);
 const byWeight = (a: ContentNode, b: ContentNode) => resourcesUnder(b).length - resourcesUnder(a).length;
@@ -30,6 +32,7 @@ const count = (branch: ReturnType<typeof choose>[number]): number =>
  * last branch is the visitor's: the L of the logo, waiting for a folder.
  */
 export function HeroTree({ library }: { library: Library }) {
+  const t = getDictionary(library.language).home;
   const branches = choose(library.root.children, 14);
 
   const render = (items: typeof branches): ReactNode =>
@@ -47,14 +50,14 @@ export function HeroTree({ library }: { library: Library }) {
     ));
 
   return (
-    <nav aria-label="A look inside the library" className="tree font-mono text-[0.9375rem]">
+    <nav aria-label={t.tree} dir="ltr" translate="no" className="tree min-w-0 overflow-x-auto font-mono text-[0.9375rem]">
       <p className="leading-8 text-faint">content/</p>
       <ul>
         {render(branches)}
         <li className="grow-branch">
-          <Link href="/contribute" className="inline-flex items-center gap-2.5 leading-8 font-medium text-accent underline-offset-4 hover:underline">
+          <Link href={localise("/contribute", library.language)} className="inline-flex items-center gap-2.5 leading-8 font-medium text-accent underline-offset-4 hover:underline">
             <span className="diamond text-[1.25rem]" aria-hidden="true" />
-            your-topic/
+            {t.yourTopic}/
           </Link>
         </li>
       </ul>

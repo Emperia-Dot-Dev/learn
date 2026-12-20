@@ -4,19 +4,27 @@ import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useI18n } from "@/components/i18n/I18n";
+import { Isolated } from "@/components/i18n/Isolated";
+import { TextWithLink } from "@/components/i18n/TextWithLink";
+import { count, fill } from "@/lib/i18n/format";
+import { kindLabel } from "@/lib/i18n/labels";
+import { localise, type Language } from "@/lib/i18n/languages";
+import { Trail } from "@/components/library/Trail";
 import type { Hit } from "@/lib/search-engine";
 import { OPEN_SEARCH } from "./SearchTrigger";
 
 type SearchFunction = (query: string) => Hit[];
 
-async function loadSearch(): Promise<SearchFunction> {
-  const [{ createSearch }, response] = await Promise.all([import("@/lib/search-engine"), fetch("/search-index.json")]);
+async function loadSearch(language: Language): Promise<SearchFunction> {
+  const [{ createSearch }, response] = await Promise.all([import("@/lib/search-engine"), fetch(localise("/search-index.json", language))]);
   if (!response.ok) throw new Error(`Search index: ${response.status}`);
   return createSearch(await response.json());
 }
 
 /** Site-wide search. The index and engine are only downloaded when it is first opened. */
 export function SearchDialog({ suggestions }: { suggestions: { href: string; label: string }[] }) {
+  const { language, t, to } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const search = useRef<Promise<SearchFunction>>(undefined);
@@ -31,12 +39,12 @@ export function SearchDialog({ suggestions }: { suggestions: { href: string; lab
     if (!dialog.current || dialog.current.open) return;
     dialog.current.showModal();
     input.current?.select();
-    search.current ??= loadSearch();
+    search.current ??= loadSearch(language);
     search.current.catch(() => {
       search.current = undefined;
       setStatus("failed");
     });
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -60,7 +68,7 @@ export function SearchDialog({ suggestions }: { suggestions: { href: string; lab
     setQuery(value);
     setActive(0);
     try {
-      search.current ??= loadSearch();
+      search.current ??= loadSearch(language);
       const run = await search.current;
       // Typing continues while the index loads; only the latest value counts.
       if (input.current?.value !== value) return;
@@ -97,7 +105,7 @@ export function SearchDialog({ suggestions }: { suggestions: { href: string; lab
   return (
     <dialog
       ref={dialog}
-      aria-label="Search Learn X"
+      aria-label={t.search.dialog}
       onClick={(event) => event.target === dialog.current && close()}
       className="m-0 h-dvh max-h-none w-full max-w-none bg-paper text-ink sm:mx-auto sm:mt-[12vh] sm:h-auto sm:max-h-[70vh] sm:max-w-2xl sm:border sm:border-ink"
     >
@@ -108,30 +116,30 @@ export function SearchDialog({ suggestions }: { suggestions: { href: string; lab
             ref={input}
             type="search"
             role="combobox"
-            aria-label="Search courses, lessons and topics"
+            aria-label={t.search.label}
             aria-expanded={hits.length > 0}
             aria-controls={listId}
             aria-activedescendant={hits.length > 0 ? `${listId}-${active}` : undefined}
             aria-autocomplete="list"
             autoComplete="off"
             spellCheck={false}
-            placeholder="Docker, eigenvalues, C++..."
+            placeholder={t.search.placeholder}
             value={query}
             onChange={(event) => update(event.target.value)}
             onKeyDown={onInputKeyDown}
             className="h-16 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden"
           />
-          <button type="button" onClick={close} className="-mr-3 flex size-11 items-center justify-center text-faint hover:text-ink" aria-label="Close search">
+          <button type="button" onClick={close} className="-me-3 flex size-11 items-center justify-center text-faint hover:text-ink" aria-label={t.search.close}>
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <p role="status" className="sr-only">
-            {searching && status === "ready" ? `${hits.length} results` : ""}
+            {searching && status === "ready" ? count(language, hits.length, t.search.count) : ""}
           </p>
 
-          <div id={listId} role="listbox" aria-label="Results" className={hits.length > 0 ? "py-2" : "hidden"}>
+          <div id={listId} role="listbox" aria-label={t.search.results} className={hits.length > 0 ? "py-2" : "hidden"}>
             {hits.map((hit, index) => (
               <Link
                 key={hit.id}
@@ -147,42 +155,46 @@ export function SearchDialog({ suggestions }: { suggestions: { href: string; lab
               >
                 <span className="flex items-baseline gap-2.5 font-medium">
                   <span className={`diamond text-[0.8rem] ${index === active ? "" : "opacity-0"}`} aria-hidden="true" />
-                  {hit.title}
+                  <Isolated>{hit.title}</Isolated>
                 </span>
-                <span className="text-sm text-faint">{hit.kind}</span>
-                {hit.trail && <span className="col-span-2 pl-[1.05rem] text-sm text-faint">{hit.trail}</span>}
+                <span className="text-sm text-faint">{kindLabel(t, hit.kind)}</span>
+                {hit.trail && <span className="col-span-2 ps-[1.05rem] text-sm text-faint"><Trail names={hit.trail.split(" / ")} /></span>}
               </Link>
             ))}
           </div>
 
           {status === "failed" && (
             <p className="px-5 py-8 text-soft">
-              Search could not be loaded. Check your connection and type again, or{" "}
-              <Link href="/explore" onClick={close} className="link">
-                browse the library
-              </Link>
-              .
+              <TextWithLink
+                text={t.search.failed}
+                link={(words) => (
+                  <Link href={to("/explore")} onClick={close} className="link">
+                    {words}
+                  </Link>
+                )}
+              />
             </p>
           )}
 
           {searching && status === "ready" && hits.length === 0 && (
             <div className="px-5 py-8 text-soft">
-              <p>
-                Nothing here about <strong className="font-semibold text-ink">{query}</strong> yet.
-              </p>
+              <p>{fill(t.search.nothing, { query })}</p>
               <p className="mt-1">
-                Know the subject?{" "}
-                <Link href="/contribute" onClick={close} className="link">
-                  Write the first resource
-                </Link>
-                .
+                <TextWithLink
+                  text={t.search.writeIt}
+                  link={(words) => (
+                    <Link href={to("/contribute")} onClick={close} className="link">
+                      {words}
+                    </Link>
+                  )}
+                />
               </p>
             </div>
           )}
 
           {!searching && status !== "failed" && (
             <div className="px-5 py-6">
-              <p className="text-sm text-faint">Or start from a category</p>
+              <p className="text-sm text-faint">{t.search.categories}</p>
               <ul className="mt-2 flex flex-wrap gap-x-6">
                 {suggestions.map(({ href, label }) => (
                   <li key={href}>

@@ -3,6 +3,8 @@
 import type { Root } from "hast";
 import { Check, X } from "lucide-react";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useI18n } from "@/components/i18n/I18n";
+import { count, fill } from "@/lib/i18n/format";
 
 export interface QuizQuestion {
   title?: string;
@@ -30,7 +32,17 @@ const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((
  * An interactive quiz. The answers are not part of the page: they are requested
  * when the reader submits, so looking at the source gives nothing away.
  */
-export function Quiz({ questions, keyUrl }: { questions: QuizQuestion[]; keyUrl: string }) {
+export function Quiz({
+  questions,
+  keyUrl,
+  direction,
+}: {
+  questions: QuizQuestion[];
+  keyUrl: string;
+  /** Direction of the questions, which may not be translated yet. */
+  direction: "ltr" | "rtl" | "auto";
+}) {
+  const { language, t } = useI18n();
   const [answers, setAnswers] = useState<number[][]>(() => questions.map(() => []));
   const [result, setResult] = useState<Result>();
   const [state, setState] = useState<"answering" | "incomplete" | "checking" | "failed">("answering");
@@ -69,7 +81,7 @@ export function Quiz({ questions, keyUrl }: { questions: QuizQuestion[]; keyUrl:
         key,
         correct,
         score: correct.filter(Boolean).length,
-        explanations: key.questions.map(({ explanation }, index) => explanation && <Rendered key={index} tree={explanation} />),
+        explanations: key.questions.map(({ explanation }, index) => explanation && <Rendered key={index} tree={explanation} t={t.markdown} />),
       });
       setState("answering");
       requestAnimationFrame(() => summary.current?.focus());
@@ -91,15 +103,13 @@ export function Quiz({ questions, keyUrl }: { questions: QuizQuestion[]; keyUrl:
       {result && (
         <section className="mb-12 border-y border-ink py-7" aria-labelledby={`${id}-score`}>
           <h2 id={`${id}-score`} ref={summary} tabIndex={-1} className="display text-4xl outline-none">
-            {result.score} of {questions.length} correct
+            {fill(t.quiz.score, { score: result.score, total: questions.length })}
           </h2>
           <p className="mt-2 text-soft">
-            {result.score === questions.length
-              ? "Every answer is right."
-              : "Each question below shows the right answer, and the reason where the author gave one."}
+            {result.score === questions.length ? t.quiz.perfect : t.quiz.review}
           </p>
           <button type="button" onClick={retry} className="button button-line mt-5">
-            Try again
+            {t.quiz.retry}
           </button>
         </section>
       )}
@@ -114,17 +124,17 @@ export function Quiz({ questions, keyUrl }: { questions: QuizQuestion[]; keyUrl:
                 <div id={`${id}-${index}-prompt`}>
                   <p className="flex items-baseline justify-between gap-4 text-[0.9375rem] text-faint">
                     <span>
-                      Question {index + 1}
-                      {question.title && <span className="font-semibold text-ink"> · {question.title}</span>}
+                      {fill(t.quiz.question, { number: index + 1 })}
+                      {question.title && <span className="font-semibold text-ink"> · <bdi>{question.title}</bdi></span>}
                     </span>
                     {result && (
                       <span className={`font-semibold ${result.correct[index] ? "text-good" : "text-accent"}`}>
-                        {result.correct[index] ? "Correct" : "Not quite"}
+                        {result.correct[index] ? t.quiz.correct : t.quiz.incorrect}
                       </span>
                     )}
                   </p>
-                  <div className="prose mt-2 text-ink!">{question.prompt}</div>
-                  {question.multiple && <p className="mt-2 text-[0.9375rem] text-faint">Select all that apply.</p>}
+                  <div dir={direction} className="prose mt-2 text-ink!">{question.prompt}</div>
+                  {question.multiple && <p className="mt-2 text-[0.9375rem] text-faint">{t.quiz.selectAll}</p>}
                 </div>
 
                 <div className="mt-4 grid gap-2">
@@ -148,12 +158,12 @@ export function Quiz({ questions, keyUrl }: { questions: QuizQuestion[]; keyUrl:
                           onChange={() => choose(index, optionIndex, question.multiple)}
                           className="mt-1 size-4 shrink-0 accent-accent outline-none"
                         />
-                        <div className="prose prose-compact min-w-0 flex-1 text-ink!">{option}</div>
+                        <div dir={direction} className="prose prose-compact min-w-0 flex-1 text-ink!">{option}</div>
                         {key && (isCorrect || isChosen) && (
                           <span className={`flex shrink-0 items-center gap-1.5 self-start pt-0.5 text-sm font-medium ${isCorrect ? "text-good" : "text-accent"}`}>
                             {isCorrect ? <Check className="size-4" aria-hidden="true" /> : <X className="size-4" aria-hidden="true" />}
                             <span className={isCorrect && !isChosen ? "" : "max-sm:sr-only"}>
-                              {isCorrect ? (isChosen ? "Your answer, correct" : "Correct answer") : "Your answer"}
+                              {isCorrect ? (isChosen ? t.quiz.yourAnswerCorrect : t.quiz.correctAnswer) : t.quiz.yourAnswer}
                             </span>
                           </span>
                         )}
@@ -164,9 +174,9 @@ export function Quiz({ questions, keyUrl }: { questions: QuizQuestion[]; keyUrl:
               </div>
 
               {result?.explanations[index] && (
-                <div className="mt-4 border-l-3 border-line-strong pl-5">
-                  <p className="text-[0.9375rem] font-semibold">Why</p>
-                  <div className="prose prose-compact mt-1">{result.explanations[index]}</div>
+                <div className="mt-4 border-s-3 border-line-strong ps-5">
+                  <p className="text-[0.9375rem] font-semibold">{t.quiz.why}</p>
+                  <div dir={direction} className="prose prose-compact mt-1">{result.explanations[index]}</div>
                 </div>
               )}
             </li>
@@ -177,17 +187,17 @@ export function Quiz({ questions, keyUrl }: { questions: QuizQuestion[]; keyUrl:
       {!result && (
         <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-7">
           <button type="submit" disabled={state === "checking"} className="button button-solid">
-            {state === "checking" ? "Checking..." : "Submit answers"}
+            {state === "checking" ? t.quiz.checking : t.quiz.submit}
           </button>
           <p role="status" className={`text-[0.9375rem] ${state === "incomplete" || state === "failed" ? "text-accent" : "text-faint"}`}>
             {state === "failed"
-              ? "The answers could not be loaded. Check your connection and submit again."
+              ? t.quiz.failed
               : state === "incomplete"
-                ? `${open} ${open === 1 ? "question still needs" : "questions still need"} an answer.`
-                : `${questions.length - open} of ${questions.length} answered`}
+                ? count(language, open, t.quiz.incomplete)
+                : fill(t.quiz.progress, { done: questions.length - open, total: questions.length })}
           </p>
           <noscript>
-            <p>Checking the answers needs JavaScript.</p>
+            <p>{t.quiz.noScript}</p>
           </noscript>
         </div>
       )}
