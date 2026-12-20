@@ -9,25 +9,16 @@ import { Isolated } from "@/components/i18n/Isolated";
 import { TextWithLink } from "@/components/i18n/TextWithLink";
 import { count, fill } from "@/lib/i18n/format";
 import { kindLabel } from "@/lib/i18n/labels";
-import { localise, type Language } from "@/lib/i18n/languages";
+import { loadSearch } from "@/lib/search-client";
 import { Trail } from "@/components/library/Trail";
 import type { Hit } from "@/lib/search-engine";
 import { OPEN_SEARCH } from "./SearchTrigger";
-
-type SearchFunction = (query: string) => Hit[];
-
-async function loadSearch(language: Language): Promise<SearchFunction> {
-  const [{ createSearch }, response] = await Promise.all([import("@/lib/search-engine"), fetch(localise("/search-index.json", language))]);
-  if (!response.ok) throw new Error(`Search index: ${response.status}`);
-  return createSearch(await response.json());
-}
 
 /** Site-wide search. The index and engine are only downloaded when it is first opened. */
 export function SearchDialog({ suggestions }: { suggestions: { href: string; label: string }[] }) {
   const { language, t, to } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const search = useRef<Promise<SearchFunction>>(undefined);
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
   const [status, setStatus] = useState<"idle" | "ready" | "failed">("idle");
@@ -39,11 +30,7 @@ export function SearchDialog({ suggestions }: { suggestions: { href: string; lab
     if (!dialog.current || dialog.current.open) return;
     dialog.current.showModal();
     input.current?.select();
-    search.current ??= loadSearch(language);
-    search.current.catch(() => {
-      search.current = undefined;
-      setStatus("failed");
-    });
+    loadSearch(language).catch(() => setStatus("failed"));
   }, [language]);
 
   useEffect(() => {
@@ -68,14 +55,12 @@ export function SearchDialog({ suggestions }: { suggestions: { href: string; lab
     setQuery(value);
     setActive(0);
     try {
-      search.current ??= loadSearch(language);
-      const run = await search.current;
+      const run = await loadSearch(language);
       // Typing continues while the index loads; only the latest value counts.
       if (input.current?.value !== value) return;
       setHits(value.trim() ? run(value) : []);
       setStatus("ready");
     } catch {
-      search.current = undefined;
       setStatus("failed");
     }
   }

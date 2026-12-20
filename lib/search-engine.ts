@@ -7,7 +7,9 @@ export type Hit = SearchResult & Pick<SearchDocument, "title" | "kind" | "trail"
 /** A whole resource is usually a better answer than one of its pages. */
 const KIND_WEIGHT: Partial<Record<SearchDocument["kind"], number>> = { lesson: 0.7, quiz: 0.6, document: 0.6, category: 1.1 };
 
-export function createSearch(documents: SearchDocument[]) {
+export type SearchFunction = (query: string, limit?: number, options?: { strict?: boolean }) => Hit[];
+
+export function createSearch(documents: SearchDocument[]): SearchFunction {
   const index = new MiniSearch<SearchDocument>({
     fields: ["title", "tags", "description", "headings", "trail", "text"],
     storeFields: ["title", "kind", "trail", "description"],
@@ -23,9 +25,9 @@ export function createSearch(documents: SearchDocument[]) {
   });
   index.addAll(documents);
 
-  return (query: string, limit = 12): Hit[] => {
+  return (query, limit = 12, { strict = false } = {}) => {
     const all = index.search(query) as Hit[];
     // Nothing contains every word: settle for pages that match some of them.
-    return (all.length > 0 ? all : (index.search(query, { combineWith: "OR" }) as Hit[])).slice(0, limit);
+    return (all.length > 0 || strict ? all : (index.search(query, { combineWith: "OR" }) as Hit[])).slice(0, limit);
   };
 }
