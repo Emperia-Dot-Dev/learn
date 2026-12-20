@@ -1,6 +1,6 @@
 ---
 title: HTTP status codes
-description: Do you know your 401 from your 403? Six questions from everyday API work.
+description: Do you know your 401 from your 403? Seven questions from everyday API work.
 author: Emperia Dot Dev
 level: Beginner
 duration: 5 minutes
@@ -73,10 +73,10 @@ Explanation: Monitoring, caches and clients all trust the status code. An error 
 
 ## Question 7
 
-An API answers `418`. What should the clien do ?
+An API answers `418`. What should the client do?
 
 - [ ] Retry later
 - [ ] Verify the server status
 - [x] Other
 
-Explanation: I'm a teapot (you can read more at [https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418])
+Explanation: `418` means *"I'm a teapot."* You can read more on [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418).
