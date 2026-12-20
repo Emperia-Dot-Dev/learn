@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import katex from "katex";
 import type { Nodes, Root } from "mdast";
+import { toString } from "mdast-util-to-string";
 import { visit } from "unist-util-visit";
 import { parseMarkdown } from "../markdown/parse";
 import { toHast, withoutTitle } from "../markdown/to-hast";
 import { formatBytes, hasValidSignature } from "./assets";
+import { otherLanguageOf } from "./detect-language";
 import { discover, type Library } from "./discover";
 import { resolveLink } from "./links";
 import { parseQuiz } from "./quiz";
@@ -80,6 +82,15 @@ export async function validateContent(contentRoot: string): Promise<{ library: L
     }
 
     checkSyntax(tree, body, report);
+    const foreign = otherLanguageOf(proseOf(tree));
+    if (foreign) {
+      report(
+        "warning",
+        1,
+        `This page seems to be written in ${foreign === "a language that is not English" ? foreign : `${foreign}, not in English`}.`,
+        "Please write in English. We translate every page into the other languages after it is merged.",
+      );
+    }
     if (isQuiz) checkQuiz(tree, body, report);
 
     const targets: { target: string; line?: number; image: boolean; alt?: string | null }[] = [];
@@ -138,6 +149,15 @@ export async function validateContent(contentRoot: string): Promise<{ library: L
   }
 
   return { library, diagnostics: sortDiagnostics(diagnostics) };
+}
+
+/** The sentences of a page, without code and formulas. */
+function proseOf(tree: Root): string {
+  const sentences: string[] = [];
+  visit(tree, (node: Nodes) => {
+    if (node.type === "paragraph" || node.type === "heading" || node.type === "tableCell") sentences.push(toString(node));
+  });
+  return sentences.join("\n");
 }
 
 type Report = (level: Diagnostic["level"], line: number | undefined, message: string, fix: string) => void;
