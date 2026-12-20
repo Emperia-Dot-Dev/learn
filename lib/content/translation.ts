@@ -9,6 +9,7 @@ import { parseMarkdown } from "../markdown/parse";
 import { parseFrontmatter } from "./frontmatter";
 import { isPlainQuestionTitle, parseQuiz } from "./quiz";
 import type { Frontmatter } from "./schema";
+import type { Diagnostic } from "./types";
 
 /**
  * Translations live in translations/<language>/, under the path of the English
@@ -35,15 +36,19 @@ export interface Translation {
   body: string;
   /** Version of the English file it was made from. */
   version?: string;
+  /** Mistakes in the block between the --- lines. */
+  diagnostics: Diagnostic[];
 }
 
 export function parseTranslation(source: string, file: string): Translation {
   const version = HASH_LINE.exec(source)?.[1];
-  const { meta, body } = parseFrontmatter(source.replace(HASH_LINE, ""), file);
+  const { meta, body, diagnostics } = parseFrontmatter(source.replace(HASH_LINE, ""), file);
   return {
     meta: Object.fromEntries(Object.entries(meta).filter(([field]) => (translatedFields as readonly string[]).includes(field))),
     body,
     version,
+    // The line that was taken out counts for the reader of the message.
+    diagnostics: diagnostics.map((item) => (version && item.line ? { ...item, line: item.line + 1 } : item)),
   };
 }
 

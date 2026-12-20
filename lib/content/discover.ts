@@ -37,7 +37,7 @@ const MATERIAL_FOLDERS = new Set([
 ]);
 
 /** Markdown files that are about the repository, not the subject. */
-const IGNORED_MARKDOWN = new Set(["readme.md", "license.md", "contributing.md", "credits.md"]);
+export const IGNORED_MARKDOWN = new Set(["readme.md", "license.md", "contributing.md", "credits.md"]);
 
 const isCategoryFile = (name: string) => name.toLowerCase() === "category.md";
 const isMarkdown = (name: string) => extensionOf(name) === "md";
