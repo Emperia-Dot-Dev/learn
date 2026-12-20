@@ -30,6 +30,27 @@ jobs:
       - name: Check the content folder
         run: npm run validate
 
+  added:
+    name: Added Markdown
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          # Needed to see which files are new.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check each added or changed Markdown file
+        env:
+          # GitHub checks a pull request as it would look once merged: its first parent is main.
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: npm run validate:added -- "$BASE"
+
   site:
     name: Site
     runs-on: ubuntu-latest
