@@ -73,7 +73,7 @@ Why is this better than reading the number, adding one and writing it back? Then
 
 - Links that expire
 - Custom codes, with a list of reserved words
-- A rate limit per address
+- A rate limit per IP address
 - Package it with [Docker Compose](../../DevOps/Docker/modules/04-docker-compose.md)
 
 ## Questions to answer in your README
