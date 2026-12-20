@@ -17,6 +17,9 @@ export interface ParsedQuiz {
   questions: ParsedQuestion[];
 }
 
+/** "Question 3" only numbers a question; the interface does that itself. */
+export const isPlainQuestionTitle = (title: string) => /^(question|q)?[\s.#:]*\d*[\s.:]*$/i.test(title.trim());
+
 const isTaskItem = (item: ListItem) => typeof item.checked === "boolean";
 const isAnswerList = (node: RootContent): node is List => node.type === "list" && node.children.some(isTaskItem);
 
@@ -42,7 +45,7 @@ export function parseQuiz(tree: Root): ParsedQuiz {
     const list = index === -1 ? undefined : (nodes[index] as List);
     const title = toString(heading).trim();
     return {
-      title: /^(question|q)?[\s.#:]*\d*[\s.:]*$/i.test(title) ? undefined : title,
+      title: isPlainQuestionTitle(title) ? undefined : title,
       line: heading.position?.start.line,
       prompt: index === -1 ? nodes : nodes.slice(0, index),
       options:

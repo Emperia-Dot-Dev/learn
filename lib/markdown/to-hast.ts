@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { Element, Root as HastRoot } from "hast";
+import type { Element, Root as HastRoot, Text } from "hast";
 import { toString } from "hast-util-to-string";
 import { imageSize } from "image-size";
 import type { Root, RootContent } from "mdast";
@@ -13,6 +13,7 @@ import { unified } from "unified";
 import { SKIP, visit } from "unist-util-visit";
 import type { Library } from "../content/discover";
 import { resolveLink } from "../content/links";
+import { languages } from "../i18n/languages";
 import { highlight, languageLabel } from "./highlight";
 
 export interface Heading {
@@ -25,6 +26,8 @@ export interface MarkdownContext {
   library: Library;
   /** File the Markdown came from; relative links resolve against it. */
   file: string;
+  /** Section ids to use instead of those made from the headings, when there is one for each. */
+  headingIds?: string[];
 }
 
 /**
@@ -69,6 +72,17 @@ function demoteTopHeadings() {
     visit(tree, "element", (node) => {
       if (node.tagName === "h1") node.tagName = "h2";
     });
+}
+
+/** A translation keeps the section ids of its original, so links to a section work in every language. */
+function fixedHeadingIds(ids: string[] = []) {
+  return () => (tree: HastRoot) => {
+    const headings: Element[] = [];
+    visit(tree, "element", (node) => {
+      if (/^h[1-6]$/.test(node.tagName) && !node.properties.id) headings.push(node);
+    });
+    if (headings.length === ids.length) headings.forEach((node, index) => (node.properties.id = ids[index]));
+  };
 }
 
 const ALERTS = ["note", "tip", "important", "warning", "caution"] as const;
@@ -170,6 +184,40 @@ function codeBlocks() {
   };
 }
 
+/** In right-to-left text, "C++" would be shown as "++C" unless it is isolated. */
+function isolateSymbolNames({ library }: MarkdownContext) {
+  return () => (tree: HastRoot) => {
+    if (languages[library.language].direction !== "rtl") return;
+    visit(tree, (node, index, parent) => {
+      if (node.type === "element" && ["code", "pre", "md-code", "md-diagram"].includes(node.tagName)) return SKIP;
+      if (node.type !== "text" || !parent || index === undefined) return;
+      const parts = node.value.split(/([A-Za-z][A-Za-z\d]*[+#]+)/);
+      if (parts.length === 1) return;
+      parent.children.splice(
+        index,
+        1,
+        ...parts.map((value, position): Element | Text =>
+          position % 2 === 1
+            ? { type: "element", tagName: "bdi", properties: { dir: "ltr" }, children: [{ type: "text", value }] }
+            : { type: "text", value },
+        ),
+      );
+      return index + parts.length;
+    });
+  };
+}
+
+/** Formulas read from left to right in every language, and no translator may touch them. */
+function isolateFormulas() {
+  return (tree: HastRoot) =>
+    visit(tree, "element", (node) => {
+      if (Array.isArray(node.properties.className) && node.properties.className.includes("katex")) {
+        Object.assign(node.properties, { dir: "ltr", translate: "no" });
+        return SKIP;
+      }
+    });
+}
+
 /** Wide tables scroll inside their own box instead of widening the page. */
 function scrollableTables() {
   return (tree: HastRoot) =>
@@ -208,11 +256,14 @@ export async function toHast(
     .use(relinkPrefixedIds)
     .use(demoteTopHeadings)
     .use(alerts)
+    .use(fixedHeadingIds(context.headingIds))
     .use(rehypeSlug)
     .use(collectHeadings(headings))
     .use(links(context))
     .use(codeBlocks)
+    .use(isolateSymbolNames(context))
     .use(rehypeKatex)
+    .use(isolateFormulas)
     .use(scrollableTables);
 
   const tree = (await processor.run({ type: "root", children: structuredClone(nodes) })) as HastRoot;

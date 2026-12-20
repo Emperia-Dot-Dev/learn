@@ -1,10 +1,12 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { localise, prefixOf, type Language } from "../i18n/languages";
 import { extensionOf, isPublishable, publishableSummary, toAsset } from "./assets";
 import { firstHeading, parseFrontmatter, type ParsedFile } from "./frontmatter";
 import { parseResourceType, resourceTypes, typeOfEntryFile, type ResourceTypeId } from "./resource-types";
 import { entryFileNames } from "./schema";
 import { compareOrdered, orderOf, pageSlug, slugify, titleFromName } from "./slug";
+import { readTranslation, versionOf } from "./translation";
 import type {
   Asset,
   Category,
@@ -46,9 +48,12 @@ export interface DiscoverOptions {
   includeDrafts?: boolean;
   /** Git history keyed by file path relative to the content root. */
   history?: Record<string, History>;
+  /** Read the library in another language. Pages without a translation stay in English. */
+  translation?: { language: Language; root: string };
 }
 
 export interface Library {
+  language: Language;
   contentRoot: string;
   root: Category;
   /** Every page under `/learn`, by route. */
@@ -77,7 +82,8 @@ interface Listing {
  * Problems never throw. They are collected as diagnostics so one broken
  * contribution cannot take the rest of the library down.
  */
-export function discover({ contentRoot, includeDrafts = false, history = {} }: DiscoverOptions): Library {
+export function discover({ contentRoot, includeDrafts = false, history = {}, translation }: DiscoverOptions): Library {
+  const language = translation?.language ?? "en";
   const entries = new Map<string, Entry>();
   const routes = new Map<string, string>();
   const assets = new Map<string, Asset>();
@@ -113,13 +119,22 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
   function read(file: string): ParsedFile {
     const cached = sources.get(file);
     if (cached) return cached;
-    const parsed = parseFrontmatter(readFileSync(path.join(contentRoot, file), "utf8"), file);
+    const source = readFileSync(path.join(contentRoot, file), "utf8");
+    const parsed = parseFrontmatter(source, file);
     diagnostics.push(...parsed.diagnostics);
+    if (translation) {
+      const translated = readTranslation(translation.root, file);
+      parsed.translation = {
+        state: !translated ? "missing" : translated.version === versionOf(source) ? "current" : "outdated",
+        original: parsed.body,
+      };
+      if (translated) Object.assign(parsed, { meta: { ...parsed.meta, ...translated.meta }, body: translated.body });
+    }
     sources.set(file, parsed);
     return parsed;
   }
 
-  const routeOf = (segments: string[]) => `/learn/${segments.map(encodeURIComponent).join("/")}`;
+  const routeOf = (segments: string[]) => `${prefixOf(language)}/learn/${segments.map(encodeURIComponent).join("/")}`;
 
   /** Claim a URL. The first owner keeps it; a second one is an error. */
   function register<T extends Entry>(entry: T): T | undefined {
@@ -225,7 +240,10 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
       );
     }
 
-    const parsed = categoryFile ? read(path.posix.join(dir, categoryFile)) : undefined;
+    // A category needs no file in English, but its name may still need translating.
+    const parsed = categoryFile
+      ? read(path.posix.join(dir, categoryFile))
+      : translation && readTranslation(translation.root, path.posix.join(dir, "category.md"));
     const category: Category = {
       kind: "category",
       title: parsed?.meta.title ?? titleFromName(name),
@@ -252,7 +270,7 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
     const entryFile = entryFileOf(dir)!;
     const type = typeOfEntryFile(entryFile)!;
     const file = path.posix.join(dir, entryFile);
-    const { meta, body } = read(file);
+    const { meta, body, translation } = read(file);
 
     const rivals = entryFilesIn(listing).filter((other) => other !== entryFile && typeOfEntryFile(other) !== "quiz");
     if (rivals.length > 0) {
@@ -284,6 +302,7 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
       dir,
       meta,
       body,
+      translation,
       order: meta.order ?? orderOf(name),
       outline: [],
       quizzes: [],
@@ -352,7 +371,13 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
         collectMaterial(resource, folder, [...segments, segment], inner, new Set());
         inner.forEach((item, index) => items.push({ order: 1000 + index, name, item }));
       } else {
-        const section: OutlineSection = { kind: "section", title: titleFromName(name), items: [] };
+        const translated = translation && readTranslation(translation.root, path.posix.join(folder, "section.md"));
+        const section: OutlineSection = {
+          kind: "section",
+          path: folder,
+          title: translated?.meta.title ?? titleFromName(name),
+          items: [],
+        };
         collectMaterial(resource, folder, [...segments, segment], section.items, new Set());
         if (section.items.length > 0) items.push({ order: orderOf(name), name, item: section });
       }
@@ -371,7 +396,7 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
       segmentFor(path.posix.dirname(file), name);
       return undefined;
     }
-    const { meta, body } = read(file);
+    const { meta, body, translation } = read(file);
     const isQuiz = inQuizFolder || meta.type === "quiz" || /(^|[-_ ])quiz$/i.test(base);
     const segments = [...parents, slug];
     return {
@@ -383,6 +408,7 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
       path: file,
       meta,
       body,
+      translation,
     };
   }
 
@@ -419,7 +445,7 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
   const root: Category = {
     kind: "category",
     title: "Library",
-    route: "/explore",
+    route: localise("/explore", language),
     segments: [],
     path: "",
     order: 0,
@@ -432,7 +458,7 @@ export function discover({ contentRoot, includeDrafts = false, history = {} }: D
   }
   root.children = scanChildren("", top.folders, []);
 
-  return { contentRoot, root, entries, routes, assets, sources, diagnostics };
+  return { language, contentRoot, root, entries, routes, assets, sources, diagnostics };
 }
 
 function suggestedEntryFile(type: string): string {

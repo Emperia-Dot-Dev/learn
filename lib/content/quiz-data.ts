@@ -37,4 +37,4 @@ export async function readQuizKey(library: Library, entry: QuizEntry): Promise<Q
 }
 
 /** Address of the answers for a page under `/learn`. */
-export const quizKeyUrl = (entry: QuizEntry) => entry.route.replace(/^\/learn\//, "/quiz-key/");
+export const quizKeyUrl = (entry: QuizEntry) => entry.route.replace(/^(\/\w{2})?\/learn\//, "$1/quiz-key/");

@@ -1,5 +1,6 @@
 import type { Frontmatter } from "./schema";
 import type { ResourceTypeId } from "./resource-types";
+import type { TranslationInfo } from "./translation";
 
 /** A problem found in contributed content, phrased for the person who wrote it. */
 export interface Diagnostic {
@@ -31,9 +32,9 @@ export interface Contributor {
 interface EntryBase {
   title: string;
   description?: string;
-  /** Public URL path, e.g. `/learn/it/devops/docker`. */
+  /** Public URL path, e.g. `/learn/it/devops/docker` or `/fr/learn/...`. */
   route: string;
-  /** Route segments below `/learn`. */
+  /** Route segments below `/learn`, the same in every language. */
   segments: string[];
   /** File or folder behind this entry, relative to the content root. */
   path: string;
@@ -52,6 +53,7 @@ export interface Resource extends EntryBase {
   dir: string;
   meta: Frontmatter;
   body: string;
+  translation?: TranslationInfo;
   order: number;
   /** Lessons and sections, in reading order. */
   outline: OutlineItem[];
@@ -73,10 +75,13 @@ export interface Page extends EntryBase {
   kind: "lesson" | "quiz";
   meta: Frontmatter;
   body: string;
+  translation?: TranslationInfo;
 }
 
 export interface OutlineSection {
   kind: "section";
+  /** Folder of the section, relative to the content root. */
+  path: string;
   title: string;
   items: OutlineItem[];
 }

@@ -1,4 +1,5 @@
 import path from "node:path";
+import { localise } from "../i18n/languages";
 import type { Library } from "./discover";
 
 export type ResolvedLink =
@@ -37,8 +38,8 @@ export function resolveLink(library: Library, fromFile: string, target: string):
 
   if (decoded.startsWith("/")) {
     const route = decoded.replace(/\/+$/, "") || "/";
-    if (SITE_PAGES.has(route)) return { kind: "page", href: route + hash, hash };
-    const encoded = route.split("/").map(encodeURIComponent).join("/");
+    if (SITE_PAGES.has(route)) return { kind: "page", href: localise(route, library.language) + hash, hash };
+    const encoded = localise(route, library.language).split("/").map(encodeURIComponent).join("/");
     const entry = library.entries.get(encoded);
     return entry
       ? { kind: "page", href: encoded + hash, path: entry.path, hash }

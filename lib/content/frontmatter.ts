@@ -1,5 +1,6 @@
 import { parseDocument } from "yaml";
 import { fieldAliases, frontmatterFields, frontmatterSchema, type Frontmatter } from "./schema";
+import type { TranslationInfo } from "./translation";
 import type { Diagnostic } from "./types";
 
 export interface ParsedFile {
@@ -8,6 +9,8 @@ export interface ParsedFile {
   /** Number of lines before the body, so reported line numbers match the file. */
   bodyOffset: number;
   diagnostics: Diagnostic[];
+  /** Only when the library is read in another language. */
+  translation?: TranslationInfo;
 }
 
 /**

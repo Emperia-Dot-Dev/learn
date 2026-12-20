@@ -1,3 +1,4 @@
+import { prefixOf } from "../i18n/languages";
 import type { Library } from "./discover";
 import type { Category, ContentNode, Entry, OutlineItem, Page, Resource } from "./types";
 
@@ -15,7 +16,7 @@ export function subcategories(node: ContentNode): Category[] {
 export function ancestorsOf(library: Library, entry: Entry): ContentNode[] {
   const trail: ContentNode[] = [];
   for (let depth = 1; depth < entry.segments.length; depth += 1) {
-    const route = `/learn/${entry.segments.slice(0, depth).map(encodeURIComponent).join("/")}`;
+    const route = `${prefixOf(library.language)}/learn/${entry.segments.slice(0, depth).map(encodeURIComponent).join("/")}`;
     const ancestor = library.entries.get(route);
     if (ancestor?.kind === "category" || ancestor?.kind === "resource") trail.push(ancestor);
   }
