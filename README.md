@@ -34,6 +34,7 @@ To publish a course, you add a folder with a Markdown file to [`content/`](conte
 - **Search** across titles, tags, headings and text. It runs in the browser and tolerates typos.
 - **PDFs** with a viewer, a download button and a sensible fallback on phones.
 - **Five languages:** English, French, Arabic, Spanish and German, with their own addresses and a right-to-left layout where needed. A menu offers every other language through Google Translate.
+- **Pip,** a small robot with glasses who answers questions about the site, finds pages and reads along. His answers are prepared, so there is no AI and nothing leaves the browser.
 - **Dates and contributors** taken from the git history.
 - **A check for pull requests** that names the file, the line and the fix.
 - **Light and dark themes,** keyboard navigation and a layout made for reading.
@@ -155,6 +156,7 @@ components/     interface, grouped by purpose
 lib/content/    content engine: discovery, validation, quizzes, search
 lib/markdown/   Markdown to safe HTML trees
 lib/i18n/       languages and interface texts
+lib/pip/        what Pip knows, in every language
 content/        the library itself, in English
 translations/   the library in other languages, same paths as content/
 templates/      starting points for contributors

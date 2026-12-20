@@ -29,6 +29,7 @@ flowchart LR
 | `lib/content/history.ts` | Dates and contributors from git |
 | `lib/content/translation.ts` | Reads translations, notices outdated ones, compares their structure |
 | `lib/i18n/` | Languages, interface texts, plural forms and dates |
+| `lib/pip/` | Pip's answers in each language, and how he picks one |
 | `lib/markdown/to-hast.ts` | Markdown to a sanitised tree |
 | `components/markdown/Rendered.tsx` | That tree to React elements |
 
@@ -51,6 +52,8 @@ flowchart LR
 **English is the original, translations are a layer.** `discover()` can read the library in another language: it walks the same folders, takes the text of `translations/<language>/` where there is one, and keeps everything else from the English file. Addresses are therefore the same in every language, apart from the prefix. A page without a translation appears in English with a notice, and each translation stores a hash of its original, so that a changed page is marked as outdated. English has no prefix and its own root layout, `app/(en)`; the others share `app/[lang]`. The pages themselves are in `components/pages`.
 
 **Other languages go through Google.** The menu links to Google's translated copy instead of loading a script, so nothing is sent to Google unless the reader chooses it. Code, formulas and names are marked `translate="no"`.
+
+**Pip has prepared answers.** `lib/pip/engine.ts` matches keywords, and looks up any subject in a question with the search of the site. Nothing is sent anywhere. Only the small drawing is part of every page; the chat and the answers are downloaded when someone opens it. To teach him something, add an `IntentId` in `lib/pip/types.ts` and an answer in every language; the tests check that each suggested question leads somewhere. Pages with `data-reading` make him take out his book.
 
 **Dates come from git.** Build machines use shallow clones, which would make every file look new. `history.ts` fetches the full history first, and leaves dates out if it cannot.
 

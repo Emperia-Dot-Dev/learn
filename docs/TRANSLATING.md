@@ -48,6 +48,7 @@ These rules are also the instructions for automatic translation.
 
 1. Add it to `lib/i18n/languages.ts`.
 2. Copy `lib/i18n/dictionaries/en.ts`, translate the texts and register the file in `lib/i18n/index.ts`. TypeScript reports missing keys.
+   Do the same for Pip: copy `lib/pip/en.ts`, write keywords that people really type in that language, and register it in `lib/pip/index.ts`.
 3. Write `translations/<language>/glossary.md` with the form of address and the most important terms.
 4. Run `npm run translate -- <language>`.
 5. Look at the header, a lesson, a quiz and the contribute page. Long words show up there first.
