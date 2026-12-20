@@ -4,8 +4,9 @@ import en, { type Dictionary } from "./dictionaries/en";
 import es from "./dictionaries/es";
 import fr from "./dictionaries/fr";
 import type { Language } from "./languages";
+import { typeset } from "./typography";
 
-const dictionaries: Record<Language, Dictionary> = { en, fr, ar, es, de };
+const dictionaries: Record<Language, Dictionary> = { en, fr: typeset(fr, "fr"), ar, es, de };
 
 export const getDictionary = (language: Language): Dictionary => dictionaries[language];
 

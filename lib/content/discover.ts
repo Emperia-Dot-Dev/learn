@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { localise, prefixOf, type Language } from "../i18n/languages";
+import { typeset } from "../i18n/typography";
 import { extensionOf, isPublishable, publishableSummary, toAsset } from "./assets";
 import { firstHeading, parseFrontmatter, type ParsedFile } from "./frontmatter";
 import { parseResourceType, resourceTypes, typeOfEntryFile, type ResourceTypeId } from "./resource-types";
@@ -128,7 +129,7 @@ export function discover({ contentRoot, includeDrafts = false, history = {}, tra
         state: !translated ? "missing" : translated.version === versionOf(source) ? "current" : "outdated",
         original: parsed.body,
       };
-      if (translated) Object.assign(parsed, { meta: { ...parsed.meta, ...translated.meta }, body: translated.body });
+      if (translated) Object.assign(parsed, { meta: { ...parsed.meta, ...typeset(translated.meta, language) }, body: translated.body });
     }
     sources.set(file, parsed);
     return parsed;

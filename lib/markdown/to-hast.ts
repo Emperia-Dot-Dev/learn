@@ -14,6 +14,7 @@ import { SKIP, visit } from "unist-util-visit";
 import type { Library } from "../content/discover";
 import { resolveLink } from "../content/links";
 import { languages } from "../i18n/languages";
+import { typeset } from "../i18n/typography";
 import { highlight, languageLabel } from "./highlight";
 
 export interface Heading {
@@ -184,6 +185,15 @@ function codeBlocks() {
   };
 }
 
+/** French spacing, everywhere but in code. */
+function typography({ library }: MarkdownContext) {
+  return () => (tree: HastRoot) =>
+    visit(tree, (node) => {
+      if (node.type === "element" && ["code", "pre", "md-code", "md-diagram"].includes(node.tagName)) return SKIP;
+      if (node.type === "text") node.value = typeset(node.value, library.language);
+    });
+}
+
 /** In right-to-left text, "C++" would be shown as "++C" unless it is isolated. */
 function isolateSymbolNames({ library }: MarkdownContext) {
   return () => (tree: HastRoot) => {
@@ -261,6 +271,7 @@ export async function toHast(
     .use(collectHeadings(headings))
     .use(links(context))
     .use(codeBlocks)
+    .use(typography(context))
     .use(isolateSymbolNames(context))
     .use(rehypeKatex)
     .use(isolateFormulas)

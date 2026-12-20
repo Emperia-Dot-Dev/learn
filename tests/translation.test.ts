@@ -13,6 +13,7 @@ import { getDictionary } from "../lib/i18n";
 import { count, fill, splitLink } from "../lib/i18n/format";
 import { googleTranslateUrl, RIGHT_TO_LEFT_COPY } from "../lib/i18n/google";
 import { languageCodes, localise, splitPath, translatedLanguages } from "../lib/i18n/languages";
+import { typeset } from "../lib/i18n/typography";
 import { parseMarkdown } from "../lib/markdown/parse";
 import { toHast, withoutTitle } from "../lib/markdown/to-hast";
 import { contentDir } from "./helpers";
@@ -156,6 +157,15 @@ test("Google's copies in right-to-left languages are recognised, other addresses
   assert.match(googleTranslateUrl("/", "iw"), pattern);
   assert.doesNotMatch(googleTranslateUrl("/learn/it", "ja"), pattern);
   assert.doesNotMatch("https://learn.emperia.dev/explore?_x_tr_tl=fa", pattern);
+});
+
+test("French punctuation never starts a line, and code is left alone", async (t) => {
+  assert.equal(typeset("Quoi ? « Oui » : non !", "fr"), "Quoi\u00a0? «\u00a0Oui\u00a0»\u00a0: non\u00a0!");
+  assert.equal(typeset("a : b ?", "en"), "a : b ?");
+  const library = discover({ contentRoot: contentDir(t, { "IT/A/tutorial.md": "a" }), translation: { language: "fr", root: contentDir(t, {}) } });
+  const { tree } = await toHast(parseMarkdown("Voici : `a ? b : c`").children, { library, file: "IT/A/tutorial.md" });
+  assert.match(JSON.stringify(tree), /Voici\u00a0: /);
+  assert.match(JSON.stringify(tree), /a \? b : c/);
 });
 
 test("pages that are not in English are noticed, English ones are not", () => {
