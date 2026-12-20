@@ -1,0 +1,222 @@
+/* Pip's movements. Each mood is set with data-mood on the drawing. */
+.pip {
+  animation: pip-bob 3s ease-in-out infinite;
+}
+.pip :is(.pip-eye, .pip-light, .pip-yawn) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pip-light {
+  animation: pip-pulse 1.6s ease-in-out infinite;
+}
+.pip-gaze {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+}
+.pip-eye {
+  animation: pip-blink 4.8s linear infinite;
+}
+.pip-arm {
+  transform-origin: 65px 40px;
+}
+
+.pip[data-mood="happy"] {
+  animation: pip-hop 700ms ease-out;
+}
+.pip[data-mood="happy"] .pip-eye {
+  animation: none;
+  transform: scaleY(0.45);
+}
+.pip:is([data-mood="happy"], [data-mood="wave"]) .pip-arm {
+  animation: pip-wave 900ms ease-in-out;
+}
+.pip[data-mood="thinking"] {
+  animation: pip-tilt 1.2s ease-in-out infinite;
+}
+.pip[data-mood="yawn"] {
+  animation: pip-stretch 2.2s ease-in-out;
+}
+.pip[data-mood="yawn"] .pip-eye {
+  animation: none;
+  transform: scaleY(0.15);
+}
+.pip[data-mood="yawn"] .pip-arm {
+  animation: pip-reach 2.2s ease-in-out;
+}
+.pip-yawn {
+  animation: pip-mouth 2.2s ease-in-out both;
+}
+.pip[data-mood="sleep"] {
+  animation: pip-breathe 3.6s ease-in-out infinite;
+}
+.pip[data-mood="sleep"] .pip-light {
+  animation: none;
+}
+.pip-z {
+  animation: pip-drift 2.4s ease-out infinite both;
+}
+
+/* Reading: the eyes go along three lines, then the page turns. */
+.pip[data-mood="read"] {
+  animation-duration: 4.5s;
+}
+.pip[data-mood="read"] .pip-gaze {
+  animation: pip-lines 9s linear infinite;
+}
+.pip-page {
+  transform-origin: 40px 50px;
+  animation: pip-turn 9s ease-in-out infinite;
+}
+[dir="rtl"] .pip[data-mood="read"] .pip-gaze {
+  animation-name: pip-lines-rtl;
+}
+[dir="rtl"] .pip-page {
+  animation-direction: reverse;
+}
+
+@keyframes pip-bob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes pip-pulse {
+  50% {
+    transform: scale(1.25);
+  }
+}
+@keyframes pip-blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes pip-hop {
+  25% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+}
+@keyframes pip-wave {
+  25%,
+  75% {
+    transform: rotate(-38deg);
+  }
+  50% {
+    transform: none;
+  }
+}
+@keyframes pip-tilt {
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes pip-stretch {
+  30%,
+  75% {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+}
+@keyframes pip-reach {
+  30%,
+  75% {
+    transform: rotate(-70deg);
+  }
+}
+@keyframes pip-mouth {
+  0%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  30%,
+  75% {
+    transform: none;
+  }
+}
+@keyframes pip-breathe {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: translateY(1.5px) rotate(5deg);
+  }
+}
+@keyframes pip-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 2px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(3px, -5px);
+  }
+}
+@keyframes pip-lines {
+  0%,
+  28%,
+  56%,
+  100% {
+    transform: translate(-2.2px, 2px);
+  }
+  25%,
+  53%,
+  81% {
+    transform: translate(2.2px, 2px);
+  }
+}
+@keyframes pip-lines-rtl {
+  0%,
+  28%,
+  56%,
+  100% {
+    transform: translate(2.2px, 2px);
+  }
+  25%,
+  53%,
+  81% {
+    transform: translate(-2.2px, 2px);
+  }
+}
+@keyframes pip-turn {
+  0%,
+  84% {
+    transform: none;
+  }
+  96%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+/* The chat and its typing dots */
+.pip-appear {
+  animation: pip-appear 220ms var(--ease-out);
+}
+.pip-dot {
+  animation: pip-dot 900ms ease-in-out infinite;
+}
+@keyframes pip-appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes pip-dot {
+  40% {
+    transform: translateY(-4px) rotate(45deg);
+  }
+}
