@@ -1,7 +1,7 @@
 ---
-translationOf: 22d1dfaeb3c0
+translationOf: 56c5142a66fc
 title: HTTP-Statuscodes
-description: Kannst du 401 und 403 auseinanderhalten? Sechs Fragen aus dem Alltag mit APIs.
+description: Kannst du 401 und 403 auseinanderhalten? Sieben Fragen aus dem Alltag mit APIs.
 duration: 5 Minuten
 tags: HTTP, Web, API
 ---
@@ -68,3 +68,13 @@ Eine Anfrage scheitert in deinem eigenen Code an einer nicht abgefangenen Except
 - [x] `500 Internal Server Error`
 
 Explanation: Monitoring, Caches und Clients verlassen sich alle auf den Statuscode. Ein Fehler, der mit `200` ankommt, ist für sie unsichtbar.
+
+## Question 7
+
+Eine API antwortet mit `418`. Was sollte der Client tun?
+
+- [ ] Es später noch einmal versuchen
+- [ ] Den Status des Servers prüfen
+- [x] Etwas anderes
+
+Explanation: `418` bedeutet *„Ich bin eine Teekanne“* („I’m a teapot“). Mehr dazu findest du bei [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418).

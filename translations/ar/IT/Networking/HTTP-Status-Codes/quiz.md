@@ -1,7 +1,7 @@
 ---
-translationOf: 22d1dfaeb3c0
+translationOf: 56c5142a66fc
 title: رموز الحالة في HTTP
-description: هل تميّز بين 401 و403؟ ستة أسئلة من العمل اليومي مع واجهات API.
+description: هل تميّز بين 401 و403؟ سبعة أسئلة من العمل اليومي مع واجهات API.
 duration: 5 دقائق
 tags: HTTP, الويب, API
 ---
@@ -68,3 +68,13 @@ Explanation: يعني `429 Too Many Requests` أن هناك حدًا لمعدل 
 - [x] `500 Internal Server Error`
 
 Explanation: تثق أنظمة المراقبة وذاكرات التخزين المؤقت والعملاء جميعًا برمز الحالة. والخطأ الذي يُرسل مع `200` لا يراه أي منها.
+
+## Question 7
+
+تجيب واجهة API بالرمز `418`. ماذا يجب أن يفعل العميل؟
+
+- [ ] أن يعيد المحاولة لاحقًا
+- [ ] أن يتحقق من حالة الخادم
+- [x] شيئًا آخر
+
+Explanation: يعني `418`: *«أنا إبريق شاي»* (I'm a teapot). يمكنك قراءة المزيد على [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418).

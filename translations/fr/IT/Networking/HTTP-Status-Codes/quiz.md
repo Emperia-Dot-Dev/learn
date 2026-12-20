@@ -1,7 +1,7 @@
 ---
-translationOf: 22d1dfaeb3c0
+translationOf: 56c5142a66fc
 title: Codes de statut HTTP
-description: Savez-vous distinguer un 401 d’un 403 ? Six questions tirées du travail quotidien avec les API.
+description: Savez-vous distinguer un 401 d’un 403 ? Sept questions tirées du travail quotidien avec les API.
 duration: 5 minutes
 tags: HTTP, Web, API
 ---
@@ -68,3 +68,13 @@ Une requête échoue dans votre propre code à cause d’une exception non gér�
 - [x] `500 Internal Server Error`
 
 Explanation: La supervision, les caches et les clients se fient tous au code de statut. Une erreur envoyée avec `200` est invisible pour eux.
+
+## Question 7
+
+Une API répond `418`. Que doit faire le client ?
+
+- [ ] Réessayer plus tard
+- [ ] Vérifier l’état du serveur
+- [x] Autre chose
+
+Explanation: `418` signifie *« Je suis une théière »* (« I’m a teapot »). Pour en savoir plus, consultez [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418).

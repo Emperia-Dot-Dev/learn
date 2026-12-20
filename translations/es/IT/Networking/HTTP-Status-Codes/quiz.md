@@ -1,7 +1,7 @@
 ---
-translationOf: 22d1dfaeb3c0
+translationOf: 56c5142a66fc
 title: Códigos de estado HTTP
-description: ¿Distingues un 401 de un 403? Seis preguntas sacadas del trabajo diario con las API.
+description: ¿Distingues un 401 de un 403? Siete preguntas sacadas del trabajo diario con las API.
 duration: 5 minutos
 tags: HTTP, Web, API
 ---
@@ -68,3 +68,13 @@ Una solicitud falla dentro de tu propio código por una excepción no controlada
 - [x] `500 Internal Server Error`
 
 Explanation: Los sistemas de supervisión, las cachés y los clientes confían en el código de estado. Un error enviado con `200` es invisible para ellos.
+
+## Question 7
+
+Una API responde `418`. ¿Qué debería hacer el cliente?
+
+- [ ] Reintentarlo más tarde
+- [ ] Comprobar el estado del servidor
+- [x] Otra cosa
+
+Explanation: `418` significa *«Soy una tetera»* («I’m a teapot»). Puedes leer más en [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418).
