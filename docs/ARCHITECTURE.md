@@ -27,6 +27,8 @@ flowchart LR
 | `lib/content/quiz.ts`, `quiz-data.ts` | Reads quizzes, separates questions from answers |
 | `lib/content/validate.ts` | Turns problems into explanations |
 | `lib/content/history.ts` | Dates and contributors from git |
+| `lib/content/translation.ts` | Reads translations, notices outdated ones, compares their structure |
+| `lib/i18n/` | Languages, interface texts, plural forms and dates |
 | `lib/markdown/to-hast.ts` | Markdown to a sanitised tree |
 | `components/markdown/Rendered.tsx` | That tree to React elements |
 
@@ -45,6 +47,10 @@ flowchart LR
 **Quiz answers are separate.** The page contains only the questions. The answers are a static file under `/quiz-key/`, requested on submit. They remain visible in the source on GitHub. This is practice, not an exam.
 
 **Search runs in the browser.** The index is one static JSON file with titles, tags, headings and the first 600 characters of each page. It is loaded when search is first opened. If it grows beyond about 1 MB compressed, split it by top-level category or build it with [Pagefind](https://pagefind.app).
+
+**English is the original, translations are a layer.** `discover()` can read the library in another language: it walks the same folders, takes the text of `translations/<language>/` where there is one, and keeps everything else from the English file. Addresses are therefore the same in every language, apart from the prefix. A page without a translation appears in English with a notice, and each translation stores a hash of its original, so that a changed page is marked as outdated. English has no prefix and its own root layout, `app/(en)`; the others share `app/[lang]`. The pages themselves are in `components/pages`.
+
+**Other languages go through Google.** The menu links to Google's translated copy instead of loading a script, so nothing is sent to Google unless the reader chooses it. Code, formulas and names are marked `translate="no"`.
 
 **Dates come from git.** Build machines use shallow clones, which would make every file look new. `history.ts` fetches the full history first, and leaves dates out if it cannot.
 
@@ -69,7 +75,6 @@ Entries have a stable identity, their address. Anything personal can refer to it
 
 - **Progress, bookmarks, streaks, recommendations:** keyed by address. `readingOrder()` already lists the pages of a resource. Start with browser storage, and add accounts when people ask to switch devices.
 - **Ratings, comments and discussions:** keyed by address too, for example with GitHub Discussions.
-- **Translations:** a language suffix such as `course.fr.md`, recognised in `discover()`.
 - **Contributor profiles:** group `history.contributors` over all resources.
 - **Versions of a course:** a `versions/` folder, or git tags.
 - **Assistants:** the library is available as Markdown, with metadata and links resolved.

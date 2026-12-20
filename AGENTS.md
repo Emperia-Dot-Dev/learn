@@ -5,6 +5,8 @@ Community learning platform. `content/` is the database: a folder with an entry 
 - Read `docs/ARCHITECTURE.md` before changing `lib/content` or `lib/markdown`.
 - Adding content must never require a change to the code. Do not list courses or categories in TypeScript.
 - Contributed Markdown is untrusted. Keep the sanitiser before every step that adds markup in `lib/markdown/to-hast.ts`, and do not introduce MDX.
+- Contributions are written in English. Never edit `content/` to translate it; translations live in `translations/<language>/` (`docs/TRANSLATING.md`).
+- Interface texts belong in `lib/i18n/dictionaries`, in every language. Use logical classes (`ms-`, `pe-`, `start-`, `text-start`): Arabic is written from right to left.
 - Messages for contributors say what is wrong and how to fix it, in plain language.
 - Run `npm run check` before you finish, and `npm run build` after changes to routes.
 

@@ -33,12 +33,15 @@ To publish a course, you add a folder with a Markdown file to [`content/`](conte
 - **Interactive quizzes** written as checkbox lists. The answers are only sent after the reader submits.
 - **Search** across titles, tags, headings and text. It runs in the browser and tolerates typos.
 - **PDFs** with a viewer, a download button and a sensible fallback on phones.
+- **Five languages:** English, French, Arabic, Spanish and German, with their own addresses and a right-to-left layout where needed. A menu offers every other language through Google Translate.
 - **Dates and contributors** taken from the git history.
 - **A check for pull requests** that names the file, the line and the fix.
 - **Light and dark themes,** keyboard navigation and a layout made for reading.
 - **Static and private.** No accounts, no tracking and no server code at run time.
 
 ## Add something
+
+**Write in English.** The maintainers translate the library into the other languages of the site.
 
 The quickest way needs only a browser: the [contribute page](https://learn.emperia.dev/contribute) asks three questions and opens GitHub's editor with a template. The [contributor handbook](COLLABORATION.md) explains every step in detail. This is the short version.
 
@@ -141,6 +144,7 @@ Open <http://localhost:3000>. After changing a file in `content/`, reload the pa
 | `npm run build` | Build the site as it will be published |
 | `npm start` | Serve that build |
 | `npm test` | Test the content engine |
+| `npm run translate` | Translate new and changed pages ([for maintainers](docs/TRANSLATING.md)) |
 | `npm run check` | Validation, lint, types and tests together |
 
 ## Structure
@@ -150,7 +154,9 @@ app/            pages and routes
 components/     interface, grouped by purpose
 lib/content/    content engine: discovery, validation, quizzes, search
 lib/markdown/   Markdown to safe HTML trees
-content/        the library itself
+lib/i18n/       languages and interface texts
+content/        the library itself, in English
+translations/   the library in other languages, same paths as content/
 templates/      starting points for contributors
 scripts/        prepare and validate content
 tests/          tests for the content engine
