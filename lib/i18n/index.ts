@@ -11,7 +11,7 @@ const dictionaries: Record<Language, Dictionary> = { en, fr: typeset(fr, "fr"), 
 export const getDictionary = (language: Language): Dictionary => dictionaries[language];
 
 /** The texts that interactive components need; only these are sent to the browser. */
-const clientSections = ["common", "language", "search", "types", "levels", "browser", "markdown", "quiz", "builder", "reader"] as const;
+const clientSections = ["common", "language", "search", "types", "levels", "browser", "markdown", "quiz", "builder", "reader", "pip"] as const;
 
 export type ClientDictionary = Pick<Dictionary, (typeof clientSections)[number]>;
 

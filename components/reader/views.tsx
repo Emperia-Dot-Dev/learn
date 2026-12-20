@@ -93,7 +93,7 @@ export async function ResourceView({ library, resource }: { library: Library; re
 
   return (
     <ReaderLayout language={library.language} resource={resource} current={resource} headings={headings}>
-      <article>
+      <article data-reading={quiz ? undefined : ""}>
         <PageHeader library={library} entry={resource}>
           <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-ink pt-4">
             {facts.map(([label, value]) => (
@@ -264,7 +264,7 @@ export async function PageView({ library, page }: { library: Library; page: Page
   const { tree, headings } = quiz ? { tree: undefined, headings: [] } : await renderBody(library, page);
   return (
     <ReaderLayout language={library.language} resource={resource} current={page} headings={headings}>
-      <article>
+      <article data-reading={quiz ? undefined : ""}>
         <PageHeader library={library} entry={page} />
         <TranslationNotice language={library.language} entry={page} />
         {tree && (
@@ -285,7 +285,7 @@ export function DocumentView({ library, document }: { library: Library; document
   const resource = ownerOf(library, document)!;
   return (
     <ReaderLayout language={library.language} resource={resource} current={document}>
-      <article>
+      <article data-reading="">
         <PageHeader
           library={library}
           entry={document}

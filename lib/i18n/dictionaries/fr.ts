@@ -45,6 +45,11 @@ const fr: Dictionary = {
     note: "Google traduit la page automatiquement, sur sa propre copie de ce site. Google peut voir ce que vous y lisez.",
   },
 
+  pip: {
+    open: "Demander à Pip, votre guide",
+    hint: "Vous êtes nouveau ici ? Je suis Pip. Posez-moi vos questions sur cette bibliothèque.",
+  },
+
   footer: {
     motto: "Le savoir appartient à tout le monde.",
     project: "Learn X est un projet open source créé par [Emperia Dot Dev] avec sa communauté.",

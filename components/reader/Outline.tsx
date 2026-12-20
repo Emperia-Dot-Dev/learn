@@ -8,13 +8,14 @@ import type { Language } from "@/lib/i18n/languages";
 /** Navigation inside a resource: lessons, quizzes and files. */
 export function Outline({ language, resource, current }: { language: Language; resource: Resource; current: Entry }) {
   const t = getDictionary(language).reader;
-  const link = (route: string, title: string, hint?: string) => {
+  const link = (route: string, title: string, hint?: string, isQuiz = false) => {
     const isCurrent = route === current.route;
     return (
       <li key={route} className="relative border-s border-line-strong ps-5">
         {isCurrent && <span className="diamond absolute top-3 -start-[0.3rem] text-[1.1rem]" aria-hidden="true" />}
         <Link
           href={route}
+          data-quiz={isQuiz ? "" : undefined}
           aria-current={isCurrent ? "page" : undefined}
           className={`block py-1.5 leading-snug transition-colors hover:text-accent ${isCurrent ? "font-semibold text-ink" : "text-soft"}`}
         >
@@ -33,7 +34,7 @@ export function Outline({ language, resource, current }: { language: Language; r
           <ul>{renderItems(item.items)}</ul>
         </li>
       ) : (
-        link(item.route, item.title, item.kind === "quiz" ? t.quizHint : undefined)
+        link(item.route, item.title, item.kind === "quiz" ? t.quizHint : undefined, item.kind === "quiz")
       ),
     );
 
@@ -54,7 +55,7 @@ export function Outline({ language, resource, current }: { language: Language; r
         </section>
       )}
       {resource.quizzes.length > 0 &&
-        group(t.quizzes, resource.quizzes.map((quiz) => link(quiz.route, quiz.title)))}
+        group(t.quizzes, resource.quizzes.map((quiz) => link(quiz.route, quiz.title, undefined, true)))}
       {resource.documents.length > 0 &&
         group(t.documents, resource.documents.map((item) => link(item.route, item.title, "PDF")))}
       {resource.furtherReading &&

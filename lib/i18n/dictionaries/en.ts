@@ -50,6 +50,12 @@ const en = {
     note: "Google translates the page automatically, on its own copy of this site. It can see what you read there.",
   },
 
+  /** The rest of what Pip says is in lib/pip. */
+  pip: {
+    open: "Ask Pip, your guide",
+    hint: "New here? I'm Pip. Ask me anything about this library.",
+  },
+
   footer: {
     motto: "Knowledge belongs to everyone.",
     project: "Learn X is an open-source project by [Emperia Dot Dev], built with its community.",

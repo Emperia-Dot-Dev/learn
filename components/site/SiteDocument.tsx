@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { I18nProvider } from "@/components/i18n/I18n";
+import { Pip } from "@/components/pip/Pip";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -56,6 +57,7 @@ export function SiteDocument({ language, children }: { language: Language; child
           </main>
           <Footer language={language} />
           <SearchDialog suggestions={suggestions} />
+          <Pip />
         </I18nProvider>
       </body>
     </html>
