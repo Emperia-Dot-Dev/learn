@@ -11,7 +11,7 @@ import { quizKeyUrl } from "../lib/content/quiz-data";
 import { protect, restore, structureProblems, versionOf } from "../lib/content/translation";
 import { getDictionary } from "../lib/i18n";
 import { count, fill, splitLink } from "../lib/i18n/format";
-import { googleTranslateUrl } from "../lib/i18n/google";
+import { googleTranslateUrl, RIGHT_TO_LEFT_COPY } from "../lib/i18n/google";
 import { languageCodes, localise, splitPath, translatedLanguages } from "../lib/i18n/languages";
 import { parseMarkdown } from "../lib/markdown/parse";
 import { toHast, withoutTitle } from "../lib/markdown/to-hast";
@@ -148,6 +148,14 @@ test("addresses, numbers and links in each language", () => {
     googleTranslateUrl("/learn/it", "ja"),
     "https://learn-emperia-dev.translate.goog/learn/it?_x_tr_sl=en&_x_tr_tl=ja&_x_tr_hl=ja",
   );
+});
+
+test("Google's copies in right-to-left languages are recognised, other addresses are not", () => {
+  const pattern = new RegExp(RIGHT_TO_LEFT_COPY);
+  assert.match(googleTranslateUrl("/learn/it", "fa"), pattern);
+  assert.match(googleTranslateUrl("/", "iw"), pattern);
+  assert.doesNotMatch(googleTranslateUrl("/learn/it", "ja"), pattern);
+  assert.doesNotMatch("https://learn.emperia.dev/explore?_x_tr_tl=fa", pattern);
 });
 
 test("pages that are not in English are noticed, English ones are not", () => {

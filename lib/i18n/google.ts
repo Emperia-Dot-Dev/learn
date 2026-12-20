@@ -15,6 +15,9 @@ export function otherLanguages(locale: string): { code: string; name: string }[]
     .sort((a, b) => a.name.localeCompare(b.name, locale));
 }
 
+/** Matches the address of a translated copy in a language written from right to left. Google does not set the direction. */
+export const RIGHT_TO_LEFT_COPY = String.raw`^https://[^/]+\.translate\.goog/.*[?&]_x_tr_tl=(ar|fa|iw|he|ur|ps|sd|ug|yi)(&|#|$)`;
+
 /** Address of Google's translated copy of a page: dots become dashes in the host name. */
 export function googleTranslateUrl(englishPath: string, code: string): string {
   const host = new URL(site.url).hostname.replace(/-/g, "--").replace(/\./g, "-");
