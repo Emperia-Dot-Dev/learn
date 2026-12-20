@@ -36,6 +36,7 @@ You. Students, teachers, professionals and self-taught people all explain things
 You need a free [GitHub account](https://github.com/signup) and something to share. Ways to help without writing a resource:
 
 - Fix a mistake, with **Suggest an edit** at the end of any page
+- Report a wrong translation, with the link at the end of a translated page
 - [Suggest a topic](https://github.com/Emperia-Dot-Dev/learn/issues/new/choose)
 - Review an [open pull request](https://github.com/Emperia-Dot-Dev/learn/pulls) on a subject you know
 
@@ -381,6 +382,8 @@ If nobody has answered after a week, write a comment. We may have missed it.
 
 ## 15. Quality
 
+**Write in English.** Every resource is written in English first, so that everyone can review it and improve it. Please do not submit translations, or resources in other languages: the maintainers translate the library after a contribution is merged. Your English does not have to be perfect, and reviewers will help you with it. Examples in other languages are welcome where they are the subject, as in a language course.
+
 Maintainers ask these questions, and you can too:
 
 - **Is it correct?** Commands were run, calculations were checked, claims have a source.
@@ -454,7 +457,7 @@ Some readers use a screen reader, a keyboard or a small phone. A few habits help
 - The name of a folder is its address. Choose well, because renaming it later breaks links from elsewhere.
 - Capitals matter in links: `Diagram.png` and `diagram.png` are different files.
 - Names starting with `_` or `.` are ignored.
-- Letters of any alphabet are welcome.
+- Use English names. They become the address of the page in every language.
 
 ## 20. Common mistakes
 

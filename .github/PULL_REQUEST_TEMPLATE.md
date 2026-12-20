@@ -6,6 +6,7 @@
 
 <!-- Put an x between the brackets: [x]. Leave a box empty if you are unsure, and say why. -->
 
+- [ ] It is written in English (the maintainers take care of translations)
 - [ ] I wrote this myself, or its licence allows sharing it here
 - [ ] The frontmatter names the author and the licence
 - [ ] I credited the sources I used
