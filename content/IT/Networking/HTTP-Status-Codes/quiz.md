@@ -1,6 +1,6 @@
 ---
 title: HTTP status codes
-description: Do you know your 401 from your 403? Six questions from everyday API work.
+description: Do you know your 401 from your 403? Seven questions from everyday API work.
 author: Emperia Dot Dev
 level: Beginner
 duration: 5 minutes
@@ -70,3 +70,13 @@ A request fails inside your own code because of an unhandled exception. Which st
 - [x] `500 Internal Server Error`
 
 Explanation: Monitoring, caches and clients all trust the status code. An error sent with `200` is invisible to them.
+
+## Question 7
+
+An API answers `418`. What should the client do?
+
+- [ ] Retry later
+- [ ] Verify the server status
+- [x] Other
+
+Explanation: `418` means *"I'm a teapot."* You can read more on [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418).
