@@ -12,6 +12,14 @@ const line = {
   strokeLinejoin: "round",
 } as const;
 
+const BODY = "M20 18c12-2 28-2 40 0 3 .5 5 3 5 6 1 10 1 22 0 32 0 3-2 5-5 6-12 2-28 2-40 0-3-.5-5-3-5-6-1-10-1-22 0-32 0-3 2-5 5-6z";
+const ANTENNA = "M40 16c1-5 0-8-2-11";
+const FEET = "M28 62v6M52 62v6M24 69h8M48 69h8";
+const COVER = "M15 50.5c8-2 17-1.6 25 1 8-2.6 17-3 25-1V68c-8-2-17-1.6-25 1-8-2.6-17-3-25-1z";
+const LEFT_ARM = "M15 40c-4 2-6 6-5 10";
+const RIGHT_ARM = "M65 40c4 2 6 6 5 10";
+const READING_ARMS = "M15 42c-4 4-5 10-1.5 15M65 42c4 4 5 10 1.5 15";
+
 /** How far the eyes can move inside the glasses. */
 const REACH = 2.4;
 
@@ -55,8 +63,15 @@ export function PipPet({ mood = "idle", className = "" }: { mood?: PipMood; clas
 
   return (
     <svg ref={svg} viewBox="0 0 80 80" overflow="visible" aria-hidden="true" data-mood={mood} className={`pip text-ink ${className}`}>
+      {/* On a dark page: an edge of paper around him, or his dark limbs would disappear. */}
+      <g {...line} strokeWidth={6.4} className="pip-edge hidden dark:block">
+        <path d={`${BODY}${ANTENNA}${FEET}${reading ? `${COVER}${READING_ARMS}` : LEFT_ARM}`} />
+        {!reading && <path d={RIGHT_ARM} className="pip-arm" />}
+        <circle cx="37" cy="5" r="2.4" />
+      </g>
+
       {/* antenna */}
-      <path d="M40 16c1-5 0-8-2-11" {...line} />
+      <path d={ANTENNA} {...line} />
       <circle cx="37" cy="5" r="3.2" className={`pip-light fill-node ${asleep ? "opacity-35" : ""}`} />
 
       {/* feet */}
@@ -65,7 +80,7 @@ export function PipPet({ mood = "idle", className = "" }: { mood?: PipMood; clas
 
       {/* body and screen */}
       <path
-        d="M20 18c12-2 28-2 40 0 3 .5 5 3 5 6 1 10 1 22 0 32 0 3-2 5-5 6-12 2-28 2-40 0-3-.5-5-3-5-6-1-10-1-22 0-32 0-3 2-5 5-6z"
+        d={BODY}
         {...line}
         className="fill-raised"
       />
@@ -121,18 +136,18 @@ export function PipPet({ mood = "idle", className = "" }: { mood?: PipMood; clas
           <path d="M40 54V48.5c-7-3.6-15-3.6-22-.5V54z" {...line} strokeWidth={1.5} className="fill-raised" />
           <path d="M40 54V48.5c7-3.6 15-3.6 22-.5V54z" {...line} strokeWidth={1.5} className="fill-raised" />
           {/* the cover faces us, with the diamond of the logo */}
-          <path d="M15 50.5c8-2 17-1.6 25 1 8-2.6 17-3 25-1V68c-8-2-17-1.6-25 1-8-2.6-17-3-25-1z" {...line} className="fill-node" />
+          <path d={COVER} {...line} className="fill-node" />
           <path d="M40 51.5V69" {...line} strokeWidth={1.8} />
           <path d="M52.5 55l4 4-4 4-4-4z" className="fill-raised" />
           <path d="M22 56.5c4-.5 8-.3 12 .6M22 60.5c3-.4 6-.3 9 .2" {...line} strokeWidth={1.5} className="stroke-raised" />
           {/* hands */}
-          <path d="M15 42c-4 4-5 10-1.5 15M65 42c4 4 5 10 1.5 15" {...line} />
+          <path d={READING_ARMS} {...line} />
           <path d="M13.5 57.5h4M66.5 57.5h-4" {...line} strokeWidth={3.2} />
         </g>
       ) : (
         <>
-          <path d="M15 40c-4 2-6 6-5 10" {...line} />
-          <path d="M65 40c4 2 6 6 5 10" {...line} className="pip-arm" />
+          <path d={LEFT_ARM} {...line} />
+          <path d={RIGHT_ARM} {...line} className="pip-arm" />
         </>
       )}
 

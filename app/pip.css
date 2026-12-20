@@ -1,4 +1,18 @@
-/* Pip's movements. Each mood is set with data-mood on the drawing. */
+/*
+ * Pip is made of paper: he keeps the colours of the light theme on a dark page.
+ * Only the z's of his sleep follow the theme, since they float outside of him.
+ */
+.pip {
+  --ink: #121010;
+  --paper-raised: #fbfcf8;
+  --accent-soft: #f3e4e2;
+  --accent-node: #761218;
+}
+.pip-edge {
+  stroke: #f5f6f0;
+}
+
+/* His movements. Each mood is set with data-mood on the drawing. */
 .pip {
   animation: pip-bob 3s ease-in-out infinite;
 }
