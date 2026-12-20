@@ -70,3 +70,13 @@ A request fails inside your own code because of an unhandled exception. Which st
 - [x] `500 Internal Server Error`
 
 Explanation: Monitoring, caches and clients all trust the status code. An error sent with `200` is invisible to them.
+
+## Question 7
+
+An API answers `418`. What should the clien do ?
+
+- [ ] Retry later
+- [ ] Verify the server status
+- [x] Other
+
+Explanation: I'm a teapot (you can read more at [https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418])
