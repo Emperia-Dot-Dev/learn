@@ -229,6 +229,11 @@
 .prose :is(th, td)[align="center"] {
   text-align: center;
 }
+/* A command in a narrow column is easier to read whole: the table scrolls instead. */
+.prose td > code,
+.prose td :not(pre) > code {
+  overflow-wrap: normal;
+}
 .prose th {
   border-bottom-color: var(--ink);
   color: var(--ink);
