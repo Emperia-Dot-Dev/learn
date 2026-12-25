@@ -123,3 +123,167 @@ Tags are filters. Always spell them exactly like this.
 | SQL | SQL |
 | Vectors | المتجهات |
 | Web | الويب |
+
+## DevOps
+
+Kubernetes object kinds keep their English names, also in the plural, when they name the object: Pod, Pods, Deployment, ReplicaSet, Service, ConfigMap, Secret, Namespace, Ingress. So do commands and keywords (`apply`, `plan`, `hosts`, `tasks`) and the labels of buttons and menus in GitHub, Grafana and Prometheus, which have no Arabic interface.
+
+| English | Translation |
+| --- | --- |
+| cluster | عنقود (cluster)، ج. عناقيد |
+| node | عقدة (node)، ج. عقد |
+| control plane | مستوى التحكم (control plane) |
+| desired state | الحالة المرغوبة (desired state) |
+| self-healing | الإصلاح الذاتي (self-healing) |
+| manifest | ملف التعريف (manifest)، ج. ملفات التعريف |
+| replica | نسخة (replica)، ج. نسخ |
+| scale, scaling | تغيير عدد النسخ (scaling)؛ زيادة عدد النسخ، تقليل عدد النسخ |
+| rolling update | التحديث التدريجي (rolling update) |
+| rollout | طرح التحديث (rollout) |
+| roll back, rollback | التراجع (rollback) إلى الإصدار السابق |
+| downtime | توقف الخدمة |
+| label (Kubernetes, Prometheus) | تسمية (label)، ج. تسميات |
+| selector | المحدِّد (selector) |
+| probe | فحص (probe)؛ فحص الحياة (liveness probe)، فحص الجاهزية (readiness probe) |
+| health check | فحص السلامة (health check) |
+| resource requests, limits | الكمية المحجوزة (requests)، الحد الأقصى (limits) |
+| load balancer | موازن الحمل (load balancer) |
+| environment variable | متغير البيئة، ج. متغيرات البيئة |
+| secret | سر، ج. أسرار؛ والكائن في Kubernetes: Secret |
+| continuous integration | التكامل المستمر (continuous integration) |
+| continuous delivery | التسليم المستمر (continuous delivery) |
+| continuous deployment | النشر المستمر (continuous deployment) |
+| pipeline | خط المعالجة (pipeline) |
+| workflow | سير العمل (workflow)، ج. ملفات سير العمل |
+| job | مهمة (job)، ج. مهام |
+| step | خطوة، ج. خطوات |
+| runner | المشغّل (runner)، ج. مشغّلات |
+| action (GitHub Actions) | إجراء (action)، ج. إجراءات |
+| event, to trigger | حدث (event)؛ يُطلق |
+| artifact | ملف ناتج (artifact)، ج. ملفات ناتجة |
+| release | إصدار (release) |
+| environment | بيئة (environment) |
+| staging, production | بيئة ما قبل الإنتاج (staging)، بيئة الإنتاج (production) |
+| token | رمز وصول (token)، ج. رموز وصول |
+| to deploy | ينشر؛ والنشاط: النشر |
+| infrastructure | البنية التحتية |
+| infrastructure as code | البنية التحتية كشيفرة (infrastructure as code) |
+| provider (Terraform) | المزوّد (provider) |
+| resource (Terraform) | مورد، ج. موارد |
+| state, state file | الحالة (state)، ملف الحالة |
+| plan (the result of `terraform plan`) | الخطة (plan) |
+| backend (Terraform) | مخزن الحالة (backend) |
+| lock | قفل (lock)؛ يقفل |
+| module (Terraform, Ansible) | وحدة (module)، ج. وحدات |
+| output (Terraform) | مُخرَج (output)، ج. مُخرَجات |
+| data source | مصدر بيانات (data source) |
+| idempotent, idempotence | ثابت النتيجة عند التكرار (idempotent)، ثبات النتيجة عند التكرار |
+| playbook | playbook، ولا يُترجم؛ ج. ملفات playbook |
+| task (Ansible) | مهمة (task)، ج. مهام |
+| inventory | قائمة المضيفين (inventory) |
+| control node, managed node | عقدة التحكم (control node)، العقدة المُدارة (managed node) |
+| metric | مقياس (metric)، ج. مقاييس |
+| time series | سلسلة زمنية (time series)، ج. سلاسل زمنية |
+| to scrape | يجمع (scrape)؛ والنشاط: الجمع |
+| target | هدف (target)، ج. أهداف |
+| exporter | مُصدِّر (exporter) |
+| counter, gauge, histogram | عدّاد (counter)، مؤشر (gauge)، مدرّج تكراري (histogram) |
+| bucket (histogram) | فئة (bucket)، ج. فئات |
+| alert, alerting rule | تنبيه، قاعدة تنبيه |
+| dashboard | لوحة معلومات (dashboard)، ج. لوحات معلومات |
+| panel (Grafana) | عنصر عرض (panel)، ج. عناصر عرض |
+| query | استعلام |
+| latency | زمن الاستجابة (latency) |
+| percentile, quantile | المئين (percentile)، الكمّية (quantile) |
+| to instrument | تجهيز الشيفرة بالقياسات (instrumenting) |
+| scheduler | المجدول (scheduler) |
+| controller, controller manager | متحكم (controller)، ج. متحكمات؛ مدير المتحكمات (controller manager) |
+| container runtime | بيئة تشغيل الحاويات (container runtime) |
+| restart policy | سياسة إعادة التشغيل (restart policy) |
+| port forwarding | تحويل المنافذ (port forwarding) |
+| load balancing | موازنة الحمل |
+| traffic | حركة المرور؛ وفي الإشارات الذهبية: حجم حركة المرور |
+| revision | مراجعة (revision)، ج. مراجعات |
+| template | قالب (template)، ج. قوالب |
+| quota | حصة (quota)، ج. حصص |
+| network policy | سياسة الشبكة (network policy) |
+| shell | صدفة (shell) |
+| script | سكربت (script)، ج. سكربتات |
+| hash | قيمة تجزئة (hash) |
+| least privilege | مبدأ الحد الأدنى من الصلاحيات (least privilege) |
+| lock file | ملف القفل |
+| context | سياق (context) |
+| credentials | بيانات الاعتماد (credentials) |
+| package, package manager | حزمة، ج. حزم؛ مدير الحزم |
+| group (inventory, concurrency) | مجموعة (group)، ج. مجموعات |
+| logs | السجلات (logs)، ومفردها سجل |
+| imperative, declarative | أمري (imperative)، تصريحي (declarative) |
+| plugin | إضافة (plugin)، ج. إضافات |
+| push (Git) | دفع (push)؛ يدفع |
+| run (of a workflow) | تشغيل (run)، ج. عمليات تشغيل |
+| trigger (noun) | حدث مُطلِق (trigger) |
+| expression | تعبير (expression) |
+| to publish (an image, a package) | رفع؛ يرفع. أما نشر منفذ (publish a port) فكما في دورة Docker |
+| to pin (an action, a version) | تثبيت (pinning)؛ وللإصدار: تحديده بدقة |
+| to check out (code) | يجلب |
+| issue (GitHub) | مشكلة (issue)، ج. مشكلات |
+| ruleset | مجموعة قواعد (ruleset) |
+| masking | الإخفاء (masking) |
+| plan (GitHub Free, Pro, Team) | باقة، ج. باقات |
+| block (HCL) | كتلة (block)، ج. كتل |
+| argument, attribute | وسيط (argument)، ج. وسائط؛ سمة (attribute)، ج. سمات |
+| reference | مرجع (reference)، ج. مراجع |
+| address (Terraform) | العنوان (address) |
+| root module | الوحدة الجذرية (root module) |
+| map (HCL) | خريطة (map) |
+| refresh | تحديث المعلومات (refresh) |
+| destroy | حذف؛ يحذف |
+| remote state | الحالة البعيدة |
+| checksum | مجموع اختباري (checksum)، ج. مجاميع اختبارية |
+| version control | نظام التحكم في الإصدارات (version control) |
+| play (Ansible) | play، ولا يُترجم؛ ج. plays |
+| ad-hoc command | أمر فوري، ج. أوامر فورية |
+| agent, agentless | وكيل (agent)، بلا وكيل (agentless) |
+| collection (Ansible) | تجميعة (collection)، ج. تجميعات |
+| handler, to notify | المعالج (handler)، ج. معالجات؛ يُنبّه (notify) |
+| role | دور (role)، ج. أدوار |
+| facts | معلومات المضيف (facts) |
+| vault | خزنة (vault)؛ ويبقى اسم Ansible Vault كما هو |
+| check mode | وضع الفحص (check mode) |
+| pattern | النمط (pattern) |
+| precedence | الأولوية |
+| distribution (Linux) | توزيعة، ج. توزيعات |
+| monitoring | المراقبة (monitoring) |
+| trace | تتبّع (trace)، ج. تتبعات |
+| sample | عيّنة (sample)، ج. عيّنات |
+| instance (Prometheus) | نسخة (instance)، ج. نسخ |
+| scrape interval | فاصل الجمع (scrape interval) |
+| instant vector, range vector | متجه لحظي (instant vector)، متجه المدى (range vector) |
+| rate, ratio | المعدل، النسبة |
+| summary (metric type) | الملخص (summary) |
+| four golden signals | الإشارات الذهبية الأربع (four golden signals): زمن الاستجابة، حجم حركة المرور، الأخطاء، التشبع (saturation) |
+| cardinality | عدد السلاسل (cardinality) |
+| alert states | غير نشط (inactive)، قيد الانتظار (pending)، مُطلَق (firing)؛ والفعل: ينطلق |
+| receiver, route | مستقبِل (receiver)، مسار (route) |
+| silence, inhibition | الكتم (silence)، الإخماد (inhibition) |
+| notification | إشعار، ج. إشعارات |
+| threshold | عتبة (threshold) |
+| provisioning (Grafana) | الإعداد من الملفات (provisioning) |
+| client library | مكتبة العميل (client library) |
+| service discovery | الاكتشاف التلقائي للخدمات (service discovery) |
+
+Tags:
+
+| English | Translation |
+| --- | --- |
+| Ansible | Ansible |
+| Automation | الأتمتة |
+| CI/CD | CI/CD |
+| Configuration management | إدارة الإعدادات |
+| GitHub Actions | GitHub Actions |
+| Grafana | Grafana |
+| Infrastructure as code | البنية التحتية كشيفرة |
+| Kubernetes | Kubernetes |
+| Monitoring | المراقبة |
+| Prometheus | Prometheus |
+| Terraform | Terraform |
