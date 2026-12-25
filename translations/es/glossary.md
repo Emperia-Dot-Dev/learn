@@ -103,27 +103,165 @@ Tags are filters. Always spell them exactly like this.
 | English | Translation |
 | --- | --- |
 | Algorithms | Algoritmos |
+| Ansible | Ansible |
 | API | API |
+| Automation | Automatización |
 | C++ | C++ |
 | Career | Carrera profesional |
+| CI/CD | CI/CD |
 | Command line | Línea de comandos |
+| Configuration management | Gestión de la configuración |
 | Containers | Contenedores |
 | Contributing | Contribuir |
 | CSS | CSS |
 | DevOps | DevOps |
 | Docker | Docker |
+| GitHub Actions | GitHub Actions |
+| Grafana | Grafana |
 | HTML | HTML |
 | HTTP | HTTP |
+| Infrastructure as code | Infraestructura como código |
 | JavaScript | JavaScript |
+| Kubernetes | Kubernetes |
 | Linear algebra | Álgebra lineal |
 | Linux | Linux |
 | Markdown | Markdown |
 | Mathematics | Matemáticas |
 | Memory management | Gestión de memoria |
+| Monitoring | Supervisión |
 | Practice | Práctica |
 | Project | Proyecto |
+| Prometheus | Prometheus |
 | Reference | Referencia |
 | Security | Seguridad |
 | SQL | SQL |
+| Terraform | Terraform |
 | Vectors | Vectores |
 | Web | Web |
+
+## DevOps
+
+Names of tools, products and Kubernetes object kinds stay in English and are masculine: el Pod, un Deployment, el ReplicaSet, un Service, el ConfigMap, un Secret, el Ingress. Labels of the GitHub, Prometheus and Grafana interfaces stay in English, written as in the English text (**Run workflow**, **Target health**, **Export**). Decimal numbers in prose take a comma (0,47 segundos); versions, inline code and program output keep the point.
+
+| English | Translation |
+| --- | --- |
+| cluster | clúster |
+| node | nodo |
+| control plane | plano de control |
+| API server | servidor de API |
+| scheduler (Kubernetes) | scheduler (masculine) |
+| controller | controlador |
+| controller manager | gestor de controladores |
+| container runtime | entorno de ejecución de contenedores |
+| desired state | estado deseado |
+| self-healing | autorreparación |
+| manifest | manifiesto |
+| namespace | namespace (masculine) |
+| label (Kubernetes, Prometheus) | etiqueta |
+| selector | selector |
+| to scale | escalar |
+| rolling update | actualización progresiva |
+| rollout (in a heading or list) | actualización |
+| to roll back | volver a la versión anterior, volver atrás |
+| rollback | reversión |
+| probe | sonda (sonda de readiness, sonda de liveness) |
+| health check | comprobación de salud |
+| resource request / limit | request (masculine) / límite |
+| port forwarding | reenvío de puertos |
+| load balancer / load balancing | balanceador de carga / balanceo de carga |
+| Ingress controller | controlador de Ingress |
+| logs | logs (masculine) |
+| shell | shell (feminine: una shell) |
+| continuous integration | integración continua |
+| continuous delivery | entrega continua |
+| continuous deployment | despliegue continuo |
+| to deploy | desplegar |
+| workflow | flujo de trabajo |
+| job (GitHub Actions, Prometheus) | job (masculine) |
+| step | paso |
+| runner | runner (masculine) |
+| run (of a workflow) | ejecución |
+| action (GitHub Actions) | acción |
+| event | evento |
+| trigger | disparador |
+| push (noun) / to push | push (masculine, plural los push) / hacer push |
+| to commit | hacer commit |
+| tag (Git, Docker image) | etiqueta |
+| secret (GitHub, Ansible) | secreto (the Kubernetes object: Secret) |
+| token | token |
+| artifact | artefacto |
+| environment (GitHub) | entorno |
+| required reviewers | revisores obligatorios |
+| approval | aprobación |
+| least privilege | mínimo privilegio |
+| script injection | inyección de scripts |
+| untrusted input | entradas que no son de confianza |
+| to pin (an action, a version) | fijar |
+| lock file | archivo de bloqueo |
+| release (a version that is published) | versión |
+| pipeline | pipeline (masculine) |
+| issue (GitHub) | issue (masculine) |
+| infrastructure as code | infraestructura como código |
+| provider (Terraform) | proveedor (first mention: proveedor (provider)) |
+| cloud provider | proveedor de nube |
+| state (Terraform) | estado |
+| state file | archivo de estado |
+| plan (Terraform) | plan |
+| output value | valor de salida |
+| local value | valor local |
+| sensitive value | valor sensible |
+| module | módulo |
+| root module | módulo raíz |
+| backend | backend (masculine) |
+| remote state | estado remoto |
+| lock / locking | bloqueo / bloquear |
+| refresh | refrescar |
+| update in place | actualizar en el sitio |
+| replacement | sustitución |
+| configuration management | gestión de la configuración |
+| control node | nodo de control |
+| managed node | nodo gestionado |
+| inventory | inventario |
+| playbook / play | playbook / play (masculine) |
+| task | tarea |
+| handler | handler (masculine) |
+| facts (Ansible) | facts (masculine plural) |
+| role | rol |
+| collection | colección |
+| ad-hoc command | comando ad hoc |
+| idempotence / idempotent | idempotencia / idempotente |
+| check mode | modo de comprobación |
+| vault (Ansible Vault) | vault (masculine) |
+| agentless | sin agente (*agentless*) |
+| metric | métrica |
+| time series | serie temporal |
+| sample | muestra |
+| to scrape / a scrape | recopilar / recopilación |
+| scraping | scraping (recopilación) |
+| target (Prometheus) | target (masculine) |
+| exporter | exporter (masculine) |
+| counter | contador |
+| gauge | gauge (masculine) |
+| histogram | histograma |
+| summary (metric type) | summary (masculine) |
+| bucket | bucket (masculine) |
+| rate | tasa |
+| error ratio | proporción de errores |
+| percentile | percentil (el percentil 95) |
+| instant vector / range vector | vector instantáneo / vector de rango |
+| query | consulta |
+| alerting rule | regla de alerta |
+| inactive / pending / firing (alert) | inactiva / pendiente / disparada |
+| to fire (an alert) | dispararse |
+| receiver | receptor |
+| route (Alertmanager) | ruta |
+| to silence / silence | silenciar / silencio |
+| cardinality | cardinalidad |
+| four golden signals | cuatro señales de oro |
+| latency / traffic / saturation | latencia / tráfico / saturación |
+| trace | traza |
+| to instrument | instrumentar |
+| dashboard | dashboard (masculine) |
+| panel (Grafana) | panel |
+| data source | fuente de datos |
+| provisioning / to provision | aprovisionamiento / aprovisionar |
