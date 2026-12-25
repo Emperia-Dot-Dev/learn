@@ -139,3 +139,103 @@ Tags are filters. Spell each one exactly like this, everywhere.
 | Web Development | Développement web |
 | Learn X | Learn X |
 | Mathematics | Mathématiques |
+
+## DevOps
+
+Names of tools, Kubernetes object kinds (Pod, Deployment, ReplicaSet, Service, ConfigMap, Secret, Ingress), keywords, commands and the buttons and menus of GitHub, Grafana and Prometheus stay in English. A new tag is spelled as in the last rows of this table.
+
+| English | Translation |
+| --- | --- |
+| cluster | cluster (un) |
+| node (Kubernetes) | nœud |
+| control plane | plan de contrôle |
+| API server | serveur d’API |
+| scheduler | scheduler |
+| controller, controller manager | contrôleur, gestionnaire de contrôleurs |
+| container runtime | runtime de conteneurs |
+| desired state | état souhaité |
+| self-healing | auto-réparation |
+| manifest | manifeste |
+| replica, to scale | réplique ; changer le nombre de copies |
+| rolling update, rollout | mise à jour progressive |
+| to roll back, rollback | revenir en arrière, retour en arrière |
+| label, selector | label, sélecteur |
+| template (Kubernetes, Ansible) | template (un) |
+| namespace | namespace (un) |
+| probe; readiness probe, liveness probe | sonde ; readiness probe, liveness probe (une) |
+| request, limit (resources) | request (une), limite |
+| port forwarding | redirection de port |
+| load balancer, load balancing | répartiteur de charge, répartition de charge |
+| downtime | interruption de service |
+| logs | logs |
+| continuous integration, continuous delivery, continuous deployment | intégration continue, livraison continue, déploiement continu |
+| CI/CD, pipeline | CI/CD (la), pipeline (un) |
+| workflow, job, runner | workflow, job, runner (un) |
+| step | étape |
+| run (of a workflow) | exécution |
+| event, trigger | événement, déclencheur |
+| push, to push | push (un), pousser |
+| action | action |
+| artifact | artefact |
+| matrix | matrice |
+| token | jeton |
+| least privilege | moindre privilège |
+| untrusted input, script injection | entrée non fiable, injection de script |
+| to pin (a version, a commit) | épingler |
+| release (to deploy) | version |
+| environment | environnement |
+| required reviewers, approval | relecteurs obligatoires, approbation |
+| infrastructure as code | infrastructure as code (l’) |
+| declarative, imperative | déclaratif, impératif |
+| provider (Terraform) | provider (un) |
+| state, state file | état, fichier d’état |
+| lock file | fichier de verrouillage |
+| plan, to apply | plan, appliquer ; to run apply: faire un apply |
+| to refresh | rafraîchir |
+| update in place, replacement | modifier sur place, remplacement |
+| output (Terraform) | sortie |
+| local value, root module | valeur locale, module racine |
+| map (Terraform type) | map (une) |
+| remote state, backend, locking, lock | état distant, backend, verrouillage, verrou |
+| saved plan, stale | plan enregistré, périmé |
+| workflow (init, plan, apply) | cycle de travail |
+| configuration management | gestion de configuration |
+| control node, managed node | nœud de contrôle, nœud géré |
+| inventory, group, pattern | inventaire, groupe, motif |
+| ad-hoc command | commande ad hoc |
+| playbook, play, task, handler | playbook, play, tâche, handler (un) |
+| to notify (a handler) | notifier |
+| check mode | mode check |
+| facts | facts |
+| conditional, loop | condition, boucle |
+| idempotent, idempotence | idempotent, idempotence |
+| agentless | sans agent (*agentless*) |
+| role, collection | rôle, collection |
+| vault, vault password | vault, mot de passe du vault |
+| practice lab, practice machines | lab d’entraînement, machines d’entraînement |
+| monitoring, to monitor | supervision, superviser |
+| metric, time series, sample | métrique, série temporelle, échantillon |
+| trace | trace |
+| four golden signals | quatre signaux clés (*four golden signals*) |
+| latency, traffic, errors, saturation | latence, trafic, erreurs, saturation |
+| to scrape, scraping | collecter, collecte |
+| target | cible |
+| exporter | exporter (un) |
+| to instrument | instrumenter |
+| counter, gauge, histogram, summary | compteur, jauge, histogramme, summary |
+| bucket | bucket (un) |
+| cardinality explosion | explosion de cardinalité |
+| rate, error ratio, percentile | taux, proportion d’erreurs, percentile |
+| instant vector, range vector | vecteur instantané, vecteur d’intervalle |
+| alerting rule | règle d’alerte |
+| inactive, pending, firing | inactive, pending (en attente), firing (déclenchée) |
+| receiver, route | receiver (destinataire), route |
+| to silence | mettre en sourdine |
+| on-call | astreinte |
+| dashboard, panel, data source | tableau de bord, panneau, source de données |
+| provisioning, to provision | provisionnement, provisionner |
+| Kubernetes, Terraform, Ansible, Prometheus, Grafana, GitHub Actions, CI/CD (tags) | unchanged |
+| Configuration management (tag) | Gestion de configuration |
+| Automation (tag) | Automatisation |
+| Infrastructure as code (tag) | Infrastructure as code |
+| Monitoring (tag) | Supervision |
