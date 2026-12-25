@@ -1,0 +1,77 @@
+# Practice machines for the Ansible Fundamentals course on Learn X.
+# Start them from this folder with: docker compose up --detach --build
+name: ansible-lab
+
+# The three managed nodes: Debian 13 with SSH, Python and a user called
+# ansible that may use sudo, as on a fresh cloud server.
+x-node: &node
+  build:
+    dockerfile_inline: |
+      FROM debian:13-slim
+      RUN apt-get update \
+       && apt-get install --yes --no-install-recommends openssh-server python3 python3-apt sudo \
+       && rm -rf /var/lib/apt/lists/*
+      RUN useradd --create-home --shell /bin/bash ansible \
+       && echo "ansible ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/ansible \
+       && echo "AuthorizedKeysFile /keys/authorized_keys" > /etc/ssh/sshd_config.d/lab.conf
+      CMD ["/usr/sbin/sshd", "-D", "-e"]
+  volumes:
+    # The public key of the control node
+    - keys:/keys:ro
+
+services:
+  # The control node, where you run Ansible
+  control:
+    build:
+      dockerfile_inline: |
+        FROM python:3.14-slim
+        RUN apt-get update \
+         && apt-get install --yes --no-install-recommends openssh-client nano less \
+         && rm -rf /var/lib/apt/lists/*
+        # cryptography 51 makes ansible-core 2.22.1 print a warning on every command
+        RUN pip install --no-cache-dir ansible-core==2.22.1 "cryptography<51"
+        # An ordinary user, so that the files Ansible creates in this folder belong to you.
+        # On Linux, if `id -u` does not print 1000, put your own number here.
+        RUN useradd --uid 1000 --create-home --shell /bin/bash learner \
+         && mkdir /keys && chown learner: /keys
+        USER learner
+    hostname: control
+    # Create an SSH key pair once, and hand the public key to the managed nodes
+    command:
+      - sh
+      - -c
+      - |
+        test -f ~/.ssh/id_ed25519 || ssh-keygen -q -t ed25519 -N "" -f ~/.ssh/id_ed25519
+        cp ~/.ssh/id_ed25519.pub /keys/authorized_keys
+        exec sleep infinity
+    init: true
+    environment:
+      # Read ansible.cfg from this folder, even where Docker shows it as writable by everyone
+      ANSIBLE_CONFIG: /ansible/ansible.cfg
+      # The lab machines are rebuilt often, so skip the host key check. Keep it on for real servers.
+      ANSIBLE_HOST_KEY_CHECKING: "false"
+      # The editor that ansible-vault opens
+      EDITOR: nano
+    working_dir: /ansible
+    volumes:
+      - .:/ansible
+      - keys:/keys
+
+  web1:
+    <<: *node
+    hostname: web1
+    ports:
+      - "8080:80"
+
+  web2:
+    <<: *node
+    hostname: web2
+    ports:
+      - "8081:80"
+
+  db1:
+    <<: *node
+    hostname: db1
+
+volumes:
+  keys:
