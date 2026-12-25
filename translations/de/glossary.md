@@ -115,3 +115,117 @@ Tags dienen als Filter. Dasselbe englische Tag wird überall genau gleich übers
 | SQL | SQL |
 | Vectors | Vektoren |
 | Web | Web |
+
+## DevOps
+
+Namen von Werkzeugen, Kubernetes-Objektarten, Befehle und Schlüsselwörter bleiben Englisch, ebenso Beschriftungen in GitHub, Grafana und Prometheus: **Run workflow**, **Target health**, **New Silence**.
+
+| English | Translation |
+| --- | --- |
+| Pod, Deployment, ReplicaSet, Service, ConfigMap, Secret, Namespace, Ingress | der Pod, das Deployment, das ReplicaSet, der Service, die ConfigMap, das Secret, der Namespace, der Ingress |
+| cluster | der Cluster |
+| node | der Node, die Nodes |
+| control plane | die Control Plane |
+| desired state | der gewünschte Zustand |
+| self-healing | die Selbstheilung |
+| manifest | das Manifest |
+| label, selector | das Label, der Selektor |
+| to scale | skalieren |
+| rolling update | das Rolling Update |
+| to roll back, rollback | zurückrollen, der Rollback |
+| port forwarding | die Portweiterleitung |
+| load balancer, load balancing | der Load Balancer, die Lastverteilung |
+| traffic | der Datenverkehr; als goldenes Signal: der Traffic |
+| probe | die Probe: Readiness-Probe, Liveness-Probe |
+| health check | der Health Check |
+| request, limit (resources) | der Request, das Limit |
+| production | der Produktivbetrieb |
+| deployment (the activity), to deploy | das Deployment, deployen |
+| release | das Release |
+| continuous integration, delivery, deployment | Continuous Integration, Continuous Delivery, Continuous Deployment |
+| pipeline | die Pipeline |
+| workflow | der Workflow |
+| run (of a workflow, of Terraform) | der Lauf |
+| job, step | der Job, der Schritt |
+| runner | der Runner |
+| action (GitHub) | die Action |
+| event, trigger | das Ereignis, der Auslöser |
+| expression | der Ausdruck |
+| to cache | zwischenspeichern; der Cache |
+| artifact | das Artefakt |
+| environment (GitHub) | die Umgebung (Environment) |
+| approval, to approve | die Freigabe, freigeben |
+| token | das Token |
+| least privilege | das Prinzip der minimalen Rechte |
+| untrusted input | nicht vertrauenswürdige Eingaben |
+| script injection | die Script-Injection |
+| to pin (an action) | pinnen, auf einen Commit festlegen |
+| branch, tag (Git) | der Branch, das Tag |
+| lock file | die Lock-Datei |
+| infrastructure as code | Infrastructure as Code |
+| declarative, imperative | deklarativ, imperativ |
+| configuration | die Konfiguration |
+| provider | der Provider |
+| resource (Terraform) | die Ressource |
+| state, state file | der State, die State-Datei |
+| plan, to apply | der Plan, anwenden |
+| refresh | der Refresh |
+| replacement | der Ersatz, ersetzen |
+| output (Terraform) | der Output |
+| module | das Modul |
+| root module | das Root-Modul |
+| map (Terraform) | die Map |
+| backend, remote state | das Backend, der Remote State |
+| state lock, to lock | die Sperre, sperren |
+| configuration management | das Konfigurationsmanagement |
+| control node, managed node | der Control Node, der verwaltete Node |
+| inventory | das Inventory |
+| playbook, play, task | das Playbook, das Play, der Task |
+| handler, to notify | der Handler, benachrichtigen |
+| fact | der Fact |
+| template | das Template |
+| role, collection | die Rolle, die Collection |
+| idempotent, idempotence | idempotent, die Idempotenz |
+| agentless | agentenlos |
+| ad-hoc command | der Ad-hoc-Befehl |
+| pattern (Ansible) | das Muster |
+| check mode | der Check-Modus |
+| conditional, loop | die Bedingung, die Schleife |
+| practice machine, lab | der Übungsrechner, das Übungslabor |
+| metric | die Metrik |
+| time series | die Zeitreihe |
+| sample | der Messwert |
+| to scrape, scrape | scrapen, der Scrape; das Verfahren: das Scraping |
+| target (Prometheus) | das Target |
+| exporter | der Exporter |
+| to instrument | instrumentieren |
+| counter, gauge, histogram, summary | der Counter, das Gauge, das Histogramm, die Summary |
+| bucket | der Bucket |
+| cardinality | die Kardinalität |
+| query, to query | die Abfrage, abfragen |
+| instant vector, range vector | der Instant-Vektor, der Range-Vektor |
+| rate, error ratio, percentile | die Rate, die Fehlerquote, das Perzentil |
+| four golden signals | die vier goldenen Signale: Latenz, Traffic, Fehler, Auslastung |
+| alert, alerting rule | der Alert, die Alert-Regel |
+| to fire (an alert) | auslösen; die Zustände inactive, pending und firing bleiben Englisch |
+| notification | die Benachrichtigung |
+| receiver, route, silence | der Receiver, die Route, stummschalten |
+| dashboard, panel | das Dashboard, das Panel |
+| data source | die Datenquelle |
+| provisioning, to provision | das Provisioning, bereitstellen |
+
+### Schlagwörter
+
+| English | Translation |
+| --- | --- |
+| Ansible | Ansible |
+| Automation | Automatisierung |
+| CI/CD | CI/CD |
+| Configuration management | Konfigurationsmanagement |
+| GitHub Actions | GitHub Actions |
+| Grafana | Grafana |
+| Infrastructure as code | Infrastructure as Code |
+| Kubernetes | Kubernetes |
+| Monitoring | Monitoring |
+| Prometheus | Prometheus |
+| Terraform | Terraform |
