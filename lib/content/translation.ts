@@ -25,7 +25,8 @@ export interface TranslationInfo {
   original: string;
 }
 
-const HASH_LINE = /^translationOf: *([a-f\d]+) *\n/m;
+// A version such as 37977921e788 looks like a number to YAML, so a tool may have put it in quotes.
+const HASH_LINE = /^translationOf: *(["']?)([a-f\d]+)\1 *\n/m;
 
 /** Identifies a version of an English file, whatever line endings it has. */
 export const versionOf = (source: string) =>
@@ -41,7 +42,7 @@ export interface Translation {
 }
 
 export function parseTranslation(source: string, file: string): Translation {
-  const version = HASH_LINE.exec(source)?.[1];
+  const version = HASH_LINE.exec(source)?.[2];
   const { meta, body, diagnostics } = parseFrontmatter(source.replace(HASH_LINE, ""), file);
   return {
     meta: Object.fromEntries(Object.entries(meta).filter(([field]) => (translatedFields as readonly string[]).includes(field))),

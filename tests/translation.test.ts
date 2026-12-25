@@ -8,7 +8,7 @@ import { resolveLink } from "../lib/content/links";
 import { ancestorsOf } from "../lib/content/navigate";
 import { parseQuiz } from "../lib/content/quiz";
 import { quizKeyUrl } from "../lib/content/quiz-data";
-import { protect, restore, structureProblems, versionOf } from "../lib/content/translation";
+import { parseTranslation, protect, restore, structureProblems, versionOf } from "../lib/content/translation";
 import { getDictionary } from "../lib/i18n";
 import { count, fill, splitLink } from "../lib/i18n/format";
 import { googleTranslateUrl, RIGHT_TO_LEFT_COPY } from "../lib/i18n/google";
@@ -81,6 +81,15 @@ test("code and formulas survive translation untouched", () => {
   assert.doesNotMatch(guarded, /let a|x\^2/);
   assert.equal(restore(guarded, blocks), text);
   assert.throws(() => restore(guarded.replace("⟦2⟧", ""), blocks), /⟦2⟧/);
+});
+
+test("a version that looks like a number is read, with or without quotes", () => {
+  for (const line of ["translationOf: 37977921e788", 'translationOf: "37977921e788"', "translationOf: '37977921e788'"]) {
+    const { version, meta } = parseTranslation(`---\n${line}\ntitle: Surveillance\n---\nTexte\n`, "f.md");
+    assert.equal(version, "37977921e788", line);
+    assert.equal(meta.title, "Surveillance");
+  }
+  assert.equal(parseTranslation("---\ntranslationOf: \"37977921e788'\ntitle: x\n---\n", "f.md").version, undefined);
 });
 
 test("a translation that changes more than words is refused", () => {

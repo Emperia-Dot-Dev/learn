@@ -105,7 +105,8 @@ function assemble(job: Job, translated: string): { content?: string; problems: s
   }
   if (problems.length > 0) return { problems };
 
-  const header = stringify({ translationOf: versionOf(job.source), ...fields }, { lineWidth: 0 });
+  // Written by hand: YAML would quote a version that looks like a number, such as 37977921e788.
+  const header = `translationOf: ${versionOf(job.source)}\n${Object.keys(fields).length > 0 ? stringify(fields, { lineWidth: 0 }) : ""}`;
   const content = `---\n${header}---\n${body}`;
   // Reading it back guards against anything the steps above overlooked.
   if (parseTranslation(content, job.file).version !== versionOf(job.source)) return { problems: ["The file cannot be read back."] };
