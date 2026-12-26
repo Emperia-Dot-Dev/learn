@@ -7,58 +7,58 @@ duration: "40 minutes"
 
 ## 1. Concepts
 
-A **side effect** is anything a component does besides calculating and returning UI. Common examples include fetching data, starting a timer, subscribing to window events, or updating `document.title`.
+A **side effect** is anything a component does outside of returning UI—such as calling an API, starting a timer, listening to window events, or changing `document.title`.
 
 **Render vs. re-render:**
-- **Render:** React calls your component function to determine what the screen should show.
-- **Re-render:** React calls the *same* function again because state or props changed.
-- The component is not destroyed and recreated on a re-render. State keeps its value (`useState(0)` only uses `0` on the first render).
-- Everything directly inside the function body runs again on every re-render.
+- **Render:** React calls your component function to figure out what should appear on screen.
+- **Re-render:** React calls that *same* function again after state or props change.
+- React keeps your state values across re-renders (`useState(0)` only uses `0` on the very first render).
+- Any code written directly in the component body runs again on every re-render.
 
-## 2. Why effects cannot go in the component body
+## 2. Why effects cannot sit in the component body
 
-`setInterval` is a **browser** function. Each call registers a brand-new timer without checking whether one already exists.
+Browser functions like `setInterval` create a brand-new timer every time you call them—they do not check if an earlier timer is already running.
 
 ```jsx
 import { useState } from "react";
 
-function Clock() {
-  const [counter, setCounter] = useState(0);
+function TalkTimer() {
+  const [elapsed, setElapsed] = useState(0);
 
-  // BAD: runs on every render
-  setInterval(() => setCounter((c) => c + 1), 1000);
+  // BAD: starts a new timer on every re-render
+  setInterval(() => setElapsed((prev) => prev + 1), 1000);
 
-  return <p>{counter} seconds</p>;
+  return <p>Talk time: {elapsed}s</p>;
 }
 ```
 
-Here is the loop that causes:
-1. Render 1 runs `setInterval`, creating timer A.
-2. Timer A fires and calls `setCounter`, updating state.
-3. The state change triggers Render 2, which runs `setInterval` again and creates timer B.
-4. Timer A is still running. Now 2 timers exist, then 4, then 8, and so on.
+Look at what happens step by step:
+1. Render 1 calls `setInterval` and starts Timer A.
+2. Timer A ticks and calls `setElapsed`, updating state.
+3. State updates trigger Render 2, which starts Timer B while Timer A is still running.
+4. Now two timers tick, starting two more timers, doubling out of control.
 
-| Time | Timers firing | New timers | Total after |
-|------|---------------|------------|-------------|
-| 0s   | 0             | 1          | 1           |
-| 1s   | 1             | 1          | 2           |
-| 2s   | 2             | 2          | 4           |
-| 3s   | 4             | 4          | 8           |
+| Time | Running timers | New timers started | Total timers after |
+|------|----------------|--------------------|--------------------|
+| 0s   | 0              | 1                  | 1                  |
+| 1s   | 1              | 1                  | 2                  |
+| 2s   | 2              | 2                  | 4                  |
+| 3s   | 4              | 4                  | 8                  |
 
 ## 3. `useEffect` syntax
 
-`useEffect` lets you run side effects *after* React updates the screen, control *when* they re-run, and *clean up* after them:
+`useEffect` runs side effects *after* React updates the screen, lets you decide *when* they re-run, and gives you a place to *clean up* afterward:
 
 ```jsx
 useEffect(
   () => {
-    // 1. EFFECT: what to do (runs after render)
+    // 1. EFFECT: code to run after render
 
     return () => {
-      // 3. CLEANUP: undo what the effect started
+      // 3. CLEANUP: undo whatever the effect started
     };
   },
-  [] // 2. DEPENDENCIES: when to run
+  [] // 2. DEPENDENCIES: values that trigger a re-run
 );
 ```
 
@@ -66,37 +66,37 @@ useEffect(
 
 ```jsx
 useEffect(() => { /* ... */ });         // after EVERY render
-useEffect(() => { /* ... */ }, []);     // once, on mount
-useEffect(() => { /* ... */ }, [a, b]); // on mount, then whenever a or b changes
+useEffect(() => { /* ... */ }, []);     // once, when the component mounts
+useEffect(() => { /* ... */ }, [a, b]); // on mount, and whenever a or b changes
 ```
 
-- State controls whether the **component** re-renders.
-- The dependency array controls whether the **effect** runs again.
-- Put in `[]` every reactive value the effect **reads**, and follow your linter's warnings.
+- State decides when the **component** re-renders.
+- The dependency array decides when the **effect** runs again.
+- List every reactive value (state or prop) that your effect reads inside the array.
 
-### Example: refetching when an ID changes
+### Example: refetching when a route or prop changes
 
 ```jsx
 useEffect(() => {
-  fetch(`/api/users/${userId}`)
+  fetch(`/api/tracks/${trackId}`)
     .then((res) => res.json())
-    .then((data) => setUser(data));
-}, [userId]);
+    .then((data) => setTrack(data));
+}, [trackId]);
 ```
 
 ### Example: syncing the browser tab title
 
-Suppose you are building a profile form and want the browser tab to reflect the typed name:
+If you want the browser tab to show the name of the event currently being edited:
 
 ```jsx
 useEffect(() => {
-  document.title = info.name || "Profile Builder";
-}, [info.name]);
+  document.title = eventTitle || "Event Dashboard";
+}, [eventTitle]);
 ```
 
-- **On load:** the first render always runs the effect. `info.name` is `""`, so the title becomes `"Profile Builder"`.
-- **While typing:** each keystroke changes `info.name`, so the effect runs again and updates the title.
-- **With `[]` instead:** the effect would only run once, leaving the title stuck on `"Profile Builder"`.
+- **First render:** `eventTitle` is `""`, so the tab displays `"Event Dashboard"`.
+- **While typing:** each change to `eventTitle` re-runs the effect and updates the tab title.
+- **If you used `[]` instead:** the effect would only run once, so the tab title would stay stuck on `"Event Dashboard"`.
 
 ### Example: fetching data on mount
 
@@ -117,93 +117,96 @@ function Committee() {
 
   return (
     <ul>
-      {members.map((m) => (
-        <li key={m.id}>{m.name}</li>
+      {members.map((member) => (
+        <li key={member.id}>{member.name}</li>
       ))}
     </ul>
   );
 }
 ```
 
-- **`[]`** is empty because the fetch reads no changing value. If it read a prop like `year`, the array would be `[year]`.
-- **Define `async` inside the effect.** The callback passed directly to `useEffect` cannot be `async` because an `async` function returns a Promise, whereas React expects either `undefined` or a cleanup function.
-- **`useState([])`** gives the initial render (before data arrives) an empty array so `.map()` works safely.
+- **`[]` is empty** because the fetch does not depend on any prop or state value.
+- **Define `async` inside the effect.** Do not write `useEffect(async () => ...)` because an `async` function returns a Promise, while React expects either `undefined` or a cleanup function.
+- **Start with `useState([])`** so `.map()` renders an empty list safely before data arrives.
 
-**Order of execution:**
-1. Render 1: `members` is `[]`, so the list renders empty.
-2. After the screen updates, the effect runs and starts the fetch.
-3. The response arrives and `setMembers(data)` updates state.
-4. Render 2: `members` now holds the data, so the list displays.
-5. React checks `[]`: nothing changed, so the effect does **not** run again.
+**What happens in order:**
+1. Render 1 draws an empty `<ul>` because `members` is `[]`.
+2. After paint, the effect runs and fetches `/api/committee`.
+3. When the response returns, `setMembers(data)` updates state.
+4. Render 2 displays the fetched members.
+5. Because `[]` never changes, the effect does **not** run again.
 
 ## 5. The cleanup function
 
-Whenever an effect **starts** something (a timer, an event listener, a subscription), the cleanup function **stops** it.
+Whenever an effect **starts** something ongoing (a timer, subscription, or event listener), return a cleanup function to **stop** it:
 
 ```jsx
 import { useState, useEffect } from "react";
 
-function Clock() {
-  const [counter, setCounter] = useState(0);
+function TalkTimer() {
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setCounter((c) => c + 1), 1000);
-    return () => clearInterval(id);
+    const timerId = setInterval(() => {
+      setElapsed((prev) => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timerId);
   }, []);
 
-  return <p>{counter} seconds</p>;
+  return <p>Talk time: {elapsed}s</p>;
 }
 ```
 
-Cleanup runs at two points:
-- Right before the effect runs again
-- When the component unmounts (is removed from the screen)
+React runs cleanup at two moments:
+- Just before re-running the effect.
+- When the component unmounts (leaves the screen).
 
 > [!WARNING]
-> In development, React's `<StrictMode>` intentionally mounts, unmounts, and remounts components to expose missing cleanups. Without `clearInterval(id)`, you will immediately see two timers running at once.
+> In development mode, React's `<StrictMode>` mounts, unmounts, and remounts components once on purpose to catch missing cleanups. If you forget `clearInterval(timerId)`, the timer will tick twice as fast right away.
 
-## 6. Comparing timer approaches
+## 6. Comparing timer setups
 
-| Version | Result |
-|---------|--------|
-| `[]` + cleanup | 1 timer, created once. Best version. |
-| `[counter]` + cleanup | 1 timer at a time, but destroyed and recreated every second. Works, wasteful. |
-| `[counter]`, no cleanup | Timers pile up (4 after 2s, 8 after 3s). Counter runs away. |
+| Setup | Behavior |
+|-------|----------|
+| `[]` + cleanup | One timer created once. Cleanest approach. |
+| `[elapsed]` + cleanup | One timer at a time, torn down and recreated every second. Works, but unnecessary. |
+| `[elapsed]`, no cleanup | Timers stack up rapidly (4 after 2s, 8 after 3s). |
 
-Using the updater function `setCounter((c) => c + 1)` reads the latest count automatically, so `counter` does not need to be in the dependency array. Writing `setCounter(counter + 1)` would require `[counter]`.
+Using the updater callback `setElapsed((prev) => prev + 1)` reads the newest value automatically, so `elapsed` does not need to go in the dependency array.
 
 ## 7. Do I need an effect?
 
 > [!TIP]
-> Ask yourself: *"Am I synchronizing with something outside React?"* If yes, reach for `useEffect`. If no, you almost certainly do not need one.
+> Ask: *"Am I syncing with something outside React?"* If yes, use `useEffect`. If no, you probably do not need one.
 
 ```jsx
-// Derived from state: calculate directly during render, no effect needed
-const sum = number1 + number2;
+// Derived from state: compute right during render
+const totalCost = ticketPrice * ticketCount;
 
-// User interactions: handle in event props, not effects
-<input onChange={handleInput} value={input} />
+// User interaction: handle in an event handler
+<input value={badgeName} onChange={(e) => setBadgeName(e.target.value)} />
 ```
 
-| It runs because... | Where it goes | Example |
-|--------------------|---------------|---------|
-| The user did something | An **event handler** | Clicking Save; sending a login `fetch` on submit |
-| The component appeared, or a value changed | **`useEffect`** | Loading a list on page open; updating `document.title` as a name changes |
+| Trigger | Where it belongs | Example |
+|---------|------------------|---------|
+| The user did something | **Event handler** | Clicking Register; sending a form submission |
+| The component mounted, or data changed | **`useEffect`** | Loading `/api/committee` on load; updating `document.title` when `eventTitle` changes |
 
-- **Need to reset state when an item changes?** Give the component a different `key` prop.
-- **Need to share state between components?** Lift it up to their common parent.
+- **Want to reset a component's state when an item changes?** Pass a new `key` prop.
+- **Want two components to share state?** Lift state up to their shared parent.
 
 ## 8. Quick summary
 
-1. A side effect is anything a component does besides returning UI.
-2. Put side effects in `useEffect` so they do not re-run unintentionally on every render.
-3. The dependency array controls **when** the effect runs; the cleanup function controls how to **undo** it.
-4. Every time an effect starts something, ask what stops it.
-5. Avoid `useEffect` for values you can compute during render or actions triggered by user events.
+1. A side effect is any work a component does besides returning JSX.
+2. Put side effects in `useEffect` so they do not run unexpectedly on every render.
+3. The dependency array sets **when** the effect runs; the cleanup function handles **undoing** it.
+4. Every time an effect starts a timer or listener, return a cleanup to stop it.
+5. Do not use `useEffect` for values you can calculate during render or actions driven by user clicks.
 
 ## Try it yourself
 
-Take the `Clock` component from Section 5 and add a **Pause / Resume** button controlled by an `isRunning` boolean state:
+Add a **Pause / Resume** button to `TalkTimer` using an `isRunning` boolean state:
 
-1. Add `isRunning` to the effect's dependency array.
-2. Only start `setInterval` when `isRunning` is `true`, and confirm the cleanup clears the timer when paused.
+1. Add `isRunning` to the `useEffect` dependency array.
+2. Only start `setInterval` when `isRunning` is `true`, and verify the cleanup clears the interval when the timer pauses.

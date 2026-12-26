@@ -7,256 +7,345 @@ duration: "45 minutes"
 
 ## 1. The big picture
 
-Real applications fetch data from a server or API rather than relying solely on hardcoded arrays. As covered in Lesson 2 (Side Effects and `useEffect`), fetching data is a **side effect** because it communicates with a system outside React.
+Real apps load data from a server or API rather than relying on hardcoded arrays. As covered in Lesson 2 (Side Effects and `useEffect`), fetching data is a **side effect** because it talks to a system outside React.
 
-Every basic fetch in React follows the same three-part recipe:
+Most basic fetches in React follow the same three-part pattern:
 
-1. **`useState`** to track the data, loading status, and any error.
-2. **`useEffect`** with `[]` to trigger the request once when the component mounts.
-3. **Conditional returns** to render a loading indicator, an error message, or the loaded UI.
+1. **`useState`** to store the data, a loading flag, and any error.
+2. **`useEffect`** with `[]` to run the request once when the component mounts.
+3. **Conditional returns** to display loading feedback, an error message, or the loaded UI.
 
 ## 2. Plain JavaScript `fetch`
 
-Before wrapping `fetch` in React, recall how it works in plain JavaScript:
+Before combining `fetch` with React, here is how it works in plain JavaScript:
 
 ```javascript
-const image = document.querySelector("img");
+async function showSpeakers() {
+  try {
+    const response = await fetch("/api/speakers");
+    const speakers = await response.json();
+    console.log(speakers);
+  } catch (err) {
+    console.error("Failed to load speakers:", err);
+  }
+}
 
-fetch("/api/photos")
-  .then((response) => response.json())
-  .then((photos) => {
-    image.src = photos[0].url;
-  })
-  .catch((error) => console.error(error));
+showSpeakers();
 ```
 
-`fetch` returns a **Promise**. Each `.then()` runs when the previous step finishes, and `.catch()` runs if an error is thrown along the chain.
+`fetch` returns a **Promise** that resolves to a `Response` object. Calling `response.json()` parses the JSON body into JavaScript objects or arrays.
 
 ## 3. Fetching inside a React component
 
+Put the request inside `useEffect` and store the parsed result in state:
+
 ```jsx
 import { useEffect, useState } from "react";
 
-const Image = () => {
-  const [imageURL, setImageURL] = useState(null);
+export function SpeakerList() {
+  const [speakers, setSpeakers] = useState([]);
 
   useEffect(() => {
-    fetch("/api/photos")
-      .then((response) => response.json())
-      .then((photos) => setImageURL(photos[0].url))
-      .catch((error) => console.error(error));
+    async function loadSpeakers() {
+      try {
+        const response = await fetch("/api/speakers");
+        const data = await response.json();
+        setSpeakers(data);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    loadSpeakers();
   }, []);
 
   return (
-    imageURL && (
-      <>
-        <h1>An image</h1>
-        <img src={imageURL} alt="Fetched preview" />
-      </>
-    )
+    <section>
+      <h1>Speakers</h1>
+      <ul>
+        {speakers.map((speaker) => (
+          <li key={speaker.id}>
+            {speaker.name} — {speaker.topic}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
-};
-
-export default Image;
+}
 ```
 
-Putting `fetch` directly in the component body would send a new request on every re-render, and each response's `setImageURL` call would trigger another re-render—creating an infinite request loop. Passing `[]` runs the request once on mount.
+Two rules to keep in mind:
+- Calling `fetch` directly in the component body would start a new request on every render, and `setSpeakers` would trigger another render—causing an infinite request loop. `[]` runs the request once on mount.
+- Always define the `async` function *inside* `useEffect`, not as the `useEffect` callback itself.
 
 ## 4. Handling errors
 
-Networks fail: servers go down, connections drop, and endpoints return 404 or 500 responses. Without error state, the user just sees a blank screen.
+Servers go down, connections drop, and URLs return `404` or `500`. Save error messages in state so the user gets clear feedback instead of an empty list:
 
 ```jsx
 import { useEffect, useState } from "react";
 
-const Image = () => {
-  const [imageURL, setImageURL] = useState(null);
+export function SpeakerList() {
+  const [speakers, setSpeakers] = useState([]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("/api/photos")
-      .then((response) => {
-        if (response.status >= 400) {
-          throw new Error("Server error");
+    async function loadSpeakers() {
+      try {
+        const response = await fetch("/api/speakers");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
-        return response.json();
-      })
-      .then((photos) => setImageURL(photos[0].url))
-      .catch((err) => setError(err));
+        const data = await response.json();
+        setSpeakers(data);
+      } catch (err) {
+        setError(err.message);
+      }
+    }
+
+    loadSpeakers();
   }, []);
 
-  if (error) return <p>A network error was encountered.</p>;
+  if (error) {
+    return <p role="alert">Could not load speakers: {error}</p>;
+  }
 
   return (
-    imageURL && (
-      <>
-        <h1>An image</h1>
-        <img src={imageURL} alt="Fetched preview" />
-      </>
-    )
+    <section>
+      <h1>Speakers</h1>
+      <ul>
+        {speakers.map((speaker) => (
+          <li key={speaker.id}>
+            {speaker.name} — {speaker.topic}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
-};
-
-export default Image;
+}
 ```
 
 > [!WARNING]
-> `fetch` only rejects its promise on network-level failures (like being offline). An HTTP `404` or `500` still resolves normally—so always check `response.status >= 400` (or `!response.ok`) and throw an error yourself.
+> `fetch` only rejects its Promise on network failures (such as going offline). HTTP `404` and `500` responses still resolve normally—so always check `if (!response.ok)` (which catches any status outside `200–299`) and throw an error yourself.
 
 ## 5. Adding a loading state
 
-While the request is in flight, show feedback instead of an empty screen. Track `loading` (starting as `true`) and turn it off in `.finally()` so it resets whether the request succeeds or fails:
+While the request is in progress, show a loading message instead of an empty list. Start `loading` at `true` and set it to `false` inside `finally` so it stops on both success and failure:
 
 ```jsx
 import { useEffect, useState } from "react";
 
-const Image = () => {
-  const [imageURL, setImageURL] = useState(null);
+export function SpeakerList() {
+  const [speakers, setSpeakers] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/photos")
-      .then((response) => {
-        if (response.status >= 400) {
-          throw new Error("Server error");
+    async function loadSpeakers() {
+      try {
+        const response = await fetch("/api/speakers");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
-        return response.json();
-      })
-      .then((photos) => setImageURL(photos[0].url))
-      .catch((err) => setError(err))
-      .finally(() => setLoading(false));
+        const data = await response.json();
+        setSpeakers(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadSpeakers();
   }, []);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>A network error was encountered.</p>;
+  if (loading) return <p>Loading speakers...</p>;
+  if (error) return <p role="alert">Could not load speakers: {error}</p>;
 
   return (
-    <>
-      <h1>An image</h1>
-      <img src={imageURL} alt="Fetched preview" />
-    </>
+    <section>
+      <h1>Speakers</h1>
+      <ul>
+        {speakers.map((speaker) => (
+          <li key={speaker.id}>
+            {speaker.name} — {speaker.topic}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
-};
-
-export default Image;
+}
 ```
 
 Check `loading` first, then `error`, and finally render the loaded UI.
 
+> [!TIP]
+> If a user leaves the page before a slow fetch finishes, you can cancel the request cleanly by creating an `AbortController`, passing `{ signal: controller.signal }` to `fetch`, and calling `controller.abort()` inside your `useEffect` cleanup function.
+
 ## 6. Extracting a custom hook
 
-Moving the fetch state and effect into a **custom hook** keeps components short and lets multiple components reuse the same logic.
+Moving the state and effect into a **custom hook** keeps components short and lets multiple components reuse the same fetch logic:
 
-- A custom hook is a plain JavaScript function that calls React hooks (`useState`, `useEffect`, etc.).
-- Its name **must start with `use`** followed by a capital letter (for example, `useImageURL`) so React can enforce the Rules of Hooks.
+- A custom hook is a plain function that calls built-in React hooks (`useState`, `useEffect`, etc.).
+- Its name **must start with `use`** followed by a capital letter (like `useSpeakers`) so React and ESLint can apply the Rules of Hooks.
 
 ```jsx
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-const useImageURL = () => {
-  const [imageURL, setImageURL] = useState(null);
+function useSpeakers() {
+  const [speakers, setSpeakers] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/photos")
-      .then((response) => {
-        if (response.status >= 400) {
-          throw new Error("Server error");
+    async function loadSpeakers() {
+      try {
+        const response = await fetch("/api/speakers");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
-        return response.json();
-      })
-      .then((photos) => setImageURL(photos[0].url))
-      .catch((err) => setError(err))
-      .finally(() => setLoading(false));
+        const data = await response.json();
+        setSpeakers(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadSpeakers();
   }, []);
 
-  return { imageURL, error, loading };
-};
+  return { speakers, error, loading };
+}
 
-const Image = () => {
-  const { imageURL, error, loading } = useImageURL();
+export function SpeakerList() {
+  const { speakers, error, loading } = useSpeakers();
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>A network error was encountered.</p>;
+  if (loading) return <p>Loading speakers...</p>;
+  if (error) return <p role="alert">Could not load speakers: {error}</p>;
 
   return (
-    <>
-      <h1>An image</h1>
-      <img src={imageURL} alt="Fetched preview" />
-    </>
+    <section>
+      <h1>Speakers</h1>
+      <ul>
+        {speakers.map((speaker) => (
+          <li key={speaker.id}>
+            {speaker.name} — {speaker.topic}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
-};
-
-export default Image;
+}
 ```
 
 ## 7. Avoiding request waterfalls
 
-Suppose a `Profile` component fetches a user's avatar and only renders its child `<Bio />` once the avatar loads—and `<Bio />` then starts fetching the bio text. Because `<Bio />` does not mount until `Profile` finishes, the two requests run one after another in a slow **waterfall**.
+Suppose `EventPage` fetches event details first and only renders its child `<SessionList />` after the event arrives. If `<SessionList />` then starts fetching sessions inside its own `useEffect`, the second request has to wait for the first one to finish. That sequential chain is a **request waterfall**, and it slows down the page.
 
 ```mermaid
 flowchart TD
-  subgraph Waterfall [Waterfall - Sequential & Slow]
-    W1[Profile renders] --> W2[Fetch image] --> W3[Image arrives] --> W4[Bio renders] --> W5[Fetch bio] --> W6[Bio arrives]
+  subgraph Waterfall [Waterfall - Sequential and Slow]
+    W1[EventPage renders] --> W2[Fetch event] --> W3[Event arrives] --> W4[SessionList renders] --> W5[Fetch sessions] --> W6[Sessions arrive]
   end
 
-  subgraph Parallel [Lifted Up - Parallel & Faster]
-    P1[Profile renders] --> P2[Fetch image]
-    P1 --> P3[Fetch bio]
-    P2 --> P4[Pass both into UI]
+  subgraph Parallel [Lifted Up - Parallel and Faster]
+    P1[EventPage renders] --> P2[Fetch event]
+    P1 --> P3[Fetch sessions]
+    P2 --> P4[Render EventPage and SessionList]
     P3 --> P4
   end
 ```
 
-*Diagram as text:* In a waterfall, `Profile` fetches the image, waits for it, then renders `Bio` which fetches the text. Lifting both requests into `Profile` starts both fetches immediately and passes `bioText` down as a prop.
+*Diagram as text:* In a waterfall, `EventPage` waits for event details before mounting `SessionList`, which then fetches sessions. Lifting both requests into `EventPage` starts them at the same time and passes `sessions` down as a prop.
 
 > [!TIP]
-> Lift dependent fetches up to the parent component so independent requests start in parallel, then pass the resolved data down to child components as props.
+> Lift independent fetches up to the shared parent so requests run in parallel with `Promise.all`, then pass the results down as props.
 
 ```jsx
-useEffect(() => {
-  fetch("/api/image")
-    .then((res) => res.json())
-    .then((data) => setImageURL(data.url));
+import { useEffect, useState } from "react";
+import { SessionList } from "./SessionList";
 
-  fetch("/api/bio")
-    .then((res) => res.json())
-    .then((data) => setBioText(data.text));
-}, []);
+export function EventPage({ eventId }) {
+  const [eventData, setEventData] = useState(null);
+  const [sessions, setSessions] = useState([]);
+  const [error, setError] = useState(null);
 
-// In Profile's JSX:
-// <Bio text={bioText} />
+  useEffect(() => {
+    let active = true;
+
+    async function loadPage() {
+      try {
+        const [eventRes, sessionsRes] = await Promise.all([
+          fetch(`/api/events/${eventId}`), fetch(`/api/events/${eventId}/sessions`),
+        ]);
+
+        if (!eventRes.ok || !sessionsRes.ok) {
+          throw new Error("Could not load event data");
+        }
+
+        const [eventJson, sessionsJson] = await Promise.all([
+          eventRes.json(),
+          sessionsRes.json(),
+        ]);
+
+        if (active) {
+          setEventData(eventJson);
+          setSessions(sessionsJson);
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message);
+        }
+      }
+    }
+
+    loadPage();
+    return () => {
+      active = false;
+    };
+  }, [eventId]);
+
+  if (error) return <p role="alert">{error}</p>;
+  if (!eventData) return <p>Loading event...</p>;
+
+  return (
+    <main>
+      <h1>{eventData.title}</h1>
+      <SessionList sessions="{sessions}"/>
+    </main>
+  );
+}
 ```
 
 ## 8. Data fetching libraries
 
-Dedicated libraries such as **TanStack Query** or **SWR** automate caching, retries, deduplication, and background refreshes. Start with plain React `fetch` + `useEffect` first so you understand how loading, errors, and lifecycles behave before adding an abstraction.
+As your app grows, libraries like **TanStack Query** and **SWR** handle caching, retries, deduplication, and background refreshes automatically. Learning plain `fetch` + `useEffect` first makes it much easier to understand what those tools are doing under the hood.
 
 ## 9. Cheat sheet
 
 | Need | Pattern |
 |------|---------|
-| Hold the fetched data | `useState(null)` |
-| Send the request once on mount | `useEffect(() => { ... }, [])` |
-| Catch HTTP 4xx / 5xx errors | `if (response.status >= 400) throw new Error(...)` |
-| Store failures for display | `.catch((err) => setError(err))` |
-| Stop loading on success or failure | `.finally(() => setLoading(false))` |
+| Store fetched data | `useState([])` or `useState(null)` |
+| Send a request once on mount | `useEffect(() => { ... }, [])` |
+| Catch HTTP 4xx / 5xx errors | `if (!response.ok) throw new Error(...)` |
+| Save failure messages for display | `catch (err) { setError(err.message); }` |
+| Stop loading on success or failure | `finally { setLoading(false); }` |
 | Render the right view | `if (loading) ...`, then `if (error) ...`, then the data |
 | Reuse fetch logic | Extract a custom hook named `useSomething` |
-| Avoid waterfalls | Fetch in the parent in parallel and pass props down |
+| Avoid request waterfalls | Run independent fetches in parallel in the parent with `Promise.all` |
 
 **Common mistakes:**
-- Forgetting `[]` and triggering a fetch on every render.
-- Skipping `response.status` checks so a 404 looks like a successful response.
-- Checking `error` before `loading`, or omitting `loading` and flashing a blank page.
+- Calling `fetch` outside `useEffect` or omitting `[]`, causing an infinite request loop.
+- Marking the `useEffect` callback itself `async` instead of defining an inner `async` function.
+- Skipping `if (!response.ok)` checks so HTTP `404` or `500` responses fail silently during JSON parsing.
 - Naming a custom hook without the `use` prefix.
 
 ## Try it yourself
 
-Generalize `useImageURL` into a reusable `useFetch(url)` custom hook:
+Generalize `useSpeakers` into a reusable `useFetch(url)` custom hook:
 
 1. Accept `url` as a parameter and return `{ data, error, loading }`.
-2. Add `url` to the `useEffect` dependency array and reset `loading` to `true` and `error` to `null` whenever `url` changes.
-3. Call `useFetch("/api/photos")` inside `Image` and verify the component still handles loading, error, and success cleanly.
+2. Add `url` to the `useEffect` dependency array, and reset `loading` to `true` and `error` to `null` whenever `url` changes.
+3. Call `useFetch("/api/speakers")` inside `SpeakerList` and verify loading, error, and success states all work cleanly.

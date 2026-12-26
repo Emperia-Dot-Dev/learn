@@ -7,9 +7,9 @@ duration: "30 minutes"
 
 ## What is JSX?
 
-JSX is a syntax extension for JavaScript that lets you write HTML-like markup directly inside your JavaScript code. It looks like HTML, but it is JavaScript under the hood: tags like `<button>` or `<div>` compile into regular function calls that React uses to build the UI.
+JSX lets you write HTML-like markup directly inside JavaScript files. Under the hood, tags like `<button>` or `<h2>` compile into normal JavaScript function calls that tell React what to display on screen.
 
-JSX lets you describe what a component should render, embed dynamic JavaScript expressions inside curly braces (`{}`), and compose components inside one another.
+With JSX, you can describe your UI, drop JavaScript values inside curly braces (`{}`), and combine small components into larger pages.
 
 ## Building basic components
 
@@ -17,39 +17,39 @@ A React component is a JavaScript function whose name starts with a capital lett
 
 ### 1. A standalone component
 
-`MyButton` is the simplest possible component—a function returning markup:
+`JoinButton` is the simplest kind of component—a function that returns a button:
 
 ```jsx
-function MyButton() {
-  return <button>I'm a button</button>;
+function JoinButton() {
+  return <button type="button">Join Event</button>;
 }
 ```
 
 ### 2. Nesting components
 
-Components can render other components just like HTML tags:
+You can place components inside other components just like regular HTML tags:
 
 ```jsx
-function MyApp() {
+function EventHeader() {
   return (
-    <div>
-      <h1>Welcome</h1>
-      <MyButton />
-    </div>
+    <header>
+      <h1>React Meetup</h1>
+      <JoinButton/>
+    </header>
   );
 }
 ```
 
 ### 3. Returning a single root element
 
-A component must return one root element. When you do not want an extra wrapper `<div>` in the DOM, use a **fragment** (`<>...</>`):
+Every component must return one top-level element. When you do not want an extra wrapper `<div>` in the DOM, wrap siblings in a **fragment** (`<>...</>`):
 
 ```jsx
-function AboutPage() {
+function EventInfo() {
   return (
     <>
-      <h1>About</h1>
-      <p>Hello there.</p>
+      <h2>Saturday Schedule</h2>
+      <p>Doors open at 10:00 AM.</p>
     </>
   );
 }
@@ -57,37 +57,37 @@ function AboutPage() {
 
 ### 4. Embedding dynamic data
 
-Use curly braces (`{}`) to display variables in text or pass them to attributes:
+Use curly braces (`{}`) to insert JavaScript variables into text or element attributes:
 
 ```jsx
-function Profile({ user }) {
+function SpeakerCard({ speaker }) {
   return (
-    <>
-      <h1>{user.name}</h1>
-      <img src={user.imageUrl} alt={user.name} />
-    </>
+    <article>
+      <h2>{speaker.name}</h2>
+      <img src={speaker.photoUrl} alt={speaker.name} />
+    </article>
   );
 }
 ```
 
 ### 5. Conditional rendering
 
-Because JSX lives inside JavaScript, you can choose what to render with a ternary operator (`? :`) or logical AND (`&&`):
+Because JSX is JavaScript, you can decide what to show using a ternary operator (`? :`) or logical AND (`&&`):
 
 ```jsx
-function Dashboard({ isLoggedIn }) {
-  return isLoggedIn ? <AdminPanel /> : <LoginForm />;
+function TicketArea({ isRegistered }) {
+  return isRegistered ? <EventPass/> : <SignupForm/>;
 }
 ```
 
 ### 6. Rendering lists with keys
 
-Turn an array of data into an array of elements using `.map()`. Every item in a list needs a unique `key` prop so React can track additions, removals, and reorders:
+Turn an array of data into JSX elements with `.map()`. Give every item a unique `key` prop so React can track changes accurately:
 
 ```jsx
-function ShoppingList({ products }) {
-  const items = products.map((product) => (
-    <li key={product.id}>{product.title}</li>
+function TopicList({ topics }) {
+  const items = topics.map((topic) => (
+    <li key={topic.id}>{topic.name}</li>
   ));
 
   return <ul>{items}</ul>;
@@ -95,96 +95,100 @@ function ShoppingList({ products }) {
 ```
 
 > [!TIP]
-> Use a stable unique identifier from your data (like `product.id`) for `key`. Avoid using the array index when items can be inserted, deleted, or reordered.
+> Use a stable ID from your data (like `topic.id`) for `key`. Avoid using the array index when items can be added, removed, or reordered.
 
 ## Managing state with `useState`
 
-Props pass data *into* a component from its parent. **State** is data a component remembers across renders. Calling `useState(initialValue)` returns a pair: the current value and a setter function to update it.
+Props send data *into* a component from its parent. **State** is memory that belongs to the component itself and survives re-renders. Calling `useState(initialValue)` returns two things: the current value and a setter function to update it.
 
 ```jsx
 import { useState } from "react";
 
-function MyButton() {
-  const [count, setCount] = useState(0);
+function ApplauseButton() {
+  const [claps, setClaps] = useState(0);
 
   return (
-    <button onClick={() => setCount(count + 1)}>
-      Clicked {count} times
+    <button type="button" onClick={() => setClaps(claps + 1)}>
+      Claps: {claps}
     </button>
   );
 }
 ```
 
-Each rendered `<MyButton />` keeps its own independent `count`.
+If you render two `<ApplauseButton />` components, each one tracks its own `claps` count separately.
 
 > [!WARNING]
-> Never modify state directly (such as `count = count + 1` or `items.push(newItem)`). Always call the setter function (`setCount`, `setItems`) with a new value so React knows to re-render.
+> Never mutate state directly (like `claps = claps + 1` or `topics.push(newTopic)`). Always call the setter function (`setClaps`, `setTopics`) with a new value so React knows to re-render.
 
 ## Lifting state up
 
-When two components need to stay in sync, move the state up to their closest common parent and pass the value and event handler down as props:
+When two sibling components need to display the same changing data, move the state up to their closest shared parent and pass both the value and the handler down as props:
 
 ```jsx
 import { useState } from "react";
 
-function MyApp() {
-  const [count, setCount] = useState(0);
+function EventFeedback() {
+  const [likes, setLikes] = useState(0);
 
-  function handleClick() {
-    setCount(count + 1);
+  function handleLike() {
+    setLikes(likes + 1);
   }
 
   return (
-    <div>
-      <MyButton count={count} onClick={handleClick} />
-      <MyButton count={count} onClick={handleClick} />
-    </div>
+    <section>
+      <LikeButton likes="{likes}" onLike="{handleLike}"/>
+      <LikeButton likes="{likes}" onLike="{handleLike}"/>
+    </section>
   );
 }
 
-function MyButton({ count, onClick }) {
-  return <button onClick={onClick}>Clicked {count} times</button>;
+function LikeButton({ likes, onLike }) {
+  return (
+    <button type="button" onClick={onLike}>
+      Helpful ({likes})
+    </button>
+  );
 }
 ```
 
-Now clicking either button updates both.
+Because both buttons share the same state in `EventFeedback`, clicking either one updates both.
 
 ## Controlled inputs
 
-In React, form fields are usually **controlled**: state holds the input's value, and `onChange` updates that state on every keystroke.
+In React, form inputs are normally **controlled**: state holds the current text, and `onChange` updates that state on every keystroke.
 
 ```jsx
 import { useState } from "react";
 
-function NameInput() {
-  const [name, setName] = useState("");
+function BadgeInput() {
+  const [badgeName, setBadgeName] = useState("");
 
   return (
     <>
       <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Enter your name"
+        value={badgeName}
+        onChange={(e) => setBadgeName(e.target.value)}
+        placeholder="Type your badge name"
       />
-      <p>Hello, {name || "stranger"}</p>
+      <p>Badge preview: {badgeName || "Guest"}</p>
     </>
   );
 }
 ```
 
-Because React owns `name`, you can validate, format, or reset the field directly from state.
+Because React controls `badgeName`, you can validate, format, or clear the field directly from state.
 
 ## Quick summary
 
-1. Components are capitalized functions that return a single root JSX element (or a fragment).
-2. Use `{}` to interpolate JavaScript values and `.map()` with a unique `key` to render lists.
-3. Use `useState` for data that changes over time, and always update it through its setter.
-4. Lift state up to a shared parent whenever sibling components need to stay in sync.
-5. Wire form fields to state via `value` and `onChange` so React stays the single source of truth.
+1. Components are capitalized functions returning a single root JSX element (or a fragment).
+2. Use `{}` for JavaScript expressions and `.map()` with a unique `key` for lists.
+3. Use `useState` for values that change over time, updating them only through the setter function.
+4. Lift state up to a shared parent when multiple components need to stay in sync.
+5. Connect form inputs to state with `value` and `onChange` so React remains the single source of truth.
 
 ## Try it yourself
 
-Extend the shared-counter `MyApp` example above:
+Extend the `EventFeedback` example above:
 
-1. Add a **Reset** button inside `MyApp` that sets `count` back to `0`.
-2. Add a controlled `<input>` that lets the user pick the step size (for example, `1`, `2`, or `5`) and increment `count` by that step on each click.
+1. Add a **Reset** button inside `EventFeedback` that resets `likes` back to `0`.
+2. Add a controlled `<input type="number">` that lets the user choose a step size (such as `1`, `2`, or `5`) and add `Number(step)` to `likes` on each click.

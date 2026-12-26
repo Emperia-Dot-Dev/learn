@@ -7,118 +7,157 @@ duration: "35 minutes"
 
 ## 1. What is mocking?
 
-**Mocking** replaces a real dependency—such as a callback function or a child component—with a lightweight fake so your test checks one behavior without relying on everything around it.
+When testing a React component, you want to check **one piece of behavior** without relying on the rest of the app. **Mocking** swaps a real dependency—such as a parent callback function or a heavy child component—for a simple fake controlled by your test.
 
-- **Mocking a callback:** a component receives a function like `onClick` from its parent. The test does not care what the parent's real handler does—only that the component **calls it at the right time**.
-- **Mocking a child component:** in deep component trees, full renders can get noisy. Swapping a child for a minimal stub lets you test the parent in isolation. (In practice, testing components together is usually better, so reserve child mocks for when they genuinely simplify a test.)
+There are two common kinds of mocks:
 
-## 2. Testing a callback: `CustomButton`
+- **Mocking a callback (`vi.fn()`):** A button receives an `onConfirm` function from its parent. The test does not care whether the parent saves to a server or closes a modal—only that clicking the button **calls `onConfirm` at the right time**.
+- **Mocking a child component (`vi.mock()`):** If a component renders a complex child widget (like a chart or live seat map), replacing that child with a minimal placeholder lets you test the parent cleanly in isolation.
 
-The component:
+> [!NOTE]
+> Use `vi.mock()` only when a child genuinely gets in the way. For small, simple components, rendering the real parent and child together gives better confidence.
+
+## 2. Testing a callback with `vi.fn()`
+
+Here is an RSVP button for an event page. It keeps no state of its own—it simply calls `onConfirm` when clicked:
 
 ```jsx
-// CustomButton.jsx
-
-const CustomButton = ({ onClick }) => {
-  return <button onClick={onClick}>Click me</button>;
-};
-
-export default CustomButton;
+// RsvpButton.jsx
+export function RsvpButton({ onConfirm }) {
+  return (
+    <button type="button" onClick={onConfirm}>
+      Confirm RSVP
+    </button>
+  );
+}
 ```
 
-Its test suite:
+Vitest's `vi.fn()` creates a **spy function** that does nothing by default while recording every call made to it:
 
 ```jsx
-// CustomButton.test.jsx
-
-import { vi, describe, it, expect } from "vitest";
+// RsvpButton.test.jsx
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import CustomButton from "./CustomButton";
+import { RsvpButton } from "./RsvpButton";
 
-describe("CustomButton", () => {
-  it("renders a button with the text 'Click me'", () => {
-    // Provide an empty callback since this test only checks the rendered button
-    render(<CustomButton onClick={() => {}} />);
+describe("RsvpButton", () => {
+  it("renders a button labeled 'Confirm RSVP'", () => {
+    // Pass an empty function because this test only checks the rendered button
+    render(<RsvpButton onConfirm="{()"> {}} />);
 
-    const button = screen.getByRole("button", { name: "Click me" });
+    const button = screen.getByRole("button", { name: "Confirm RSVP" });
     expect(button).toBeInTheDocument();
   });
 
-  it("calls the onClick function when clicked", async () => {
-    // vi.fn() creates a spy that records every call
-    const onClick = vi.fn();
+  it("calls onConfirm once when clicked", async () => {
+    const onConfirm = vi.fn();
     const user = userEvent.setup();
 
-    render(<CustomButton onClick={onClick} />);
+    render(<RsvpButton onConfirm="{onConfirm}"/>);
 
-    const button = screen.getByRole("button", { name: "Click me" });
+    const button = screen.getByRole("button", { name: "Confirm RSVP" });
     await user.click(button);
 
-    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
-  it("does not call the onClick function before being clicked", () => {
-    const onClick = vi.fn();
+  it("does not call onConfirm before being clicked", () => {
+    const onConfirm = vi.fn();
 
-    render(<CustomButton onClick={onClick} />);
+    render(<RsvpButton onConfirm="{onConfirm}"/>);
 
-    expect(onClick).not.toHaveBeenCalled();
+    expect(onConfirm).not.toHaveBeenCalled();
   });
 });
 ```
 
 **What these three tests verify:**
-1. **Appearance:** the button renders with the expected accessible label.
-2. **Behavior:** clicking invokes the callback it received.
-3. **Restraint:** nothing fires unexpectedly on mount.
+1. **Rendering:** The button appears with the expected accessible label.
+2. **Behavior:** Clicking calls `onConfirm` once.
+3. **No accidental calls:** Mounting the button alone does not fire `onConfirm` (catching bugs like accidentally writing `onClick={onConfirm()}`).
 
 > [!TIP]
-> Prefer `toHaveBeenCalledTimes(1)` over `toHaveBeenCalled()`. `toHaveBeenCalled()` passes for *any* count of 1 or more—so if a bug fired `onClick` on mount *and* on click (2 calls total), it would silently pass.
+> Prefer `toHaveBeenCalledTimes(1)` over `toHaveBeenCalled()`. `toHaveBeenCalled()` passes for *any* count of 1 or more, so a bug that fired `onConfirm` twice on a single click would slip right past it.
 
 ### Setup best practices
 
-- **Create mocks inside each test** rather than sharing them in `beforeEach`. Each test stays self-contained and cannot leak call history into the next test.
-- **Call `userEvent.setup()` before `render`.**
-- **Keep `render` and `userEvent` inside the test body** (or a small helper function you call inside each test) rather than inside `beforeEach`.
+- **Create a fresh `vi.fn()` inside each test** so call counts from one test never leak into another.
+- **Call `userEvent.setup()` before `render(...)`.**
+- **Keep `render` and `userEvent` inside each test** (or in a small helper called inside each test) rather than inside `beforeEach`.
 
-## 3. Mocking child components
+## 3. Mocking a child component with `vi.mock()`
 
-To test a parent component without running a complex child, replace the child module with a minimal stub using `vi.mock`:
+Suppose `EventSummary` shows a heading and passes `seatsLeft` down to a complex `SeatCounter` component:
 
 ```jsx
-import { vi } from "vitest";
+// EventSummary.jsx
+import SeatCounter from "./SeatCounter";
 
-vi.mock("./Submission", () => ({
-  // Replace the default export with a minimal component receiving the same props
-  default: ({ submission }) => (
-    <div data-testid="submission">{submission.id}</div>
-  ),
-}));
+export function EventSummary({ title, seatsLeft }) {
+  return (
+    <section>
+      <h1>{title}</h1>
+      <SeatCounter seatsLeft="{seatsLeft}"/>
+    </section>
+  );
+}
 ```
 
-This renders just enough output for your parent test to verify that the right `submission` data was passed down.
+You can swap `./SeatCounter` with a tiny fake so the test only checks that `EventSummary` renders its title and passes the right `seatsLeft` prop:
+
+```jsx
+// EventSummary.test.jsx
+import { describe, it, expect, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { EventSummary } from "./EventSummary";
+
+// Replace the default export with a minimal stand-in component
+vi.mock("./SeatCounter", () => ({
+  default: ({ seatsLeft }) => (
+    <div data-testid="mock-seats">{seatsLeft} seats remaining</div>
+  ),
+}));
+
+describe("EventSummary", () => {
+  it("renders the event title and passes seatsLeft to SeatCounter", () => {
+    render(<EventSummary seatsLeft="{12}" title="React Meetup"/>);
+
+    expect(
+      screen.getByRole("heading", { name: "React Meetup" })
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("mock-seats")).toHaveTextContent(
+      "12 seats remaining"
+    );
+  });
+});
+```
+
+The mock factory returns `{ default: ... }` because `SeatCounter` uses a default export. If a child uses a named export (`export function SeatCounter`), return `{ SeatCounter: ... }` instead.
 
 ## 4. Arrange, Act, Assert
 
-Structure each test into three clear phases:
+Organize each test into three clear phases:
 
 | Phase | Purpose | Example from Test 2 |
 |-------|---------|---------------------|
-| **Arrange** | Prepare mocks, user session, and rendered UI | `vi.fn()`, `userEvent.setup()`, `render(...)`, query the button |
-| **Act** | Trigger the user interaction | `await user.click(button)` |
-| **Assert** | Verify the outcome | `expect(onClick).toHaveBeenCalledTimes(1)` |
+| **Arrange** | Set up mocks, user session, rendered UI, and element queries | `vi.fn()`, `userEvent.setup()`, `render(...)`, `screen.getByRole(...)` |
+| **Act** | Perform the user action | `await user.click(button)` |
+| **Assert** | Check the result | `expect(onConfirm).toHaveBeenCalledTimes(1)` |
 
 ## 5. Quick summary
 
-1. Mocking swaps a real dependency for a simple fake so a test focuses on one unit of behavior.
-2. `vi.fn()` creates a mock function that tracks whether and how many times it was called.
-3. Assert both that a callback fires when triggered and stays silent when it should not.
+1. Mocking swaps a real dependency for a simple fake so tests stay focused.
+2. `vi.fn()` creates a spy function that records whether and how many times it was called.
+3. Verify both that a callback fires on interaction and stays silent on mount.
 4. Use `toHaveBeenCalledTimes(n)` for exact call counts.
-5. Define mocks inside individual tests and call `userEvent.setup()` before `render`.
-6. Use `vi.mock()` sparingly to isolate a parent from a heavy child component.
-7. Follow the **Arrange, Act, Assert** structure.
+5. Create mocks and call `userEvent.setup()` inside each test to avoid shared state.
+6. Use `vi.mock()` sparingly to isolate a parent from a complex child, matching the child's export style.
+7. Structure every test around **Arrange, Act, Assert**.
 
 ## Try it yourself
 
-Update `CustomButton` to accept a `disabled` prop (`<button onClick={onClick} disabled={disabled}>`), then write a new test using `vi.fn()` and `userEvent` confirming that clicking a disabled `CustomButton` calls `onClick` **0 times**.
+Update `RsvpButton` to accept a `disabled` prop (`<button type="button" onClick={onConfirm} disabled={disabled}>`), then add a test using `vi.fn()` and `userEvent` confirming that clicking a disabled `RsvpButton`:
+
+1. Marks the button as disabled (`expect(button).toBeDisabled()`).
+2. Calls `onConfirm` **0 times** (`expect(onConfirm).not.toHaveBeenCalled()`).
