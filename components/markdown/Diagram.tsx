@@ -60,6 +60,8 @@ export function Diagram({ source }: { source: string }) {
         .then((svg) => {
           if (!svg || cancelled || !canvas.current) return;
           canvas.current.innerHTML = svg;
+          // The frame is the image and has the name; Mermaid's own role="img" would be a second image without one.
+          canvas.current.querySelector("svg")?.setAttribute("aria-hidden", "true");
           setState("drawn");
         })
         .catch(() => {
