@@ -112,6 +112,7 @@ Tags are filters. Spell each one exactly like this, everywhere.
 | CSS | CSS |
 | DevOps | DevOps |
 | Docker | Docker |
+| Frontend | Frontend |
 | HTML | HTML |
 | HTTP | HTTP |
 | JavaScript | JavaScript |
@@ -122,6 +123,7 @@ Tags are filters. Spell each one exactly like this, everywhere.
 | Memory management | Gestion de la mémoire |
 | Practice | Entraînement |
 | Project | Projet |
+| React | React |
 | Reference | Référence |
 | Security | Sécurité |
 | SQL | SQL |
@@ -239,3 +241,52 @@ Names of tools, Kubernetes object kinds (Pod, Deployment, ReplicaSet, Service, C
 | Automation (tag) | Automatisation |
 | Infrastructure as code (tag) | Infrastructure as code |
 | Monitoring (tag) | Supervision |
+
+## React
+
+Names of components, hooks, props, functions, matchers and Testing Library queries stay in English, as in the code. So do the labels of the example app, which come from the code: the Save, Edit, Register, Reset and Pause / Resume buttons. Where professionals keep the English word, the table says "English kept".
+
+| English | Translation |
+| --- | --- |
+| component | composant |
+| prop, props | prop (une), props (des) ; English kept: « la prop `key` » |
+| state | état |
+| lifting state up | faire remonter l’état |
+| sibling components | composants frères |
+| hook, custom hook | hook (un), hook personnalisé ; English kept |
+| Rules of Hooks | règles des hooks |
+| side effect | effet de bord |
+| effect | effet |
+| dependency array | tableau de dépendances |
+| cleanup function, to clean up | fonction de nettoyage, nettoyer |
+| render, re-render | rendu, nouveau rendu |
+| to render, to re-render | afficher, faire le rendu ; refaire le rendu |
+| to mount, to unmount, on mount | monter, démonter, au montage |
+| setter function, updater function | fonction de mise à jour |
+| fragment | fragment |
+| event handler | gestionnaire d’événement |
+| controlled input | champ contrôlé |
+| timer, listener, subscription | minuteur, écouteur, abonnement |
+| test runner | lanceur de tests |
+| query (Testing Library) | query (une) ; English kept, so that it is not confused with an HTTP request |
+| matcher | matcher (un) ; English kept |
+| snapshot | snapshot (un) ; English kept |
+| mock, to mock, mocking | mock (un), mocker, mocking (le) ; English kept |
+| spy | espion, fonction espion |
+| mock factory | factory (une) ; English kept |
+| callback | callback (un) ; English kept |
+| fake, stub | version factice, substitut |
+| Arrange, Act, Assert | Arrange, Act, Assert (préparer, agir, vérifier) |
+| single-page application | application monopage |
+| client-side routing | routage côté client |
+| router | routeur |
+| route, nested route | route, route imbriquée |
+| index route | route index |
+| dynamic segment | segment dynamique |
+| layout | layout (un) ; English kept |
+| outlet | outlet (un) ; English kept |
+| protected route | route protégée |
+| data fetching, to fetch | récupération de données, récupérer |
+| loading state, error state | état de chargement, état d’erreur |
+| Promise, to resolve, to reject | promesse, se résoudre, rejeter |
+| request waterfall | cascade de requêtes (*request waterfall*) |
