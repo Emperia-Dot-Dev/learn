@@ -100,6 +100,7 @@ Tags dienen als Filter. Dasselbe englische Tag wird überall genau gleich übers
 | CSS | CSS |
 | DevOps | DevOps |
 | Docker | Docker |
+| Frontend | Frontend |
 | HTML | HTML |
 | HTTP | HTTP |
 | JavaScript | JavaScript |
@@ -110,6 +111,7 @@ Tags dienen als Filter. Dasselbe englische Tag wird überall genau gleich übers
 | Memory management | Speicherverwaltung |
 | Practice | Übung |
 | Project | Projekt |
+| React | React |
 | Reference | Nachschlagen |
 | Security | Sicherheit |
 | SQL | SQL |
@@ -229,3 +231,59 @@ Namen von Werkzeugen, Kubernetes-Objektarten, Befehle und Schlüsselwörter blei
 | Monitoring | Monitoring |
 | Prometheus | Prometheus |
 | Terraform | Terraform |
+
+## React
+
+Namen von Komponenten, Props, Hooks und Funktionen bleiben im Code und im Fließtext Englisch, ebenso Texte, die der Code anzeigt: `Claps: 3`, `"Save"`. Für viele React-Begriffe verwenden Fachleute das englische Wort; dann steht es auch hier.
+
+| English | Translation |
+| --- | --- |
+| component | die Komponente |
+| parent, child (component) | die Elternkomponente, die Kindkomponente |
+| sibling components | die Geschwisterkomponenten |
+| props, prop | die Props, die Prop |
+| state | der State |
+| lifting state up, to lift state up | das Anheben des States, den State anheben (in die gemeinsame Elternkomponente) |
+| hook | der Hook |
+| custom hook | der Custom Hook |
+| side effect | der Seiteneffekt |
+| effect | der Effekt |
+| dependency array | das Abhängigkeits-Array |
+| cleanup function, to clean up | die Cleanup-Funktion, aufräumen |
+| render, re-render (noun) | der Render, der Re-Render |
+| to render, to re-render | rendern, neu rendern |
+| to mount, to unmount | mounten, unmounten |
+| controlled input | das kontrollierte Eingabefeld |
+| setter function | die Setter-Funktion |
+| fragment | das Fragment |
+| key (prop) | der Key, die Prop `key` |
+| event handler, event listener | der Event-Handler, der Event-Listener |
+| subscription | das Abonnement |
+| user interface, UI | die Oberfläche, die Benutzeroberfläche; in Zusammensetzungen UI: UI-Test |
+| button | der Button |
+| test runner | der Test-Runner |
+| query (Testing Library) | die Abfrage: `ByRole`-Abfrage |
+| matcher | der Matcher |
+| snapshot | der Snapshot |
+| mock, to mock, mocking | der Mock, mocken, das Mocking |
+| fake, stub | die Attrappe, der Platzhalter |
+| spy, spy function | der Spy, die Spy-Funktion |
+| mock factory | die Factory |
+| default export, named export | der Default-Export, der benannte Export |
+| Arrange, Act, Assert | Arrange, Act, Assert; bei Bedarf erklärt: vorbereiten, handeln, prüfen |
+| client-side routing | das clientseitige Routing |
+| route, routing | die Route, das Routing |
+| nested route | die verschachtelte Route |
+| index route | die Index-Route |
+| parent route, child route | die Elternroute, die Kindroute |
+| dynamic segment | das dynamische Segment |
+| outlet | das Outlet |
+| layout | das Layout |
+| protected route, guard component | die geschützte Route, die Guard-Komponente |
+| in-memory router | der Router im Arbeitsspeicher, der Test-Router |
+| fetch (noun), to fetch | der Abruf, die Anfrage; laden, abrufen |
+| loading state, error state | der Ladezustand, der Fehlerzustand |
+| loading flag | das Lade-Flag |
+| request waterfall | der Anfrage-Wasserfall (Request Waterfall) |
+| Promise, to resolve, to reject | das Promise, erfüllen, ablehnen |
+| development mode | der Entwicklungsmodus |
