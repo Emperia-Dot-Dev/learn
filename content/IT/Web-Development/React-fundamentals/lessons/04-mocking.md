@@ -157,7 +157,7 @@ Organize each test into three clear phases:
 
 ## Try it yourself
 
-Update `RsvpButton` to accept a `disabled` prop (`<button type="button" onClick={onConfirm} disabled={disabled}>`), then add a test using `vi.fn()` and `userEvent` confirming that clicking a disabled `RsvpButton`:
+Update `RsvpButton` to accept a `disabled` prop (`<button type="button" onClick={onConfirm} disabled={disabled}>`), then add a test using `vi.fn()` and `userEvent` that clicks a disabled `RsvpButton` and confirms that:
 
-1. Marks the button as disabled (`expect(button).toBeDisabled()`).
-2. Calls `onConfirm` **0 times** (`expect(onConfirm).not.toHaveBeenCalled()`).
+1. The button is disabled (`expect(button).toBeDisabled()`).
+2. `onConfirm` was called **0 times** (`expect(onConfirm).not.toHaveBeenCalled()`).

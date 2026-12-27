@@ -3,10 +3,10 @@ title: "React Fundamentals"
 description: "Build interactive user interfaces with components, state, side effects, tests, client-side routing, and API data fetching."
 type: course
 tags:
-  - react
-  - javascript
-  - frontend
-  - web
+  - React
+  - JavaScript
+  - Frontend
+  - Web
 level: beginner
 author: "Houssem Eddine Graja"
 date: "2026-12-22"

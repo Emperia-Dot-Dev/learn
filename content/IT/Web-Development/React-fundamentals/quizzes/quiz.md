@@ -54,4 +54,4 @@ You want to check that the Edit button is not on the screen yet. Which query do 
 - [x] `screen.queryByRole("button", { name: "Edit" })`
 - [ ] `screen.findByRole("button", { name: "Edit" })`
 
-Explanation: `getByRole` throws an error when nothing matches, so the test fails before `expect` runs. `findByRole` waits for the element and then fails. `queryByRole` returns `null`, and `null` is not in the document.
+Explanation: `getByRole` throws an error when nothing matches, so the test fails before `expect` runs. `findByRole` is for waiting until an element appears: it returns a promise, not an element, and the promise fails when the element never comes. `queryByRole` returns `null`, and `null` is not in the document.

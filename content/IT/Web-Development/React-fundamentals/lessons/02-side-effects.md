@@ -126,7 +126,7 @@ function Committee() {
 ```
 
 - **`[]` is empty** because the fetch does not depend on any prop or state value.
-- **Define `async` inside the effect.** Do not write `useEffect(async () => ...)` because an `async` function returns a Promise, while React expects either `undefined` or a cleanup function.
+- **Define the `async` function inside the effect.** Do not write `useEffect(async () => ...)` because an `async` function returns a Promise, while React expects either `undefined` or a cleanup function.
 - **Start with `useState([])`** so `.map()` renders an empty list safely before data arrives.
 
 **What happens in order:**

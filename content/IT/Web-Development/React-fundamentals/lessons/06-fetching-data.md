@@ -339,7 +339,7 @@ As your app grows, libraries like **TanStack Query** and **SWR** handle caching,
 **Common mistakes:**
 - Calling `fetch` outside `useEffect` or omitting `[]`, causing an infinite request loop.
 - Marking the `useEffect` callback itself `async` instead of defining an inner `async` function.
-- Skipping `if (!response.ok)` checks so HTTP `404` or `500` responses fail silently during JSON parsing.
+- Skipping `if (!response.ok)` checks, so an HTTP `404` or `500` response ends in a confusing JSON parse error, or is stored as if it were data.
 - Naming a custom hook without the `use` prefix.
 
 ## Try it yourself

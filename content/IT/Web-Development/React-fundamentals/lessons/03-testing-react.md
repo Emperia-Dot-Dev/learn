@@ -150,7 +150,7 @@ await user.click(button);
 A snapshot test saves rendered HTML to disk and compares future renders against that saved output.
 
 > [!WARNING]
-> Use snapshots sparingly. They create **false positives** (passing when the UI was broken from the start) and **false negatives** (failing on harmless tweaks like punctuation or tag changes), which erodes trust in your test suite.
+> Use snapshots sparingly. They can pass when the UI was already broken when the snapshot was saved (a **false negative**), and fail on harmless tweaks like punctuation or tag changes (a **false positive**), which erodes trust in your test suite.
 
 ## 9. Quick summary
 
