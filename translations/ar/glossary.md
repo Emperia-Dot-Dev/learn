@@ -108,6 +108,7 @@ Tags are filters. Always spell them exactly like this.
 | CSS | CSS |
 | DevOps | DevOps |
 | Docker | Docker |
+| Frontend | الواجهة الأمامية |
 | HTML | HTML |
 | HTTP | HTTP |
 | JavaScript | JavaScript |
@@ -118,6 +119,7 @@ Tags are filters. Always spell them exactly like this.
 | Memory management | إدارة الذاكرة |
 | Practice | تدريب |
 | Project | مشروع |
+| React | React |
 | Reference | مرجع |
 | Security | الأمان |
 | SQL | SQL |
@@ -287,3 +289,62 @@ Tags:
 | Monitoring | المراقبة |
 | Prometheus | Prometheus |
 | Terraform | Terraform |
+
+## React
+
+Code keeps its English names: components, hooks, props and functions (`useState`, `Link`, `Outlet`, `vi.fn()`), the texts the reader's code shows (`Claps: 3`, `Loading speakers...`) and the button labels of the examples (Register, Reset, Save, Edit). So do JSX (masculine: «JSX الذي تعيده»), DOM, Fragment, Promise, Outlet, Context API and History API. Many Arab developers say component, props, state, hook, render and mock in English: write the Arabic term and add the English word the first time in each text. "Render" is التصيير when it means React calling a component (render, re-render, the `render` of a test); when it only means "shows on the screen", write يعرض.
+
+| English | Translation |
+| --- | --- |
+| component | مكوّن (component)، ج. مكوّنات؛ المكوّن الأب، المكوّن الابن، ج. الأبناء |
+| sibling components | مكوّنان شقيقان |
+| props, a prop | الخصائص (props)، والمفرد خاصية (prop)؛ ويقول كثير من المطورين props |
+| state | الحالة (state) |
+| lifting state up | رفع الحالة (lifting state up) إلى المكوّن الأب |
+| setter, updater function | دالة التعيين (setter)، دالة التحديث (updater) |
+| hook | خطاف (hook)، ج. خطافات؛ ويقول كثير من المطورين hook. Rules of Hooks: قواعد الخطافات |
+| custom hook | خطاف مخصص (custom hook) |
+| side effect | تأثير جانبي (side effect)، ج. تأثيرات جانبية |
+| effect | تأثير (effect)، ج. تأثيرات |
+| dependency array | مصفوفة الاعتماديات (dependency array) |
+| cleanup function | دالة التنظيف (cleanup function) |
+| render, re-render | التصيير (render)، إعادة التصيير (re-render)؛ الفعل: يصيّر، يعيد التصيير |
+| conditional rendering | التصيير الشرطي (conditional rendering) |
+| mount, unmount | تركيب المكوّن (mount)، إزالة المكوّن (unmount)؛ يركّب، يزيل |
+| array (JavaScript) | مصفوفة (array)، ج. مصفوفات |
+| Promise; resolve, reject | كائن Promise، ولا يُترجم؛ يكتمل، يُرفض |
+| controlled input | حقل متحكَّم فيه (controlled input)، ج. حقول متحكَّم فيها |
+| event handler | معالج الأحداث (event handler) |
+| event (a meetup, a conference) | فعالية، ج. فعاليات |
+| track (of an event) | محور، ج. محاور، لأن «مسار» للـroute |
+| callback | دالة رد النداء (callback)، ج. دوال رد النداء |
+| test, test runner | اختبار، مشغّل الاختبارات (test runner). والـquiz اختبار أيضًا، ويفرّق السياق بينهما: «اكتب اختبارًا»، «تحقق مما تتذكره في الاختبار» |
+| query (Testing Library) | استعلام، ج. استعلامات |
+| matcher | دالة مطابقة (matcher)، ج. دوال مطابقة |
+| accessible name | الاسم الوصولي (accessible name) |
+| accessibility, screen reader | إمكانية الوصول، قارئ الشاشة، ج. قارئات الشاشة |
+| mock, mocking | بديل وهمي (mock)، ج. بدائل وهمية؛ استخدام البدائل الوهمية (mocking). ويقول كثير من المطورين mock |
+| mock factory | دالة إنشاء البديل (factory) |
+| spy | دالة تجسس (spy) |
+| stub | بديل مبسّط |
+| snapshot | لقطة (snapshot)، ج. لقطات |
+| false positive, false negative | نتيجة إيجابية خاطئة، نتيجة سلبية خاطئة |
+| regression | عطل يصيب ما كان يعمل (regression) |
+| Arrange, Act, Assert | التهيئة والتنفيذ والتحقق (Arrange, Act, Assert) |
+| default export, named export | التصدير الافتراضي (default export)، التصدير المسمّى |
+| single-page application | تطبيق الصفحة الواحدة (single-page application) |
+| client-side routing | التوجيه من جهة العميل (client-side routing) |
+| router | موجّه (router)، ج. موجّهات |
+| route | مسار (route)، ج. مسارات |
+| nested route | مسار متداخل (nested route) |
+| index route | المسار الافتراضي (index route) |
+| dynamic segment | مقطع ديناميكي (dynamic segment)، ج. مقاطع ديناميكية |
+| URL parameter | معامل URL، ج. معاملات |
+| layout | تخطيط (layout)، ج. تخطيطات |
+| view | صفحة عرض، ج. صفحات عرض |
+| programmatic navigation | التنقل البرمجي |
+| protected route | مسار محمي |
+| data fetching, to fetch | جلب البيانات؛ يجلب |
+| loading state | حالة التحميل |
+| request waterfall | شلال الطلبات (request waterfall)، ج. شلالات الطلبات |
+| frontend | الواجهة الأمامية |
