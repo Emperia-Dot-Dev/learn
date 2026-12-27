@@ -136,8 +136,8 @@ function EventFeedback() {
 
   return (
     <section>
-      <LikeButton likes="{likes}" onLike="{handleLike}"/>
-      <LikeButton likes="{likes}" onLike="{handleLike}"/>
+      <LikeButton likes={likes} onLike={handleLike} />
+      <LikeButton likes={likes} onLike={handleLike} />
     </section>
   );
 }

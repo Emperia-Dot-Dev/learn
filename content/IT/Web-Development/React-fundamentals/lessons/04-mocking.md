@@ -44,7 +44,7 @@ import { RsvpButton } from "./RsvpButton";
 describe("RsvpButton", () => {
   it("renders a button labeled 'Confirm RSVP'", () => {
     // Pass an empty function because this test only checks the rendered button
-    render(<RsvpButton onConfirm="{()"> {}} />);
+    render(<RsvpButton onConfirm={() => {}} />);
 
     const button = screen.getByRole("button", { name: "Confirm RSVP" });
     expect(button).toBeInTheDocument();
@@ -54,7 +54,7 @@ describe("RsvpButton", () => {
     const onConfirm = vi.fn();
     const user = userEvent.setup();
 
-    render(<RsvpButton onConfirm="{onConfirm}"/>);
+    render(<RsvpButton onConfirm={onConfirm} />);
 
     const button = screen.getByRole("button", { name: "Confirm RSVP" });
     await user.click(button);
@@ -65,7 +65,7 @@ describe("RsvpButton", () => {
   it("does not call onConfirm before being clicked", () => {
     const onConfirm = vi.fn();
 
-    render(<RsvpButton onConfirm="{onConfirm}"/>);
+    render(<RsvpButton onConfirm={onConfirm} />);
 
     expect(onConfirm).not.toHaveBeenCalled();
   });
@@ -98,7 +98,7 @@ export function EventSummary({ title, seatsLeft }) {
   return (
     <section>
       <h1>{title}</h1>
-      <SeatCounter seatsLeft="{seatsLeft}"/>
+      <SeatCounter seatsLeft={seatsLeft} />
     </section>
   );
 }
@@ -121,7 +121,7 @@ vi.mock("./SeatCounter", () => ({
 
 describe("EventSummary", () => {
   it("renders the event title and passes seatsLeft to SeatCounter", () => {
-    render(<EventSummary seatsLeft="{12}" title="React Meetup"/>);
+    render(<EventSummary title="React Meetup" seatsLeft={12} />);
 
     expect(
       screen.getByRole("heading", { name: "React Meetup" })

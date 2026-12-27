@@ -313,7 +313,7 @@ export function EventPage({ eventId }) {
   return (
     <main>
       <h1>{eventData.title}</h1>
-      <SessionList sessions="{sessions}"/>
+      <SessionList sessions={sessions} />
     </main>
   );
 }
