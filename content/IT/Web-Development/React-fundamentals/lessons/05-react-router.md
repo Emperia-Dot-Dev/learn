@@ -13,7 +13,7 @@ Single-page applications still need multiple views, each with its own URL.
 
 - **Multi-page site:** every link click asks the server for a fresh HTML document and reloads the browser.
 - **Client-side routing:** JavaScript intercepts the click, updates the URL through the browser's **History API**, and swaps React components on screen without a full reload.
-- **Accessibility note:** full page loads automatically notify screen readers of new content; routing libraries help manage focus and navigation semantics cleanly.
+- **Accessibility note:** a full page load tells screen readers that a new page has arrived. Client-side routing skips that signal, and React Router does not move the focus for you, so consider moving it to the new page's main heading after each navigation.
 
 **React Router** is the standard routing library for React. You map URL paths to the components that should render for them.
 
