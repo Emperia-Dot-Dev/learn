@@ -13,13 +13,49 @@ Tests that only verify helper logic can stay green while the screen is broken—
 
 | Tool | Role |
 |------|------|
-| **Vitest** | The test runner. Finds test files, runs them, and reports pass or fail (a fast default in Vite projects). |
+| **Vitest** | The test runner. Finds test files, runs them, and reports pass or fail. It reads the same `vite.config.js` as your app. |
 | **React Testing Library (RTL)** | Renders components in tests and provides queries that mirror how users find elements. |
 | **jsdom** | An in-memory DOM environment. Nothing opens on screen, so tests run quickly. |
 | **jest-dom** | Extra DOM matchers such as `toBeInTheDocument()` and `toHaveValue()`. |
 | **user-event** | Simulates realistic typing, clicking, and keyboard interactions. |
 
-## 3. Anatomy of a test: render, find, check
+## 3. Setting up the tools
+
+A new Vite project includes none of these tools. Install them in the `react-practice` project from the course introduction:
+
+```bash
+npm install --save-dev vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event
+```
+
+Then add a `test` section to `vite.config.js`:
+
+```js
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./src/setupTests.js",
+  },
+});
+```
+
+- **`environment: "jsdom"`** gives the tests a DOM to render into.
+- **`globals: true`** lets React Testing Library find Vitest's `afterEach`, so it can remove what each test rendered. Without it, the elements of one test are still there in the next one, and a query such as `getByRole("button")` finds several.
+- **`setupFiles`** runs a file before the tests.
+
+Create `src/setupTests.js` with one line. It adds the jest-dom matchers, such as `toBeInTheDocument()`:
+
+```js
+import "@testing-library/jest-dom/vitest";
+```
+
+Finally, add `"test": "vitest"` to the `scripts` in `package.json`. Now `npm test` runs every file whose name ends in `.test.jsx`, and runs them again each time you save. Press `q` to stop it.
+
+## 4. Anatomy of a test: render, find, check
 
 Consider a small component that toggles between editing and viewing a nickname:
 
@@ -74,9 +110,9 @@ describe("Nickname", () => {
 - **`screen`:** exposes query helpers for finding rendered elements.
 - **`expect`:** asserts what should be true.
 - **`async` / `await`:** user interactions return promises, so always `await` them.
-- **Fresh render per test:** RTL cleans up the DOM after every test, so each test renders its own fresh instance.
+- **Fresh render per test:** with `globals: true`, RTL cleans up the DOM after every test, so each test renders its own fresh instance.
 
-## 4. Queries: finding elements
+## 5. Queries: finding elements
 
 | Query | Behavior | Use it for |
 |-------|----------|------------|
@@ -89,7 +125,7 @@ describe("Nickname", () => {
 
 **Where failures happen:** if someone renames the button from `"Save"` to `"Submit"` while the test still queries `getByRole("button", { name: "Save" })`, the test fails right at the query line before reaching `expect`.
 
-## 5. Common matchers
+## 6. Common matchers
 
 | Matcher | Use it for |
 |---------|------------|
@@ -98,7 +134,7 @@ describe("Nickname", () => {
 | `toHaveValue("Ali")` | Checking the value of an `input`, `select`, or `textarea` |
 | `.textContent` with `toMatch(/regex/i)` | Matching text with a regular expression (`i` ignores case) |
 
-## 6. Simulating user events
+## 7. Simulating user events
 
 ```jsx
 const user = userEvent.setup();
@@ -109,14 +145,14 @@ await user.click(button);
 - Call `userEvent.setup()` at the start of the test before rendering.
 - Every `user.*` method returns a promise, so mark the test function `async` and `await` each action.
 
-## 7. Snapshots
+## 8. Snapshots
 
 A snapshot test saves rendered HTML to disk and compares future renders against that saved output.
 
 > [!WARNING]
 > Use snapshots sparingly. They create **false positives** (passing when the UI was broken from the start) and **false negatives** (failing on harmless tweaks like punctuation or tag changes), which erodes trust in your test suite.
 
-## 8. Quick summary
+## 9. Quick summary
 
 1. UI tests verify what users see and do, not internal implementation details.
 2. Every test follows three steps: **render**, **find**, and **check**.
