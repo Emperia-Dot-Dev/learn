@@ -349,3 +349,7 @@ Generalize `useSpeakers` into a reusable `useFetch(url)` custom hook:
 1. Accept `url` as a parameter and return `{ data, error, loading }`.
 2. Add `url` to the `useEffect` dependency array, and reset `loading` to `true` and `error` to `null` whenever `url` changes.
 3. Call `useFetch("/api/speakers")` inside `SpeakerList` and verify loading, error, and success states all work cleanly.
+
+When you have finished, check what you have learned with the [final quiz](../quizzes/final-quiz.md).
+
+Next: [further reading](../resources.md).

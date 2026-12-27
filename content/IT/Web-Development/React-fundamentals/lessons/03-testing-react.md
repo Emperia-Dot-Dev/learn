@@ -167,3 +167,5 @@ Write a second `it(...)` test inside `describe("Nickname", ...)` that verifies t
 1. Render `<Nickname />`.
 2. Assert that the `"Save"` button is in the document.
 3. Use `screen.queryByRole("button", { name: "Edit" })` with `.not.toBeInTheDocument()` to confirm the `"Edit"` button is hidden until the user saves.
+
+When you are done, check what you remember with the [quiz](../quizzes/quiz.md).
