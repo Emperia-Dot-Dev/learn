@@ -116,6 +116,7 @@ Tags are filters. Always spell them exactly like this.
 | CSS | CSS |
 | DevOps | DevOps |
 | Docker | Docker |
+| Frontend | Frontend |
 | GitHub Actions | GitHub Actions |
 | Grafana | Grafana |
 | HTML | HTML |
@@ -132,6 +133,7 @@ Tags are filters. Always spell them exactly like this.
 | Practice | Práctica |
 | Project | Proyecto |
 | Prometheus | Prometheus |
+| React | React |
 | Reference | Referencia |
 | Security | Seguridad |
 | SQL | SQL |
@@ -265,3 +267,67 @@ Names of tools, products and Kubernetes object kinds stay in English and are mas
 | panel (Grafana) | panel |
 | data source | fuente de datos |
 | provisioning / to provision | aprovisionamiento / aprovisionar |
+
+## React
+
+Names of components, hooks, props and functions stay as they are in the code (`useEffect`, `RouterProvider`, `vi.fn()`). Words that Spanish-speaking React developers use in English stay in English and are masculine unless noted: el hook, el callback, el mock, el layout, el router, el outlet, el matcher, el snapshot, el listener; la prop, las props. Labels the reader's code shows on screen stay in English, as in the code (el botón Edit, **Reset**). Use "prueba" for a test in prose; `it(...)`, `describe(...)` and `npm test` stay in code.
+
+| English | Translation |
+| --- | --- |
+| component | componente |
+| parent / child component | componente padre / hijo |
+| sibling components | componentes hermanos |
+| props / a prop | props / una prop (feminine) |
+| state | estado |
+| lifting state up / to lift state up | levantar el estado (subir el estado al padre común) |
+| setter function | función set |
+| updater function | función de actualización |
+| hook | hook (masculine) |
+| custom hook | hook personalizado |
+| Rules of Hooks | reglas de los hooks |
+| side effect | efecto secundario |
+| effect | efecto |
+| dependency array | array de dependencias |
+| cleanup function | función de limpieza |
+| render (noun) / to render | renderizado / renderizar |
+| re-render (noun) / to re-render | nuevo renderizado / volver a renderizar |
+| to mount / to unmount | montar / desmontar |
+| fragment | fragmento |
+| controlled input | campo controlado |
+| event handler | controlador de eventos |
+| event listener | listener de eventos (masculine) |
+| callback | callback (masculine) |
+| timer | temporizador |
+| test / UI test | prueba / prueba de interfaz |
+| test runner | ejecutor de pruebas |
+| test suite | batería de pruebas |
+| query (Testing Library) | consulta |
+| matcher | matcher (masculine) |
+| assertion | aserción |
+| accessible name | nombre accesible |
+| screen reader | lector de pantalla |
+| snapshot | snapshot (masculine; first mention: snapshot (instantánea)) |
+| mock / mocking | mock (masculine) / usar mocks |
+| spy (function) | función espía |
+| mock factory | función de fábrica |
+| default export / named export | exportación por defecto / exportación con nombre |
+| Arrange, Act, Assert | Arrange, Act, Assert (preparar, actuar, afirmar) |
+| client-side routing | enrutamiento en el cliente |
+| router | router (masculine) |
+| route | ruta |
+| nested route | ruta anidada |
+| index route | ruta índice |
+| layout | layout (masculine) |
+| outlet | outlet (masculine) |
+| dynamic segment | segmento dinámico |
+| URL parameter | parámetro de URL |
+| protected route | ruta protegida |
+| guard component | componente de protección |
+| programmatic navigation | navegación programática |
+| in-memory router | router en memoria |
+| to fetch (data) | obtener, pedir (datos) |
+| data fetching | obtención de datos |
+| loading state | estado de carga |
+| promise | promesa |
+| request waterfall | cascada de solicitudes (first mention: cascada de solicitudes (*request waterfall*)) |
+| event track (conference) | itinerario |
