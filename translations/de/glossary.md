@@ -90,6 +90,7 @@ Tags dienen als Filter. Dasselbe englische Tag wird überall genau gleich übers
 
 | English | Translation |
 | --- | --- |
+| AI | KI |
 | Algorithms | Algorithmen |
 | API | API |
 | C++ | C++ |
@@ -111,6 +112,7 @@ Tags dienen als Filter. Dasselbe englische Tag wird überall genau gleich übers
 | Memory management | Speicherverwaltung |
 | Practice | Übung |
 | Project | Projekt |
+| RAG | RAG |
 | React | React |
 | Reference | Nachschlagen |
 | Security | Sicherheit |
@@ -287,3 +289,19 @@ Namen von Komponenten, Props, Hooks und Funktionen bleiben im Code und im Fließ
 | request waterfall | der Anfrage-Wasserfall (Request Waterfall) |
 | Promise, to resolve, to reject | das Promise, erfüllen, ablehnen |
 | development mode | der Entwicklungsmodus |
+
+## AI
+
+Code, model names and the texts the program reads or writes (the file, the questions, "I don't know") stay in English. In the text, add a translation in parentheses the first time.
+
+| English | Translation |
+| --- | --- |
+| AI | die KI |
+| large language model (LLM) | das große Sprachmodell (LLM) |
+| retrieval-augmented generation (RAG) | Retrieval-Augmented Generation (RAG), die |
+| chunk | der Abschnitt (Chunk) |
+| embedding, embedding model | das Embedding, das Embedding-Modell |
+| cosine similarity, score | die Kosinus-Ähnlichkeit, der Wert |
+| prompt | der Prompt |
+| temperature | die Temperatur |
+| vector database | die Vektordatenbank |
