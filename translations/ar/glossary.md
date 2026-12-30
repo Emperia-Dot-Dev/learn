@@ -98,6 +98,7 @@ Tags are filters. Always spell them exactly like this.
 
 | English | Translation |
 | --- | --- |
+| AI | الذكاء الاصطناعي |
 | Algorithms | الخوارزميات |
 | API | API |
 | C++ | C++ |
@@ -119,6 +120,7 @@ Tags are filters. Always spell them exactly like this.
 | Memory management | إدارة الذاكرة |
 | Practice | تدريب |
 | Project | مشروع |
+| RAG | RAG |
 | React | React |
 | Reference | مرجع |
 | Security | الأمان |
@@ -348,3 +350,19 @@ Code keeps its English names: components, hooks, props and functions (`useState`
 | loading state | حالة التحميل |
 | request waterfall | شلال الطلبات (request waterfall)، ج. شلالات الطلبات |
 | frontend | الواجهة الأمامية |
+
+## AI
+
+Code, model names and the texts the program reads or writes (the file, the questions, "I don't know") stay in English. In the text, add a translation in parentheses the first time.
+
+| English | Translation |
+| --- | --- |
+| AI | الذكاء الاصطناعي |
+| large language model (LLM) | النموذج اللغوي الكبير (LLM) |
+| retrieval-augmented generation (RAG) | التوليد المعزز بالاسترجاع (RAG) |
+| chunk | المقطع (chunk)، ج. المقاطع |
+| embedding, embedding model | التضمين (embedding)، نموذج التضمين |
+| cosine similarity, score | تشابه جيب التمام (cosine similarity)، النتيجة |
+| prompt | الموجه (prompt) |
+| temperature | درجة الحرارة (temperature) |
+| vector database | قاعدة بيانات متجهات (vector database) |
