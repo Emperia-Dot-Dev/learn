@@ -102,6 +102,7 @@ Tags are filters. Spell each one exactly like this, everywhere.
 
 | English | Translation |
 | --- | --- |
+| AI | IA |
 | Algorithms | Algorithmes |
 | API | API |
 | C++ | C++ |
@@ -123,6 +124,7 @@ Tags are filters. Spell each one exactly like this, everywhere.
 | Memory management | Gestion de la mémoire |
 | Practice | Entraînement |
 | Project | Projet |
+| RAG | RAG |
 | React | React |
 | Reference | Référence |
 | Security | Sécurité |
@@ -135,6 +137,7 @@ Tags are filters. Spell each one exactly like this, everywhere.
 | English | Translation |
 | --- | --- |
 | Information Technology | Informatique |
+| AI | IA |
 | DevOps | DevOps |
 | Networking | Réseaux |
 | Programming | Programmation |
@@ -290,3 +293,19 @@ Names of components, hooks, props, functions, matchers and Testing Library queri
 | loading state, error state | état de chargement, état d’erreur |
 | Promise, to resolve, to reject | promesse, se résoudre, rejeter |
 | request waterfall | cascade de requêtes (*request waterfall*) |
+
+## AI
+
+Code, model names and the texts the program reads or writes (the file, the questions, "I don't know") stay in English. In the text, add a translation in parentheses the first time.
+
+| English | Translation |
+| --- | --- |
+| AI | IA |
+| large language model (LLM) | grand modèle de langage (LLM) |
+| retrieval-augmented generation (RAG) | génération augmentée par récupération (RAG) |
+| chunk | morceau (*chunk*) |
+| embedding, embedding model | embedding (un), modèle d’embedding |
+| cosine similarity, score | similarité cosinus, score |
+| prompt | prompt (un) |
+| temperature | température |
+| vector database | base de données vectorielle |
