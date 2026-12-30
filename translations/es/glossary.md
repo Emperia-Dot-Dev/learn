@@ -102,6 +102,7 @@ Tags are filters. Always spell them exactly like this.
 
 | English | Translation |
 | --- | --- |
+| AI | IA |
 | Algorithms | Algoritmos |
 | Ansible | Ansible |
 | API | API |
@@ -133,6 +134,7 @@ Tags are filters. Always spell them exactly like this.
 | Practice | Práctica |
 | Project | Proyecto |
 | Prometheus | Prometheus |
+| RAG | RAG |
 | React | React |
 | Reference | Referencia |
 | Security | Seguridad |
@@ -331,3 +333,19 @@ Names of components, hooks, props and functions stay as they are in the code (`u
 | promise | promesa |
 | request waterfall | cascada de solicitudes (first mention: cascada de solicitudes (*request waterfall*)) |
 | event track (conference) | itinerario |
+
+## AI
+
+Code, model names and the texts the program reads or writes (the file, the questions, "I don't know") stay in English. In the text, add a translation in parentheses the first time.
+
+| English | Translation |
+| --- | --- |
+| AI | IA |
+| large language model (LLM) | modelo de lenguaje grande (LLM) |
+| retrieval-augmented generation (RAG) | generación aumentada por recuperación (RAG) |
+| chunk | fragmento (*chunk*) |
+| embedding, embedding model | embedding (el), modelo de embeddings |
+| cosine similarity, score | similitud del coseno, puntuación |
+| prompt | prompt (el) |
+| temperature | temperatura |
+| vector database | base de datos vectorial |
