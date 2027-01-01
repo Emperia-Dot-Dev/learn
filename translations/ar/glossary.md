@@ -115,6 +115,7 @@ Tags are filters. Always spell them exactly like this.
 | JavaScript | JavaScript |
 | Linear algebra | الجبر الخطي |
 | Linux | Linux |
+| LLM | LLM |
 | Markdown | Markdown |
 | Mathematics | الرياضيات |
 | Memory management | إدارة الذاكرة |
@@ -366,3 +367,21 @@ Code, model names and the texts the program reads or writes (the file, the quest
 | prompt | الموجه (prompt) |
 | temperature | درجة الحرارة (temperature) |
 | vector database | قاعدة بيانات متجهات (vector database) |
+| machine learning | تعلم الآلة (machine learning) |
+| deep learning | التعلم العميق (deep learning) |
+| neural network | شبكة عصبية (neural network)، ج. شبكات عصبية |
+| model | نموذج (model)، ج. نماذج؛ نموذج مدرَّب |
+| parameters | المعاملات (parameters)، والمفرد معامل |
+| training | التدريب (training)؛ يدرّب |
+| inference | الاستدلال (inference) |
+| system prompt | موجه النظام (system prompt) |
+| token | رمز (token)، ج. رموز، وليس «رمز وصول» كما في DevOps |
+| context window | نافذة السياق (context window) |
+| hallucination | الهلوسة (hallucination) |
+| fine-tuning | الضبط الدقيق (fine-tuning) |
+| tool use | استخدام الأدوات (tool use)؛ أداة، ج. أدوات |
+| agent | وكيل (agent)، ج. وكلاء |
+| prompt injection | حقن الموجه (prompt injection) |
+| guardrail | حاجز حماية (guardrail)، ج. حواجز حماية |
+| evaluation | التقييم (evaluation) |
+| chatbot | روبوت محادثة (chatbot)، ج. روبوتات محادثة |
