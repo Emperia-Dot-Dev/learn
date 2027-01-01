@@ -127,6 +127,7 @@ Tags are filters. Always spell them exactly like this.
 | Kubernetes | Kubernetes |
 | Linear algebra | Álgebra lineal |
 | Linux | Linux |
+| LLM | LLM |
 | Markdown | Markdown |
 | Mathematics | Matemáticas |
 | Memory management | Gestión de memoria |
@@ -349,3 +350,21 @@ Code, model names and the texts the program reads or writes (the file, the quest
 | prompt | prompt (el) |
 | temperature | temperatura |
 | vector database | base de datos vectorial |
+| machine learning | aprendizaje automático |
+| deep learning | aprendizaje profundo |
+| neural network | red neuronal |
+| model | modelo |
+| parameters | parámetros |
+| training | entrenamiento |
+| inference | inferencia |
+| system prompt | prompt del sistema (el) |
+| token | token (el) |
+| context window | ventana de contexto |
+| hallucination, to hallucinate | alucinación, alucinar |
+| fine-tuning | ajuste fino (*fine-tuning*) |
+| tool use | uso de herramientas |
+| agent | agente |
+| prompt injection | inyección de prompts |
+| guardrail | barrera de protección (*guardrail*) |
+| evaluation | evaluación |
+| chatbot | chatbot (el) |
