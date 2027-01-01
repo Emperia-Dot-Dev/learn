@@ -107,6 +107,7 @@ Tags dienen als Filter. Dasselbe englische Tag wird überall genau gleich übers
 | JavaScript | JavaScript |
 | Linear algebra | Lineare Algebra |
 | Linux | Linux |
+| LLM | LLM |
 | Markdown | Markdown |
 | Mathematics | Mathematik |
 | Memory management | Speicherverwaltung |
@@ -305,3 +306,21 @@ Code, model names and the texts the program reads or writes (the file, the quest
 | prompt | der Prompt |
 | temperature | die Temperatur |
 | vector database | die Vektordatenbank |
+| machine learning | das maschinelle Lernen |
+| deep learning | das Deep Learning |
+| neural network | das neuronale Netz |
+| model | das Modell |
+| parameters | die Parameter |
+| training | das Training, trainieren |
+| inference | die Inferenz |
+| system prompt | der System-Prompt |
+| token | das Token, die Tokens |
+| context window | das Kontextfenster |
+| hallucination | die Halluzination, halluzinieren |
+| fine-tuning | das Fine-Tuning |
+| tool use, tool | die Tool-Nutzung, das Tool |
+| agent | der Agent |
+| prompt injection | die Prompt-Injection |
+| guardrail | die Leitplanke (Guardrail) |
+| evaluation | die Evaluation |
+| chatbot | der Chatbot |
