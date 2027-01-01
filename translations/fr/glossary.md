@@ -119,6 +119,7 @@ Tags are filters. Spell each one exactly like this, everywhere.
 | JavaScript | JavaScript |
 | Linear algebra | Algèbre linéaire |
 | Linux | Linux |
+| LLM | LLM |
 | Markdown | Markdown |
 | Mathematics | Mathématiques |
 | Memory management | Gestion de la mémoire |
@@ -309,3 +310,21 @@ Code, model names and the texts the program reads or writes (the file, the quest
 | prompt | prompt (un) |
 | temperature | température |
 | vector database | base de données vectorielle |
+| machine learning | apprentissage automatique (*machine learning*) |
+| deep learning | apprentissage profond (*deep learning*) |
+| neural network | réseau de neurones |
+| model | modèle |
+| parameters | paramètres |
+| training, to train | entraînement, entraîner |
+| inference | inférence |
+| system prompt | prompt système |
+| token (LLM) | token (un) |
+| context window | fenêtre de contexte |
+| hallucination, to hallucinate | hallucination, halluciner |
+| fine-tuning | fine-tuning (le) |
+| tool use | utilisation d’outils (*tool use*) |
+| agent | agent |
+| prompt injection | injection de prompt |
+| guardrail | garde-fou |
+| evaluation | évaluation |
+| chatbot | chatbot (un) |
